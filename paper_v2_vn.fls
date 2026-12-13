@@ -340,6 +340,7 @@ INPUT e:/texlive/2026/texmf-dist/tex/generic/pgf/libraries/pgflibraryplotmarks.c
 INPUT e:/texlive/2026/texmf-dist/tex/latex/was/icomma.sty
 INPUT e:/texlive/2026/texmf-dist/tex/latex/xurl/xurl.sty
 INPUT ./numbers.tex
+INPUT ./numbers_check.tex
 INPUT ./paper_v2_vn.aux
 OUTPUT paper_v2_vn.aux
 INPUT e:/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmmi7.tfm

@@ -1,20 +1,20 @@
 # Fdb version 4
-["bibtex supplement_vn"] 1795328992.16815 "supplement_vn.aux" "supplement_vn.bbl" "supplement_vn" 1795329000.29772 0
+["bibtex supplement_vn"] 1797146789.34517 "supplement_vn.aux" "supplement_vn.bbl" "supplement_vn" 1797146799.58446 0
   "./notes_extra.bib" 1795189165 5761 ebfa2c2021c9539093db90500db556f0 ""
   "./reading_list.bib" 1795189165 14617 89ecceb4bb014b94ec6079d595d6be44 ""
   "./references.bib" 1795189165 9809 ed900e59f97e8d77784b30af7fe0c67f ""
   "e:/texlive/2026/texmf-dist/bibtex/bst/acmart/ACM-Reference-Format.bst" 1795096468 94292 6c9c536013d461258ea4a4813fe90aa8 ""
-  "supplement_vn.aux" 1795328998 11037 2f5227682e73929ea73715cc6fc84725 "lualatex"
+  "supplement_vn.aux" 1797146797 11900 ca2b636ae450edcb8fd9cb5656e05d49 "lualatex"
   (generated)
   "supplement_vn.bbl"
   "supplement_vn.blg"
   (rewritten before read)
-["cusdep tex aux paper_v2_vn"] 0 "paper_v2_vn.tex" "paper_v2_vn.aux" "paper_v2_vn" 1795329000.29831 -1
-  "paper_v2_vn.tex" 1795320437 6534 3c40ade5401fd444e8d37fecf2278360 ""
+["cusdep tex aux paper_v2_vn"] 1797146779.39415 "paper_v2_vn.tex" "paper_v2_vn.aux" "paper_v2_vn" 1797146799.58521 0
+  "paper_v2_vn.tex" 1797146711 6903 5a92b30e5eec01e5401dc34f15cc95ad ""
   (generated)
   "paper_v2_vn.aux"
   (rewritten before read)
-["lualatex"] 1795328992.555 "supplement_vn.tex" "supplement_vn.pdf" "supplement_vn" 1795329000.29843 0
+["lualatex"] 1797146789.81806 "supplement_vn.tex" "supplement_vn.pdf" "supplement_vn" 1797146799.58535 0
   "E:/texlive/2026/texmf-var/luatex-cache/generic/fonts/otl/inconsolatazi4-bold.luc" 1795101735 33755 cc3f82007ea17e8b06bc869a7d1986fc ""
   "E:/texlive/2026/texmf-var/luatex-cache/generic/fonts/otl/inconsolatazi4-regular.luc" 1795101735 33230 0bc824c81d77931290cfd927e8d5998d ""
   "E:/texlive/2026/texmf-var/luatex-cache/generic/fonts/otl/latinmodern-math.luc" 1795101731 637076 a88630cc8d9690a57f0da292bdc97311 ""
@@ -375,20 +375,22 @@
   "e:/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1795098787 5693474 3fb7c279fe871ca264a1deb4fe95cde7 ""
   "e:/texlive/2026/texmf-var/tex/generic/config/language.dat" 1795098770 7134 6c02f321be9f74bcb45a5c28dc8024b3 ""
   "e:/texlive/2026/texmf-var/web2c/luahbtex/lualatex.fmt" 1795098857 6871735 1efbc54db225cc2870df6145a6383fa4 ""
-  "figures/f1_pipeline.tex" 1795233612 3828 e20b2a4828494eb0f4c1456377321a68 ""
+  "figures/f1_pipeline.tex" 1795613529 3883 e20b2a4828494eb0f4c1456377321a68 ""
   "numbers.tex" 1794326214 59429 604b09ac37102d2acb4c8df3eb054c96 ""
-  "paper_v2_vn.aux" 1795328965 19752 7d4c4ebcf7ad9c135c9d3ec668864238 "cusdep tex aux paper_v2_vn"
-  "paper_v2_vn.tex" 1795320437 6534 3c40ade5401fd444e8d37fecf2278360 ""
-  "sections/appendix.tex" 1795325664 19560 6ade40af798eba78556e09fe8fc110f4 ""
-  "supplement_vn.aux" 1795328998 11037 2f5227682e73929ea73715cc6fc84725 "lualatex"
-  "supplement_vn.bbl" 1795328992 5369 652a7a06fd41315515d2388b945b60dc "bibtex supplement_vn"
-  "supplement_vn.out" 1795328998 1713 642bb0b4b893749c9764e936ec34f50d "lualatex"
-  "supplement_vn.tex" 1795321082 6225 9af5772200cae0a535e1a4f8ce022db3 ""
+  "numbers_check.tex" 1797146711 3120 6a795681a8a82952157b939794a293b2 ""
+  "paper_v2_vn.aux" 1797146776 19872 37b6db1f63dc5a82ac132b4923ba1528 "cusdep tex aux paper_v2_vn"
+  "paper_v2_vn.tex" 1797146711 6903 5a92b30e5eec01e5401dc34f15cc95ad ""
+  "sections/appendix.tex" 1797146711 21824 8f6b66827f4af4463cf5889eefb354e6 ""
+  "supplement_vn.aux" 1797146797 11900 ca2b636ae450edcb8fd9cb5656e05d49 "lualatex"
+  "supplement_vn.bbl" 1797146789 5369 652a7a06fd41315515d2388b945b60dc "bibtex supplement_vn"
+  "supplement_vn.out" 1797146797 1713 84967aa7909ea33543f19561fe1f9fb4 "lualatex"
+  "supplement_vn.tex" 1797146711 6589 1171b77d399837322b522bb3049d0ccb ""
+  "tables/t10_check.tex" 1797146711 1443 40800f0b15d1d995c8dc579a1dca732c ""
   "tables/t2_graph.tex" 1795165524 2525 e98f7d70e40aa7572adbc39df3350b39 ""
   "tables/t3b_random.tex" 1795321082 1267 f451cd34d8509485cf04311f4e86ea12 ""
   "tables/t5_groups.tex" 1795158048 2289 a6fac2193c58e5a507860aaf5917d882 ""
   "tables/t6_changes.tex" 1795160175 6005 b0128c66ff4b13c26a60f5760083327d ""
-  "tables/t8_settings.tex" 1795160175 6936 3a09912a2b8b74743bdb09e440b4cb7a ""
+  "tables/t8_settings.tex" 1795613529 7024 3a09912a2b8b74743bdb09e440b4cb7a ""
   "tables/t9_full.tex" 1795321087 3616 41838cfaae7039ccb1483465d0ee6ead ""
   (generated)
   "supplement_vn.aux"

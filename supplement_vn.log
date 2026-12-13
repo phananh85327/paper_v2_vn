@@ -1,4 +1,4 @@
-This is LuaHBTeX, Version 1.24.0 (TeX Live 2026)  (format=lualatex 2026.11.19)  22 NOV 2026 13:29
+This is LuaHBTeX, Version 1.24.0 (TeX Live 2026)  (format=lualatex 2026.11.19)  13 DEC 2026 14:26
  restricted system commands enabled.
 **supplement_vn.tex
 (./supplement_vn.tex
@@ -1570,14 +1570,14 @@ Package: icomma 2002/03/10 v2.0 (WaS)
 (e:/texlive/2026/texmf-dist/tex/latex/xurl/xurl.sty
 Package: xurl 2022/01/09 v 0.10 modify URL breaks
 ) (./numbers.tex)
-(e:/texlive/2026/texmf-dist/tex/latex/tools/xr.sty
+(./numbers_check.tex) (e:/texlive/2026/texmf-dist/tex/latex/tools/xr.sty
 Package: xr 2024-12-22 v6.00 eXternal References (DPC)
 )
-Package xr Info: IMPORTING LABELS FROM paper_v2_vn.aux on input line 86.
+Package xr Info: IMPORTING LABELS FROM paper_v2_vn.aux on input line 90.
 
 (paper_v2_vn.tex)
 (paper_v2_vn.aux)
-Package hyperref Info: Option `pdfdisplaydoctitle' set `true' on input line 104
+Package hyperref Info: Option `pdfdisplaydoctitle' set `true' on input line 108
 .
 \c@theorem=\count375
 Excluding comment 'screenonly' Include comment 'printonly'
@@ -1587,47 +1587,47 @@ Package babel Info: 'vietnamese' activates 'vietnamese' shorthands.
 )
 \openout1 = supplement_vn.aux
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 104.
-LaTeX Font Info:    ... okay on input line 104.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 104.
-LaTeX Font Info:    ... okay on input line 104.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 104.
-LaTeX Font Info:    ... okay on input line 104.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 104.
-LaTeX Font Info:    ... okay on input line 104.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 104.
-LaTeX Font Info:    ... okay on input line 104.
-LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 104.
-LaTeX Font Info:    ... okay on input line 104.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 104.
-LaTeX Font Info:    ... okay on input line 104.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 104.
-LaTeX Font Info:    ... okay on input line 104.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 104.
-LaTeX Font Info:    ... okay on input line 104.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 104.
-LaTeX Font Info:    ... okay on input line 104.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 108.
+LaTeX Font Info:    ... okay on input line 108.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 108.
+LaTeX Font Info:    ... okay on input line 108.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 108.
+LaTeX Font Info:    ... okay on input line 108.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 108.
+LaTeX Font Info:    ... okay on input line 108.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 108.
+LaTeX Font Info:    ... okay on input line 108.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 108.
+LaTeX Font Info:    ... okay on input line 108.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 108.
+LaTeX Font Info:    ... okay on input line 108.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 108.
+LaTeX Font Info:    ... okay on input line 108.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 108.
+LaTeX Font Info:    ... okay on input line 108.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 108.
+LaTeX Font Info:    ... okay on input line 108.
 LaTeX Font Info:    Font shape `TU/LinLibertine(0)/m/n' will be
-(Font)              scaled to size 7.0pt on input line 104.
+(Font)              scaled to size 7.0pt on input line 108.
 LaTeX Font Info:    Font shape `TU/LibertinusMath-Regular.otf(1)/m/n' will be
-(Font)              scaled to size 7.26596pt on input line 104.
+(Font)              scaled to size 7.26596pt on input line 108.
 LaTeX Font Info:    Font shape `TU/LibertinusMath-Regular.otf(1)/m/n' will be
-(Font)              scaled to size 5.18997pt on input line 104.
+(Font)              scaled to size 5.18997pt on input line 108.
 LaTeX Font Info:    Font shape `TU/LibertinusMath-Regular.otf(2)/m/n' will be
-(Font)              scaled to size 7.26596pt on input line 104.
+(Font)              scaled to size 7.26596pt on input line 108.
 LaTeX Font Info:    Font shape `TU/LibertinusMath-Regular.otf(2)/m/n' will be
-(Font)              scaled to size 5.18997pt on input line 104.
+(Font)              scaled to size 5.18997pt on input line 108.
 LaTeX Font Info:    Font shape `TU/LibertinusMath-Regular.otf(3)/m/n' will be
-(Font)              scaled to size 7.26596pt on input line 104.
+(Font)              scaled to size 7.26596pt on input line 108.
 LaTeX Font Info:    Font shape `TU/LibertinusMath-Regular.otf(3)/m/n' will be
-(Font)              scaled to size 5.18997pt on input line 104.
-LaTeX Info: Redefining \microtypecontext on input line 104.
-Package microtype Info: Applying patch `item' on input line 104.
-Package microtype Info: Applying patch `toc' on input line 104.
-Package microtype Info: Applying patch `eqnum' on input line 104.
-Package microtype Info: Applying patch `footnote' on input line 104.
-Package microtype Info: Applying patch `verbatim' on input line 104.
-LaTeX Info: Redefining \microtypesetup on input line 104.
+(Font)              scaled to size 5.18997pt on input line 108.
+LaTeX Info: Redefining \microtypecontext on input line 108.
+Package microtype Info: Applying patch `item' on input line 108.
+Package microtype Info: Applying patch `toc' on input line 108.
+Package microtype Info: Applying patch `eqnum' on input line 108.
+Package microtype Info: Applying patch `footnote' on input line 108.
+Package microtype Info: Applying patch `verbatim' on input line 108.
+LaTeX Info: Redefining \microtypesetup on input line 108.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
@@ -1642,7 +1642,7 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `LinLibertine' (encoding: TU).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-Package hyperref Info: Link coloring OFF on input line 104.
+Package hyperref Info: Link coloring OFF on input line 108.
  (./supplement_vn.out)
 (./supplement_vn.out)
 \@outlinefile=\write5
@@ -1713,25 +1713,25 @@ s been generated with the most recent feature set (\pgfplotsset{compat=1.18}).
 
 Package babel Info: Main language set to 'vietnamese'.
 LaTeX Font Info:    Font shape `TU/LinLibertine(0)/m/n' will be
-(Font)              scaled to size 17.28pt on input line 106.
+(Font)              scaled to size 17.28pt on input line 110.
 LaTeX Font Info:    Font shape `TU/LinBiolinum(0)/m/n' will be
-(Font)              scaled to size 17.28pt on input line 106.
+(Font)              scaled to size 17.28pt on input line 110.
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `LinBiolinum' (encoding: TU).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 LaTeX Font Info:    Font shape `TU/LinBiolinum(0)/b/n' will be
-(Font)              scaled to size 17.28pt on input line 106.
+(Font)              scaled to size 17.28pt on input line 110.
 LaTeX Font Info:    Font shape `TU/LinBiolinum(0)/b/n' will be
-(Font)              scaled to size 9.0pt on input line 106.
+(Font)              scaled to size 9.0pt on input line 110.
 LaTeX Font Info:    Font shape `TU/LinBiolinum(0)/b/n' will be
-(Font)              scaled to size 12.0pt on input line 106.
+(Font)              scaled to size 12.0pt on input line 110.
 LaTeX Font Info:    Font shape `TU/LinBiolinum(0)/m/n' will be
-(Font)              scaled to size 12.0pt on input line 106.
+(Font)              scaled to size 12.0pt on input line 110.
 LaTeX Font Info:    Font shape `TU/LinLibertine(0)/m/n' will be
-(Font)              scaled to size 12.0pt on input line 106.
+(Font)              scaled to size 12.0pt on input line 110.
 LaTeX Font Info:    Font shape `TU/LinLibertine(0)/m/n' will be
-(Font)              scaled to size 10.0pt on input line 106.
+(Font)              scaled to size 10.0pt on input line 110.
 (./sections/appendix.tex
 LaTeX Font Info:    Font shape `TU/LinLibertine(0)/b/n' will be
 (Font)              scaled to size 9.0pt on input line 9.
@@ -1783,7 +1783,7 @@ LaTeX Font Info:    Font shape `TU/LinBiolinum(0)/m/n' will be
 LaTeX Font Info:    Font shape `TU/LinLibertine(0)/m/it' will be
 (Font)              scaled to size 8.0pt on input line 57.
 )
-[3.3] [4.4] [5.5] [6.6]) (./supplement_vn.bbl)
+(./tables/t10_check.tex) [3.3] [4.4] [5.5] [6.6]) (./supplement_vn.bbl)
 (e:/texlive/2026/texmf-dist/tex/generic/stringenc/se-pdfdoc.def
 File: se-pdfdoc.def 2019/11/29 v1.12 stringenc: PDFDocEncoding
 )
@@ -1798,20 +1798,20 @@ LaTeX2e <2026-11-01>
 L3 programming layer <2026-09-09>
  ***********
 Package rerunfilecheck Info: File `supplement_vn.out' has not changed.
-(rerunfilecheck)             Checksum: 642BB0B4B893749C9764E936EC34F50D;1713.
+(rerunfilecheck)             Checksum: 84967AA7909EA33543F19561FE1F9FB4;1713.
 )
 
 Here is how much of LuaTeX's memory you used:
- 57931 strings out of 475522
- 244352,2373549 words of node,token memory allocated
+ 57990 strings out of 475522
+ 244345,2373549 words of node,token memory allocated
  755 words of node memory still in use:
    8 hlist, 2 vlist, 2 rule, 1 local_par, 6 glue, 5 kern, 1 penalty, 4 glyph, 34
  attribute, 70 glue_spec, 18 attribute_list, 3 write, 1 pdf_action, 2 pdf_colors
 tack nodes
-   avail lists: 1:7,2:7742,3:1287,4:207,5:487,6:197,7:23628,8:60,9:1905,10:40,11
-:239
- 79730 multiletter control sequences out of 65536+600000
- 148 fonts using 49570667 bytes
+   avail lists: 1:7,2:8051,3:1269,4:207,5:452,6:197,7:24260,8:60,9:1950,10:40,11
+:243
+ 79776 multiletter control sequences out of 65536+600000
+ 148 fonts using 49570427 bytes
  105i,12n,128p,3848b,2936s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <e:/texlive/2026/texmf-dist/fonts/opentype/public/inconsolata/Inconsolatazi4-Bol
 d.otf><e:/texlive/2026/texmf-dist/fonts/opentype/public/libertinus-fonts/Liberti
@@ -1823,10 +1823,10 @@ ntype/public/libertine/LinLibertine_RB.otf><e:/texlive/2026/texmf-dist/fonts/ope
 ntype/public/libertine/LinLibertine_R.otf><e:/texlive/2026/texmf-dist/fonts/open
 type/public/libertine/LinBiolinum_R.otf><e:/texlive/2026/texmf-dist/fonts/openty
 pe/public/libertine/LinBiolinum_RB.otf>
-Output written on supplement_vn.pdf (7 pages, 181160 bytes).
+Output written on supplement_vn.pdf (7 pages, 184538 bytes).
 
-PDF statistics: 213 PDF objects out of 1000 (max. 8388607)
- 170 compressed objects within 2 object streams
- 52 named destinations out of 1000 (max. 1048576)
+PDF statistics: 216 PDF objects out of 1000 (max. 8388607)
+ 173 compressed objects within 2 object streams
+ 54 named destinations out of 1000 (max. 1048576)
  93 words of extra memory for PDF output out of 10000 (max. 100000000)
 

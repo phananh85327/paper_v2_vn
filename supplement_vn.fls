@@ -340,6 +340,7 @@ INPUT e:/texlive/2026/texmf-dist/tex/generic/pgf/libraries/pgflibraryplotmarks.c
 INPUT e:/texlive/2026/texmf-dist/tex/latex/was/icomma.sty
 INPUT e:/texlive/2026/texmf-dist/tex/latex/xurl/xurl.sty
 INPUT ./numbers.tex
+INPUT ./numbers_check.tex
 INPUT e:/texlive/2026/texmf-dist/tex/latex/tools/xr.sty
 INPUT ./paper_v2_vn.aux
 INPUT ./supplement_vn.aux
@@ -375,6 +376,7 @@ INPUT ./tables/t3b_random.tex
 INPUT ./tables/t8_settings.tex
 INPUT ./tables/t5_groups.tex
 INPUT ./tables/t9_full.tex
+INPUT ./tables/t10_check.tex
 INPUT ./supplement_vn.bbl
 INPUT e:/texlive/2026/texmf-dist/tex/generic/stringenc/se-pdfdoc.def
 INPUT e:/texlive/2026/texmf-dist/tex/generic/stringenc/se-utf32be.def
