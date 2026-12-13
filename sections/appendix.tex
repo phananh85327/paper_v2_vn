@@ -155,8 +155,27 @@ lấy mẫu và xếp hạng toàn bộ (Mục~\ref*{P-sec:res-models}): các s�
 hơn một cách tương đối khi so với mọi sản phẩm, đúng loại bất đồng mà \citet{krichene2022sampled}
 đã cảnh báo.
 
+\paragraph{Lần chạy đối chứng.} Sau các kết quả chính, chúng tôi chạy thêm một lần cho mỗi kích thước
+để kiểm tra liệu một meta-path danh mục dày đặc có thu hẹp được khoảng cách không
+(Mục~\ref*{P-sec:res-weights}). Lần chạy này thay \code{PPCCPP} trong \code{a1} bằng \code{PCP} và
+giữ nguyên dữ liệu, đồ thị, thiết lập và seed~1 của các lần chạy chính. Bảng~\ref{tab:check} cho
+thấy kết quả. Với $M = 4$ meta-path, tập đã thay nằm trong khoảng của các tập chọn ngẫu nhiên và
+vượt M5 khi xếp hạng toàn bộ. HAN gán cho \code{PCP} trọng số gấp \val{chk-f4-pcp-w} và
+\val{chk-f6-pcp-w} lần mức chia đều. BPR xác thực giảm từ \val{han-f4a1-val-s1} xuống
+\val{chk-f4-val} với $M = 4$ và từ \val{han-f6a1-val-s1} xuống \val{chk-f6-val} với $M = 6$ nên việc
+chọn theo xác thực cũng sẽ ưu tiên các tập đã thay. Phần tăng không đến từ việc gợi ý các sản phẩm
+phổ biến hơn. Với $M = 4$, trong 10 sản phẩm đứng đầu khi xếp hạng toàn bộ của tập đã thay có
+\val{chk-f4-top1}\% đến từ 1\% sản phẩm được mua nhiều nhất so với \val{chk-a1-4-top1}\% của
+\code{a1} và \val{chk-m5-top1}\% của M5. Có \val{chk-dense-n} ứng viên danh mục đến được gần như mọi
+sản phẩm gồm \val{chk-dense-list}. Cả \val{chk-rand-with} tập chọn ngẫu nhiên đều có ít nhất một
+trong số đó còn không tập tìm được nào có. Vì lần chạy được thực hiện sau khi có kết quả và chỉ
+dùng một seed nên chúng tôi không thay các tập tìm được bằng các tập đã thay. Sửa lựa chọn của tìm
+kiếm sau khi biết nó thua thì phép so sánh không còn kiểm tra LMSPS. Một phép tìm kiếm được sửa
+theo cách này cần một phép thử mới và độc lập.
+
 \input{tables/t5_groups}
 \input{tables/t9_full}
+\input{tables/t10_check}
 
 \section{Khả năng tái lập}
 \label{app:repro}

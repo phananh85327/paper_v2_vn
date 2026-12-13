@@ -4,7 +4,10 @@
 % against metapath2vec) are in the supplementary document (supplement_vn.tex, N31). A few of their
 % numbers are given here in the text. Every number is \val{} from numbers.tex. Tables: T4
 % (tab:main), T7 (tab:cost); figures: F3 (fig:sets),
-% F4 (fig:weights).
+% F4 (fig:weights). 13 December: the control run of 12 December (a1 with PCP in place of PPCCPP,
+% seed 1) as the paragraph "Một lần chạy đối chứng" at the end of 7.4, as in paper_v2, with the
+% share of random draws that hold a dense category path; their values are \val{chk-...} from
+% numbers_check.tex. The details are in the supplement's Kết quả đầy đủ.
 \section{Kết quả}
 \label{sec:results}
 
@@ -127,8 +130,18 @@ hiệu này phần lớn biến mất: mỗi sản phẩm giữ đặc trưng ri
 các tập tìm được khi đó còn thiếu, một meta-path danh mục đến được sách và nhạc, chính là chỗ chúng
 thua nhiều nhất. Tìm kiếm cũng có thể tận dụng một meta-path dày đặc kém hơn HAN, vì nó lấy trung
 bình đặc trưng của meta-path trên mọi điểm cuối, trong khi HAN chỉ chú ý trên \val{han-set-topk} láng
-giềng được chọn. Tuy nhiên, phép kiểm tra theo nhóm sản phẩm chỉ xác định được nơi xảy ra sự thua
-kém chứ chưa cho thấy một meta-path danh mục dày đặc sẽ loại bỏ được nó.
+giềng được chọn.
+
+\paragraph{Một lần chạy đối chứng.} Lần chạy với seed~1 cho mỗi kích thước thay meta-path gần
+rỗng \code{PPCCPP} mà HAN luôn loại bỏ trong \code{a1} bằng meta-path danh mục dày đặc \code{PCP} của
+M5 và M6. Hit@10 tăng từ \val{chk-a1-4-hit} lên \val{chk-f4-hit} với $M = 4$ (kém M5
+\val{chk-f4-below-m5}) và từ \val{chk-a1-6-hit} lên \val{chk-f6-hit} với $M = 6$ (kém M6
+\val{chk-f6-below-m6} vì HAN loại \val{chk-f6-dropped} meta-path gần rỗng). Ở các sản phẩm
+\code{PCCP} không đến được, khoảng cách giảm từ \val{chk-a1-4-gap-no} xuống \val{chk-f4-gap-no} và từ
+\val{chk-a1-6-gap-no} xuống \val{chk-f6-gap-no}. Điều này cũng lý giải vì sao tập ngẫu nhiên làm tốt:
+\val{chk-dense-p4}\% số tập $M = 4$ và \val{chk-dense-p6}\% số tập $M = 6$ có thể chọn đều có ít nhất
+một trong \val{chk-dense-n} ứng viên danh mục dày đặc. Một lần chạy sau khi có kết quả không thay
+đổi kết quả chính.
 
 \subsection{Các mô hình khác}
 \label{sec:res-models}

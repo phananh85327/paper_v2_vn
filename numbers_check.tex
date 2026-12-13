@@ -1,0 +1,36 @@
+% numbers_check.tex -- written by tools/make_check_vals.py --lang vi; do not edit by hand, run the script again.
+% The control run (12 Dec 2026, after the main results): a1 with PCP in place of PPCCPP, seed 1.
+% Sources: evidence/check_pcp/, numbers.tex, the HAN repo (results.csv, by_group.txt, arch.py), one LMSPS search record.
+\setval{chk-f4-hit}{0,6625}  % Hit@10, a1 with PCP in place of PPCCPP, 4 paths, seed 1 (exact 0.66250-0.66254)
+\setval{chk-f6-hit}{0,6805}  % the same swap with 6 paths (exact 0.68046-0.68047)
+\setval{chk-a1-4-hit}{0,6348}  % a1, 4 paths, seed 1 (results.csv)
+\setval{chk-a1-6-hit}{0,6658}  % a1, 6 paths, seed 1
+\setval{chk-m5-hit}{0,6647}  % M5, seed 1
+\setval{chk-m6-hit}{0,6916}  % M6, seed 1
+\setval{chk-r4-min}{0,6596}  % the five random 4-path draws at seed 1: lowest
+\setval{chk-r4-max}{0,6772}  % highest
+\setval{chk-r6-min}{0,6726}  % the five random 6-path draws at seed 1: lowest
+\setval{chk-r6-max}{0,7063}  % highest
+\setval{chk-f4-gain}{0,028}  % gain over a1, 4 paths
+\setval{chk-f6-gain}{0,015}  % gain over a1, 6 paths
+\setval{chk-f4-below-m5}{0,002}  % M5 minus the swapped set
+\setval{chk-f6-below-m6}{0,011}  % M6 minus the swapped set
+\setval{chk-f4-val}{0,2869}  % best validation BPR, swapped 4-path run
+\setval{chk-f6-val}{0,2769}  % best validation BPR, swapped 6-path run
+\setval{chk-f4-pcp-w}{1,5}  % PCP weight as a multiple of an equal share (beta x 4)
+\setval{chk-f6-pcp-w}{1,7}  % PCP weight as a multiple of an equal share (beta x 6)
+\setval{chk-f6-dropped}{2}  % near-empty paths HAN still drops at 6 paths (beta < 0.01)
+\setval{chk-f4-gap-no}{0,000}  % M5 minus the swapped set where P-C-C-P reaches nothing
+\setval{chk-f6-gap-no}{0,012}  % M6 minus the swapped set where P-C-C-P reaches nothing
+\setval{chk-a1-4-gap-no}{0,034}  % the same gap for a1 itself: numbers.tex bg-4-a1gap-no without its sign
+\setval{chk-a1-6-gap-no}{0,031}  % the same gap for a1 itself: numbers.tex bg-6-a1gap-no without its sign
+\setval{chk-f4-top1}{26,4}  % % of the full-ranking top 10 from the 1% most-reviewed products, swapped 4-path run
+\setval{chk-a1-4-top1}{25,1}  % the same for a1 (by_group.txt)
+\setval{chk-m5-top1}{25,6}  % the same for M5
+\setval{chk-f4-fhit}{0,0231}  % full-ranking Hit@10, swapped 4-path run (eval_emb.py)
+\setval{chk-f6-fhit}{0,0251}  % full-ranking Hit@10, swapped 6-path run
+\setval{chk-dense-n}{16}  % category candidates that reach (almost) every product: PCCCCP PCCCP PCCCPP PCP PCPCP PCPCPP PCPP PCPPCP PCPPP PCPPPP PCPPUP PCPUP PCPUPP PPCPP PPCPPP PPCPUP
+\setval{chk-dense-list}{\code{PCCCCP}, \code{PCCCP}, \code{PCCCPP}, \code{PCP}, \code{PCPCP}, \code{PCPCPP}, \code{PCPP}, \code{PCPPCP}, \code{PCPPP}, \code{PCPPPP}, \code{PCPPUP}, \code{PCPUP}, \code{PCPUPP}, \code{PPCPP}, \code{PPCPPP} và \code{PPCPUP}}  % the same paths, for the supplement
+\setval{chk-dense-p4}{92}  % % of all 4-path draws from the 36 with at least one (0.9177)
+\setval{chk-dense-p6}{98}  % % of all 6-path draws with at least one (0.9801)
+\setval{chk-rand-with}{10}  % of the 10 random draws in arch.py that contain one

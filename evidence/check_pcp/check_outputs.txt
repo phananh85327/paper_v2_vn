@@ -1,0 +1,22 @@
+% Output of the two follow-up commands, as pasted by the user on 12 Dec 2026 (run on the user's machine, lmsps_env).
+% 1) python review\evidence\h8_by_group.py output\AMAZON\v3_check\han_f4_a1_pcp_s1.pt output\AMAZON\v3_check\han_f6_a1_pcp_s1.pt
+data data\AMAZON, split 1: test edges by product group Book 41.0%, DVD 13.9%, Music 33.8%, Video 11.3%; P-C-C-P reaches 18.9% of products, 27.5% of test edges
+
+han_f4_a1_pcp_s1.pt: Hit@10 0.6625
+  by product group: Book 0.6298  DVD 0.7262  Music 0.6656  Video 0.6934
+  P-C-C-P reaches the product: 0.7051   does not: 0.6464
+  full-ranking top 10 of 5000 test users: mean training degree 78.5 (all products 13.4), from the top 1% most-bought 26.4%, distinct products 10928
+
+han_f6_a1_pcp_s1.pt: Hit@10 0.6805
+  by product group: Book 0.6468  DVD 0.7440  Music 0.6856  Video 0.7091
+  P-C-C-P reaches the product: 0.7238   does not: 0.6640
+  full-ranking top 10 of 5000 test users: mean training degree 81.2 (all products 13.4), from the top 1% most-bought 26.4%, distinct products 10228
+
+% 2) python eval_emb.py --emb output\AMAZON\v3_check\han_f4_a1_pcp_s1.pt output\AMAZON\v3_check\han_f6_a1_pcp_s1.pt --full-ranking
+% (every sampled metric printed "[matches stored]"; only the full-ranking lines are kept here)
+=== output\AMAZON\v3_check\han_f4_a1_pcp_s1.pt ===
+Full-ranking metrics (81984 edges, 33222 users; every product the user has no observed edge to is a candidate):
+  Hit@10 0.0231  NDCG@10 0.0115  Hit@20 0.0386  NDCG@20 0.0154  Hit@50 0.0725  NDCG@50 0.0220  MRR 0.0117  UserRecall@10 0.0252  UserNDCG@10 0.0153  UserRecall@20 0.0422  UserNDCG@20 0.0203  UserRecall@50 0.0764  UserNDCG@50 0.0285
+=== output\AMAZON\v3_check\han_f6_a1_pcp_s1.pt ===
+Full-ranking metrics (81984 edges, 33222 users; every product the user has no observed edge to is a candidate):
+  Hit@10 0.0251  NDCG@10 0.0124  Hit@20 0.0416  NDCG@20 0.0166  Hit@50 0.0788  NDCG@50 0.0239  MRR 0.0126  UserRecall@10 0.0279  UserNDCG@10 0.0169  UserRecall@20 0.0449  UserNDCG@20 0.0219  UserRecall@50 0.0830  UserNDCG@50 0.0311
