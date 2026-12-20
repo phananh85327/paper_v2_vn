@@ -354,8 +354,10 @@ def compute(D, figdir):
             put(f'v3-{m}-{key}-bottom', S(top[-1]), 'lowest of the 12', name=True)
             put(f'v3-{m}-{key}-top6-srch', M.n(sum(1 for a in top[:6] if a in SRCH)), 'LMSPS sets in the top half')
             six = [a for a in KEEP if size(a) == 6]
-            put(f'v3-{m}-{key}-top-six', M.n(sum(1 for a in top[:len(six)] if a in six)),
-                f'sets of 6 paths among the top {len(six)} places')
+            nsix = sum(1 for a in top[:len(six)] if a in six)
+            if m == 'han' and key in ('hit', 'fhit'):
+                assert nsix == len(six), 'the text says the 6-path sets take the top places in HAN on both rankings'
+            put(f'v3-{m}-{key}-top-six', M.n(nsix), f'sets of 6 paths among the top {len(six)} places')
             for g, sub in (('man', MAN), ('srch', SRCH)):
                 put(f'v3-{m}-{key}-mean-{g}', M.f(st.mean(D.mean(model, a, col) for a in sub), dg),
                     'mean of the six sets of the group')
