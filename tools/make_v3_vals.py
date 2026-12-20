@@ -72,6 +72,7 @@ class Data:
 
     def __init__(self, M, lmsps, han):
         self.M = M
+        self.han = han
         v3 = os.path.join(han, 'output', 'AMAZON', 'v3')
         self.logdir = os.path.join(v3, 'logs')
         with open(os.path.join(v3, 'results.csv'), encoding='utf-8') as fh:
@@ -317,6 +318,13 @@ def compute(D, figdir):
     put('v3-man-list', ', '.join(S(a).upper() for a in MAN), name=True)
     put('v3-man-other-n', M.n(len([a for a in MAN if a not in ('amazon_lp_manual_5', 'amazon_lp_manual_6')])),
         'manual sets besides M5 and M6')
+    later = [a for a in KEEP if a not in THREE]
+    assert all(sorted(int(x['seed']) for x in D.by[(model, a)]) == [1, 2, 3]
+               for a in KEEP for _, model in tags)
+    put('v3-later-sets', M.n(len(later)), 'sets whose seeds 2 and 3 were run on 20 December 2026')
+    commit, branch = M.git_head(D.han)
+    put('v3-repo-han-commit', r'\detokenize{' + commit + '}', 'HAN checkout these runs were read from', name=True)
+    put('v3-repo-han-branch', r'\detokenize{' + branch + '}', name=True)
 
     section('Every set: mean and SD over the three seeds')
     sds = {}
@@ -345,9 +353,23 @@ def compute(D, figdir):
             put(f'v3-{m}-{key}-top', S(top[0]), 'highest of the 12', name=True)
             put(f'v3-{m}-{key}-bottom', S(top[-1]), 'lowest of the 12', name=True)
             put(f'v3-{m}-{key}-top6-srch', M.n(sum(1 for a in top[:6] if a in SRCH)), 'LMSPS sets in the top half')
+            six = [a for a in KEEP if size(a) == 6]
+            put(f'v3-{m}-{key}-top-six', M.n(sum(1 for a in top[:len(six)] if a in six)),
+                f'sets of 6 paths among the top {len(six)} places')
             for g, sub in (('man', MAN), ('srch', SRCH)):
                 put(f'v3-{m}-{key}-mean-{g}', M.f(st.mean(D.mean(model, a, col) for a in sub), dg),
                     'mean of the six sets of the group')
+
+    section('GAT (supplement): its 3-seed mean against the best 3-seed mean of the 12 sets in either model')
+    gat_rows = D.by[('GAT', '-')]
+    assert sorted(x['seed'] for x in gat_rows) == ['1', '2', '3']
+    won = 0
+    for key, col, dg in METRICS:
+        g = st.mean(float(x[col]) for x in gat_rows)
+        best = max(D.mean(model, a, col) for _, model in tags for a in KEEP)
+        won += g > best
+    put('v3-gat-metrics-won', M.n(won), f'metrics (of {len(METRICS)}) on which GAT beats every set in both models')
+    put('v3-nmetrics', M.n(len(METRICS)), 'sampled Hit@10 and NDCG@10, full Hit@10 and Recall@20')
 
     section('Within each size: k = 4 (M5, M7, M8 against a1, a2, c) and k = 6 (M6 against a1, a2, c)')
     for m, model in tags:
@@ -380,6 +402,24 @@ def compute(D, figdir):
                 for g, sub in (('man', man), ('srch', srch)):
                     put(f'v3-{m}-{ns}-{key}-best-{g}', M.f(max(D.mean(model, a, col) for a in sub), dg))
                     put(f'v3-{m}-{ns}-{key}-worst-{g}', M.f(min(D.mean(model, a, col) for a in sub), dg))
+            # both sizes together: the 12 same-size (manual, LMSPS) pairs
+            tot = {'wins': 0.0, 'pairs': 0, 'sigm': 0, 'sigs': 0}
+            for ns in (4, 6):
+                man = [a for a in MAN if size(a) == ns]
+                srch = [a for a in SRCH if size(a) == ns]
+                vals = {a: round(D.mean(model, a, col), dg) for a in man + srch}
+                w, npairs = wins([vals[a] for a in man], [vals[a] for a in srch])
+                tot['wins'] += w
+                tot['pairs'] += npairs
+                for x in man:
+                    for y in srch:
+                        diff, p = M.welch(D.seeds(model, x, col), D.seeds(model, y, col))
+                        tot['sigm'] += diff > 0 and p < 0.05
+                        tot['sigs'] += diff < 0 and p < 0.05
+            put(f'v3-{m}-same-{key}-wins-man', rank_text(tot['wins']), 'same-size pairs won by the manual set, both sizes')
+            put(f'v3-{m}-same-{key}-pairs', M.n(tot['pairs']))
+            put(f'v3-{m}-same-{key}-sig-man', M.n(tot['sigm']), 'of them with Welch p < 0.05')
+            put(f'v3-{m}-same-{key}-sig-srch', M.n(tot['sigs']), 'pairs where the LMSPS set is higher with p < 0.05')
 
     section('Spread over each size and the validation picks (3-seed means)')
     for m, model in tags:
@@ -392,6 +432,9 @@ def compute(D, figdir):
         pick = min(KEEP, key=lambda a: D.mean(model, a, 'val_bpr'))
         put(f'v3-{m}-valpick', S(pick), 'lowest mean validation BPR among the 12 sets', name=True)
         put(f'v3-{m}-valpick-upper', S(pick).upper() if pick in MAN else S(pick), name=True)
+        best = max(KEEP, key=lambda a: D.mean(model, a, 'hit10'))
+        assert best == pick, f'{model}: the text says the validation pick {S(pick)} is also the top set ({S(best)})'
+        put(f'v3-{m}-valpick-hit', M.f(D.mean(model, pick, 'hit10'), 3), 'its mean test Hit@10, the highest of the 12')
         vv = [D.mean(model, a, 'val_bpr') for a in KEEP]
         put(f'v3-{m}-valtest-rho', M.ms(M.spearman(vv, [D.mean(model, a, 'hit10') for a in KEEP]), 2),
             'mean validation BPR against mean test Hit@10, 12 sets (negative: lower loss, higher Hit@10)')
@@ -429,6 +472,7 @@ def compute(D, figdir):
     section('Dense category paths within the kept sets of 4 and 6 paths (3-seed means)')
     for ns in (4, 6):
         sub = [a for a in KEEP if size(a) == ns]
+        assert all(dense(D.sets[a], M) == (a in MAN) for a in sub), 'the text says the split is exact'
         yes = [D.mean('HAN', a, 'hit10') for a in sub if dense(D.sets[a], M)]
         no = [D.mean('HAN', a, 'hit10') for a in sub if not dense(D.sets[a], M)]
         for k, z in (('dense', yes), ('nodense', no)):

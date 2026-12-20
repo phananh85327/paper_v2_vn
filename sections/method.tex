@@ -1,5 +1,7 @@
 % sections/method.tex -- Section 5 (paper_v2_vn, translated in L5 from paper_v2's
-% sections/method.tex; terms as in glossary_vn.tex). Every number is \val{} from numbers.tex.
+% sections/method.tex; terms as in glossary_vn.tex). Every number is \val{} from numbers.tex or
+% numbers_v3.tex. On 20 December 2026 (12-set design) the GAT and popularity paragraph left for the
+% supplement and a paragraph on the names HAN / HAN+LMSPS took its place.
 % Figure: figures/f2_ties.tex (F2). F1 (the overview), the changes from the base papers with their
 % reasons and the search's details are in the supplementary document (supplement_vn.tex, N31). The
 % key settings are in Section 6.
@@ -87,8 +89,7 @@ thuận giữa các lần chạy cao hơn mức ngẫu nhiên, nhưng không nhi
 \val{search-null-share-6}\% số loạt chạy xáo trộn có số lựa chọn khác nhau ít như vậy.
 
 \paragraph{Những gì được chuyển cho các mô hình.} Mỗi kích thước chuyển giao \code{a1}, \code{a2}
-và \code{c} (Bảng~\ref{tab:sets}). Tập \code{a1} là đối tượng của phép so sánh chính với các tập thủ
-công, đã được cố định từ trước. Ngưỡng dung sai $\delta$ được cố định trước các lần chạy cuối, dựa
+và \code{c} (Bảng~\ref{tab:sets}). Cả sáu tập được đưa vào HAN và metapath2vec như nhau. Ngưỡng dung sai $\delta$ được cố định trước các lần chạy cuối, dựa
 trên nhiễu giữa các lần chạy trước đó. Các điểm trung bình không phụ thuộc vào nó. Một $\delta$
 nhỏ hơn cũng không làm thay đổi \code{a1} lẫn \code{a2}.
 
@@ -105,7 +106,7 @@ bước qua người dùng sẽ nối một sản phẩm với phần lớn kho 
 cho mỗi sản phẩm một cạnh tự nối. \emph{Người dùng:} HAN chỉ mã hóa các sản phẩm. Mỗi
 người dùng có một embedding tự do và một cặp được tính điểm bằng công thức~\eqref{eq:score} với BPR.
 Các embedding người dùng chiếm \val{han-user-params}~triệu trong số
-\val{han-params-min}--\val{han-params-max}~triệu tham số của HAN. \emph{Trọng số meta-path:} tầng
+\val{v3-han-params-min}--\val{v3-han-params-max}~triệu tham số của HAN. \emph{Trọng số meta-path:} tầng
 chú ý của mọi meta-path bắt đầu từ cùng trọng số, còn $\beta$ được giữ bằng nhau trong
 \val{han-set-beta-warmup} epoch đầu. Nếu các tầng chú ý được khởi tạo ngẫu nhiên khác nhau cho từng meta-path, trọng số mà HAN gán cho
 một meta-path sẽ phụ thuộc vào vị trí của nó trong danh sách meta-path. Không có giai đoạn khởi động, một meta-path đã chiếm toàn bộ
@@ -118,11 +119,8 @@ Chúng tôi đi mọi meta-path của một tập cùng nhau, mỗi meta-path nh
 bằng công thức~\eqref{eq:score}. Người dùng chỉ được tiếp cận qua các meta-path có \code{U}, nên
 một tập không có meta-path nào như vậy sẽ để người dùng không được huấn luyện.
 
-\paragraph{GAT và mô hình phổ biến.} Làm đối chứng không dùng meta-path, một mạng chú ý đồ thị
-\citep{velickovic2018graph} được huấn luyện với BPR, chạy trên hợp của mọi quan hệ, bỏ qua kiểu nút
-ngoại trừ một phép chiếu đầu vào cho mỗi kiểu: đây là mô hình cơ sở đồng nhất của bộ đánh giá chuẩn
-HGB \citep{lv2021hgb}. Người dùng và sản phẩm cùng từ một mạng, nên một người dùng được dựng từ
-các sản phẩm mà người đó đã nhận xét. Mỗi bước huấn luyện bỏ các cạnh dương của chính nó khỏi đồ
-thị mà nó chạy trên, vì một cạnh giữ lại không bao giờ nằm trong đồ thị. Mô hình phổ biến tính
-điểm một sản phẩm bằng số người dùng huấn luyện của nó (bằng điểm thì xếp ngẫu nhiên) và đưa ra
-cùng một bảng xếp hạng cho mọi người dùng.
+\paragraph{Cách gọi.} Chúng tôi gọi HAN dùng một tập thủ công là HAN và HAN dùng một tập do LMSPS
+chọn là HAN+LMSPS. Cách gọi metapath2vec và metapath2vec+\allowbreak LMSPS cũng tương tự. Dấu + chỉ hai bước nối
+tiếp: LMSPS chọn tập trước, rồi mô hình được huấn luyện với tập đó như với một tập thủ công. LMSPS và
+mô hình không được huấn luyện cùng nhau. Tài liệu bổ sung mô tả GAT, một mô hình không dùng meta-path mà chúng
+tôi dùng làm mốc tham chiếu.

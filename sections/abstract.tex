@@ -1,19 +1,23 @@
-% sections/abstract.tex -- the abstract (paper_v2_vn, translated in L2 from paper_v2's
-% sections/abstract.tex, as the sample of the style; terms as in glossary_vn.tex). Every number is
-% \val{} from numbers.tex.
+% sections/abstract.tex -- the abstract (paper_v2_vn). Rewritten on 20 December 2026 for the 12-set
+% design: six manual sets against six LMSPS sets, three seeds each, named HAN / HAN+LMSPS and
+% metapath2vec / metapath2vec+LMSPS; no random sets, popularity model or GAT in the main text.
+% Terms as in glossary_vn.tex. Every number is \val{} from numbers.tex or numbers_v3.tex.
 HAN và các mô hình tương tự khai thác đồ thị không đồng nhất thông qua các meta-path, vốn thường
 được chọn thủ công. Các meta-path do phương pháp tìm kiếm LMSPS tìm được đã giúp HAN phân loại nút
 tốt hơn, nhưng việc tìm kiếm như vậy có đáng với chi phí trong bài toán gợi ý hay không thì chưa
-được kiểm chứng. Trên Amazon-Meta, chúng tôi so sánh hai cách chọn meta-path cho HAN từ cùng một tập
-\val{search-cands} ứng viên: thủ công (cố định từ trước) và bằng LMSPS được điều chỉnh cho bài toán
-dự đoán liên kết (tổng hợp từ \val{search-runs} lần chạy), với các tập chọn ngẫu nhiên làm đối
-chứng. Mọi tập được thử nghiệm trên HAN và metapath2vec. Các tập tìm được kém các tập thủ công
-\val{han-6-hit-relabs}--\val{han-4-hit-relabs}\% theo độ đo đã cố định từ trước và chỉ ngang bằng
-khi xếp hạng toàn bộ, sau khoảng \val{search-total-h}~giờ~GPU tìm kiếm. Phần thua kém chủ yếu nằm
-ở sách và nhạc, những sản phẩm mà các meta-path danh mục của các tập tìm được không đến được. Đối
-chứng ngẫu nhiên cho thấy việc chọn meta-path ít ảnh hưởng đến HAN trên lược đồ này: mọi tập cùng
-kích thước chỉ chênh nhau trong phạm vi \val{han-4-span} Hit@10 và các tập chọn ngẫu nhiên đạt kết
-quả ít nhất ngang bằng cả hai cách. Với HAN trên lược đồ nhỏ này, kết quả của tìm kiếm tự động khá
-gần với thiết kế thủ công, vì vậy lựa chọn giữa hai cách tùy thuộc vào bối cảnh: thiết kế thủ công
-tốt hơn khi có chuyên gia làm được việc này trong thời gian ngắn hơn thời gian tìm kiếm, còn tìm
-kiếm cho các tập gần tương đương mà không cần kiến thức chuyên môn.
+được kiểm chứng. Trên Amazon-Meta, chúng tôi so sánh HAN và metapath2vec dùng các tập meta-path thủ
+công, vốn được cố định từ trước, với HAN+LMSPS và metapath2vec+\allowbreak LMSPS dùng các tập do LMSPS chọn từ
+cùng \val{search-cands} ứng viên. LMSPS được điều chỉnh cho bài toán dự đoán liên kết và kết quả của
+nó được tổng hợp từ \val{search-runs} lần chạy cho mỗi kích thước tập. Mỗi bên có
+\val{v3-nsets-man} tập và mỗi tập được huấn luyện với \val{v3-seeds} seed. Theo độ đo đã cố định từ
+trước, ở cùng kích thước tập, HAN+LMSPS kém HAN \val{v3-han-4-hit-relabs}\% với bốn meta-path và
+\val{v3-han-6-hit-relabs}\% với sáu meta-path. Tập thủ công cao hơn trong cả
+\val{v3-han-same-hit-pairs} cặp tập cùng kích thước, \val{v3-han-same-hit-sig-man} cặp với
+$p < 0,05$. Trên metapath2vec, khoảng cách này còn rộng hơn. Khi xếp hạng toàn bộ, HAN+LMSPS nhỉnh
+hơn HAN \val{v3-han-4-fhit-relabs}\% với bốn meta-path và ngang bằng với sáu meta-path. Các kết quả
+này có được sau khoảng \val{search-total-h}~giờ~GPU tìm kiếm. Với sáu meta-path, phần thua kém tập
+trung ở những sản phẩm mà các meta-path danh mục của các tập tìm được không đến được, phần lớn là
+sách và nhạc. Kết quả của tìm kiếm tự động khá gần với thiết kế thủ công, vì vậy lựa chọn giữa hai
+cách tùy thuộc vào bối cảnh: thiết kế thủ công tốt hơn khi có chuyên gia làm được việc này trong
+thời gian ngắn hơn thời gian tìm kiếm, còn tìm kiếm cho các tập gần tương đương mà không cần kiến
+thức chuyên môn.

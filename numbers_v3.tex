@@ -15,6 +15,9 @@
 \setval{v3-hops-max}{5}  % longest path in the 12 sets, hops
 \setval{v3-man-list}{M2, M3, M5, M6, M7, M8}
 \setval{v3-man-other-n}{4}  % manual sets besides M5 and M6
+\setval{v3-later-sets}{8}  % sets whose seeds 2 and 3 were run on 20 December 2026
+\setval{v3-repo-han-commit}{\detokenize{3eee73f}}  % HAN checkout these runs were read from
+\setval{v3-repo-han-branch}{\detokenize{claude/han-review}}
 
 % --- Every set: mean and SD over the three seeds -----------------------------------------------------
 \setval{v3-han-f4a1-hit-mean}{0,635}
@@ -293,6 +296,7 @@
 \setval{v3-han-hit-top}{m6}  % highest of the 12
 \setval{v3-han-hit-bottom}{f4a1}  % lowest of the 12
 \setval{v3-han-hit-top6-srch}{3}  % LMSPS sets in the top half
+\setval{v3-han-hit-top-six}{4}  % sets of 6 paths among the top 4 places
 \setval{v3-han-hit-mean-man}{0,661}  % mean of the six sets of the group
 \setval{v3-han-hit-mean-srch}{0,656}  % mean of the six sets of the group
 \setval{v3-han-f4a1-ndcg-rank}{12}
@@ -313,6 +317,7 @@
 \setval{v3-han-ndcg-top}{m6}  % highest of the 12
 \setval{v3-han-ndcg-bottom}{f4a1}  % lowest of the 12
 \setval{v3-han-ndcg-top6-srch}{4}  % LMSPS sets in the top half
+\setval{v3-han-ndcg-top-six}{4}  % sets of 6 paths among the top 4 places
 \setval{v3-han-ndcg-mean-man}{0,425}  % mean of the six sets of the group
 \setval{v3-han-ndcg-mean-srch}{0,426}  % mean of the six sets of the group
 \setval{v3-han-f4a1-fhit-rank}{10}
@@ -333,6 +338,7 @@
 \setval{v3-han-fhit-top}{f6c}  % highest of the 12
 \setval{v3-han-fhit-bottom}{m2}  % lowest of the 12
 \setval{v3-han-fhit-top6-srch}{5}  % LMSPS sets in the top half
+\setval{v3-han-fhit-top-six}{4}  % sets of 6 paths among the top 4 places
 \setval{v3-han-fhit-mean-man}{0,0211}  % mean of the six sets of the group
 \setval{v3-han-fhit-mean-srch}{0,0232}  % mean of the six sets of the group
 \setval{v3-han-f4a1-frec-rank}{10}
@@ -353,6 +359,7 @@
 \setval{v3-han-frec-top}{f6c}  % highest of the 12
 \setval{v3-han-frec-bottom}{m2}  % lowest of the 12
 \setval{v3-han-frec-top6-srch}{4}  % LMSPS sets in the top half
+\setval{v3-han-frec-top-six}{4}  % sets of 6 paths among the top 4 places
 \setval{v3-han-frec-mean-man}{0,0382}  % mean of the six sets of the group
 \setval{v3-han-frec-mean-srch}{0,0420}  % mean of the six sets of the group
 \setval{v3-mtv-f4a1-hit-rank}{9}
@@ -373,6 +380,7 @@
 \setval{v3-mtv-hit-top}{m5}  % highest of the 12
 \setval{v3-mtv-hit-bottom}{f6a1}  % lowest of the 12
 \setval{v3-mtv-hit-top6-srch}{1}  % LMSPS sets in the top half
+\setval{v3-mtv-hit-top-six}{1}  % sets of 6 paths among the top 4 places
 \setval{v3-mtv-hit-mean-man}{0,631}  % mean of the six sets of the group
 \setval{v3-mtv-hit-mean-srch}{0,602}  % mean of the six sets of the group
 \setval{v3-mtv-f4a1-ndcg-rank}{8}
@@ -393,6 +401,7 @@
 \setval{v3-mtv-ndcg-top}{m6}  % highest of the 12
 \setval{v3-mtv-ndcg-bottom}{f6a1}  % lowest of the 12
 \setval{v3-mtv-ndcg-top6-srch}{1}  % LMSPS sets in the top half
+\setval{v3-mtv-ndcg-top-six}{1}  % sets of 6 paths among the top 4 places
 \setval{v3-mtv-ndcg-mean-man}{0,420}  % mean of the six sets of the group
 \setval{v3-mtv-ndcg-mean-srch}{0,397}  % mean of the six sets of the group
 \setval{v3-mtv-f4a1-fhit-rank}{5,5}
@@ -413,6 +422,7 @@
 \setval{v3-mtv-fhit-top}{m3}  % highest of the 12
 \setval{v3-mtv-fhit-bottom}{m8}  % lowest of the 12
 \setval{v3-mtv-fhit-top6-srch}{3}  % LMSPS sets in the top half
+\setval{v3-mtv-fhit-top-six}{1}  % sets of 6 paths among the top 4 places
 \setval{v3-mtv-fhit-mean-man}{0,0286}  % mean of the six sets of the group
 \setval{v3-mtv-fhit-mean-srch}{0,0290}  % mean of the six sets of the group
 \setval{v3-mtv-f4a1-frec-rank}{8}
@@ -433,8 +443,13 @@
 \setval{v3-mtv-frec-top}{m3}  % highest of the 12
 \setval{v3-mtv-frec-bottom}{m8}  % lowest of the 12
 \setval{v3-mtv-frec-top6-srch}{2}  % LMSPS sets in the top half
+\setval{v3-mtv-frec-top-six}{1}  % sets of 6 paths among the top 4 places
 \setval{v3-mtv-frec-mean-man}{0,0501}  % mean of the six sets of the group
 \setval{v3-mtv-frec-mean-srch}{0,0456}  % mean of the six sets of the group
+
+% --- GAT (supplement): its 3-seed mean against the best 3-seed mean of the 12 sets in either model ---
+\setval{v3-gat-metrics-won}{4}  % metrics (of 4) on which GAT beats every set in both models
+\setval{v3-nmetrics}{4}  % sampled Hit@10 and NDCG@10, full Hit@10 and Recall@20
 
 % --- Within each size: k = 4 (M5, M7, M8 against a1, a2, c) and k = 6 (M6 against a1, a2, c) ---------
 \setval{v3-han-4-hit-wins-man}{9}  % of 9 (manual, LMSPS) pairs with 4 paths
@@ -463,6 +478,10 @@
 \setval{v3-han-6-hit-worst-man}{0,687}
 \setval{v3-han-6-hit-best-srch}{0,666}
 \setval{v3-han-6-hit-worst-srch}{0,666}
+\setval{v3-han-same-hit-wins-man}{12}  % same-size pairs won by the manual set, both sizes
+\setval{v3-han-same-hit-pairs}{12}
+\setval{v3-han-same-hit-sig-man}{10}  % of them with Welch p < 0.05
+\setval{v3-han-same-hit-sig-srch}{0}  % pairs where the LMSPS set is higher with p < 0.05
 \setval{v3-han-4-ndcg-wins-man}{6,5}  % of 9 (manual, LMSPS) pairs with 4 paths
 \setval{v3-han-4-ndcg-pairs}{9}
 \setval{v3-han-4-ndcg-sig-man}{3}  % pairs where the manual set is higher, Welch p < 0.05
@@ -489,6 +508,10 @@
 \setval{v3-han-6-ndcg-worst-man}{0,449}
 \setval{v3-han-6-ndcg-best-srch}{0,435}
 \setval{v3-han-6-ndcg-worst-srch}{0,435}
+\setval{v3-han-same-ndcg-wins-man}{9,5}  % same-size pairs won by the manual set, both sizes
+\setval{v3-han-same-ndcg-pairs}{12}
+\setval{v3-han-same-ndcg-sig-man}{6}  % of them with Welch p < 0.05
+\setval{v3-han-same-ndcg-sig-srch}{0}  % pairs where the LMSPS set is higher with p < 0.05
 \setval{v3-han-4-fhit-wins-man}{3}  % of 9 (manual, LMSPS) pairs with 4 paths
 \setval{v3-han-4-fhit-pairs}{9}
 \setval{v3-han-4-fhit-sig-man}{0}  % pairs where the manual set is higher, Welch p < 0.05
@@ -515,6 +538,10 @@
 \setval{v3-han-6-fhit-worst-man}{0,0246}
 \setval{v3-han-6-fhit-best-srch}{0,0247}
 \setval{v3-han-6-fhit-worst-srch}{0,0242}
+\setval{v3-han-same-fhit-wins-man}{5}  % same-size pairs won by the manual set, both sizes
+\setval{v3-han-same-fhit-pairs}{12}
+\setval{v3-han-same-fhit-sig-man}{0}  % of them with Welch p < 0.05
+\setval{v3-han-same-fhit-sig-srch}{2}  % pairs where the LMSPS set is higher with p < 0.05
 \setval{v3-han-4-frec-wins-man}{4}  % of 9 (manual, LMSPS) pairs with 4 paths
 \setval{v3-han-4-frec-pairs}{9}
 \setval{v3-han-4-frec-sig-man}{0}  % pairs where the manual set is higher, Welch p < 0.05
@@ -541,6 +568,10 @@
 \setval{v3-han-6-frec-worst-man}{0,0442}
 \setval{v3-han-6-frec-best-srch}{0,0447}
 \setval{v3-han-6-frec-worst-srch}{0,0442}
+\setval{v3-han-same-frec-wins-man}{4,5}  % same-size pairs won by the manual set, both sizes
+\setval{v3-han-same-frec-pairs}{12}
+\setval{v3-han-same-frec-sig-man}{0}  % of them with Welch p < 0.05
+\setval{v3-han-same-frec-sig-srch}{1}  % pairs where the LMSPS set is higher with p < 0.05
 \setval{v3-mtv-4-hit-wins-man}{8}  % of 9 (manual, LMSPS) pairs with 4 paths
 \setval{v3-mtv-4-hit-pairs}{9}
 \setval{v3-mtv-4-hit-sig-man}{8}  % pairs where the manual set is higher, Welch p < 0.05
@@ -567,6 +598,10 @@
 \setval{v3-mtv-6-hit-worst-man}{0,637}
 \setval{v3-mtv-6-hit-best-srch}{0,599}
 \setval{v3-mtv-6-hit-worst-srch}{0,589}
+\setval{v3-mtv-same-hit-wins-man}{11}  % same-size pairs won by the manual set, both sizes
+\setval{v3-mtv-same-hit-pairs}{12}
+\setval{v3-mtv-same-hit-sig-man}{11}  % of them with Welch p < 0.05
+\setval{v3-mtv-same-hit-sig-srch}{1}  % pairs where the LMSPS set is higher with p < 0.05
 \setval{v3-mtv-4-ndcg-wins-man}{5,5}  % of 9 (manual, LMSPS) pairs with 4 paths
 \setval{v3-mtv-4-ndcg-pairs}{9}
 \setval{v3-mtv-4-ndcg-sig-man}{5}  % pairs where the manual set is higher, Welch p < 0.05
@@ -593,6 +628,10 @@
 \setval{v3-mtv-6-ndcg-worst-man}{0,431}
 \setval{v3-mtv-6-ndcg-best-srch}{0,393}
 \setval{v3-mtv-6-ndcg-worst-srch}{0,384}
+\setval{v3-mtv-same-ndcg-wins-man}{8,5}  % same-size pairs won by the manual set, both sizes
+\setval{v3-mtv-same-ndcg-pairs}{12}
+\setval{v3-mtv-same-ndcg-sig-man}{8}  % of them with Welch p < 0.05
+\setval{v3-mtv-same-ndcg-sig-srch}{2}  % pairs where the LMSPS set is higher with p < 0.05
 \setval{v3-mtv-4-fhit-wins-man}{0,5}  % of 9 (manual, LMSPS) pairs with 4 paths
 \setval{v3-mtv-4-fhit-pairs}{9}
 \setval{v3-mtv-4-fhit-sig-man}{0}  % pairs where the manual set is higher, Welch p < 0.05
@@ -619,6 +658,10 @@
 \setval{v3-mtv-6-fhit-worst-man}{0,0314}
 \setval{v3-mtv-6-fhit-best-srch}{0,0275}
 \setval{v3-mtv-6-fhit-worst-srch}{0,0261}
+\setval{v3-mtv-same-fhit-wins-man}{3,5}  % same-size pairs won by the manual set, both sizes
+\setval{v3-mtv-same-fhit-pairs}{12}
+\setval{v3-mtv-same-fhit-sig-man}{3}  % of them with Welch p < 0.05
+\setval{v3-mtv-same-fhit-sig-srch}{7}  % pairs where the LMSPS set is higher with p < 0.05
 \setval{v3-mtv-4-frec-wins-man}{2}  % of 9 (manual, LMSPS) pairs with 4 paths
 \setval{v3-mtv-4-frec-pairs}{9}
 \setval{v3-mtv-4-frec-sig-man}{1}  % pairs where the manual set is higher, Welch p < 0.05
@@ -645,6 +688,10 @@
 \setval{v3-mtv-6-frec-worst-man}{0,0565}
 \setval{v3-mtv-6-frec-best-srch}{0,0416}
 \setval{v3-mtv-6-frec-worst-srch}{0,0393}
+\setval{v3-mtv-same-frec-wins-man}{5}  % same-size pairs won by the manual set, both sizes
+\setval{v3-mtv-same-frec-pairs}{12}
+\setval{v3-mtv-same-frec-sig-man}{4}  % of them with Welch p < 0.05
+\setval{v3-mtv-same-frec-sig-srch}{6}  % pairs where the LMSPS set is higher with p < 0.05
 
 % --- Spread over each size and the validation picks (3-seed means) -----------------------------------
 \setval{v3-han-4-hit-span}{0,029}  % range over the 6 sets with 4 paths
@@ -655,6 +702,7 @@
 \setval{v3-han-6-nsets}{4}
 \setval{v3-han-valpick}{m6}  % lowest mean validation BPR among the 12 sets
 \setval{v3-han-valpick-upper}{M6}
+\setval{v3-han-valpick-hit}{0,687}  % its mean test Hit@10, the highest of the 12
 \setval{v3-han-valtest-rho}{\ensuremath{-0,85}}  % mean validation BPR against mean test Hit@10, 12 sets (negative: lower loss, higher Hit@10)
 \setval{v3-han-valfull-rho}{\ensuremath{-0,50}}
 \setval{v3-mtv-4-hit-span}{0,040}  % range over the 6 sets with 4 paths
@@ -665,6 +713,7 @@
 \setval{v3-mtv-6-nsets}{4}
 \setval{v3-mtv-valpick}{m5}  % lowest mean validation BPR among the 12 sets
 \setval{v3-mtv-valpick-upper}{M5}
+\setval{v3-mtv-valpick-hit}{0,640}  % its mean test Hit@10, the highest of the 12
 \setval{v3-mtv-valtest-rho}{\ensuremath{-0,99}}  % mean validation BPR against mean test Hit@10, 12 sets (negative: lower loss, higher Hit@10)
 \setval{v3-mtv-valfull-rho}{\ensuremath{-0,21}}
 

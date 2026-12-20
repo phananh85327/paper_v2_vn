@@ -1,31 +1,34 @@
 % sections/discussion.tex -- the conclusion (paper_v2_vn). Since 20 November (N26) there is no
-% Discussion or Threats section: their main points are in Section 7 (why the searched sets lose, why
-% GAT leads) and in the conclusion below (the cheapest choice, who should judge a search, the
-% limitations). The two minor limitations, in an appendix from N26, are back here since N31. Every
-% number is \val{} from numbers.tex. 13 December: future work (1) names the fix of the search, as
-% the control run of 7.4 answers the old item (whether a dense category path closes the gap).
+% Discussion or Threats section: their main points are in Section 7 (why the searched sets lose) and in
+% the conclusion below (the context-dependent choice, who should judge a search, the limitations). The
+% two minor limitations, in an appendix from N26, are back here since N31. 13 December: future work (1)
+% names the fix of the search, as the control run of 7.4 answers the old item (whether a dense category
+% path closes the gap). 20 December 2026 (12-set design): the conclusion follows the same-size
+% comparison with three seeds for every set. The random-control argument, the GAT and user-representation
+% claim and the random-set test in the lesson are gone. The limitations add the two search sizes, the
+% 12-set comparison set after the seed-1 results (with the comparison fixed in advance, a1 against M5
+% and M6, pointing the same way) and the meta-path-only scope. Every number is \val{} from numbers.tex
+% or numbers_v3.tex.
 \section{Kết luận}
 \label{sec:conclusion}
 
 Trên một phiên bản Amazon-Meta đã làm sạch với ba kiểu nút và \val{search-cands} meta-path ứng
 viên, kết quả của tìm kiếm meta-path tự động khá gần với thiết kế thủ công cho gợi ý sản phẩm dựa
-trên HAN: các tập mà một phép tìm kiếm gồm \val{search-runs-total} lần chạy chọn ra kém các tập thủ
-công \val{han-6-hit-relabs}--\val{han-4-hit-relabs}\% theo độ đo đã cố định từ trước và ngang bằng
-chúng khi xếp hạng toàn bộ. Sự thua kém chủ yếu nằm ở những sản phẩm mà các meta-path danh mục của
-các tập tìm được không đến được. Vì vậy, nên chọn cách nào tùy thuộc vào bối cảnh. Nếu có chuyên
-gia để thiết kế được meta-path trong thời gian ngắn hơn thời gian tìm kiếm, ở đây sẽ khoảng
-\val{search-total-h}~giờ~GPU, thiết kế thủ công là lựa chọn tốt hơn. Nếu không có chuyên gia,
-tìm kiếm tự động cho các tập gần với thiết kế thủ công mà không cần kiến thức chuyên môn. Tuy
-nhiên, đối chứng ngẫu nhiên cho thấy trên lược đồ nhỏ này việc chọn meta-path ít ảnh hưởng: các
-tập chọn ngẫu nhiên từ cùng các ứng viên vốn không tốn chi phí, đạt kết quả ít nhất ngang bằng
-cả hai cách (Mục~\ref{sec:res-random}). Lợi thế của tìm kiếm (nếu có) nhiều khả năng nằm ở những
-lược đồ lớn hơn, nơi cả thiết kế thủ công lẫn chọn ngẫu nhiên đều khó, điều mà nghiên cứu này chưa
-kiểm chứng. Một GAT không phân biệt kiểu vượt cả hai mô hình dùng meta-path.
+trên HAN. Ở cùng kích thước tập, các tập mà một phép tìm kiếm gồm \val{search-runs-total} lần chạy
+chọn ra kém các tập thủ công \val{v3-han-4-hit-relabs}--\val{v3-han-6-hit-relabs}\% theo độ đo đã cố
+định từ trước, với \val{v3-han-same-hit-sig-man} trên \val{v3-han-same-hit-pairs} cặp có $p < 0,05$.
+Khi xếp hạng toàn bộ, chúng nhỉnh hơn với bốn meta-path và ngang bằng với sáu meta-path. Với sáu
+meta-path, sự thua kém chủ yếu nằm ở những sản phẩm mà các meta-path danh mục của các tập tìm được
+không đến được. Vì vậy, nên chọn cách nào tùy thuộc vào bối cảnh. Nếu có chuyên gia để thiết kế được
+meta-path trong thời gian ngắn hơn thời gian tìm kiếm, ở đây khoảng \val{search-total-h}~giờ~GPU,
+thiết kế thủ công là lựa chọn tốt hơn. Nếu không có chuyên gia, tìm kiếm tự động cho các tập gần với
+thiết kế thủ công mà không cần kiến thức chuyên môn. Lợi thế của tìm kiếm (nếu có) nhiều khả năng nằm
+ở những lược đồ lớn hơn, nơi thiết kế thủ công khó, điều mà nghiên cứu này chưa kiểm chứng.
 
 Bài học chính là một phương pháp tìm kiếm cho một mô hình gợi ý nên được đánh giá bằng chính mô hình
-gợi ý đó, như RMS đã làm \citep{ning2022automatic}, hoặc ít nhất được kiểm tra so với các tập chọn
-ngẫu nhiên từ chính các ứng viên của nó. Các tập mà mạng riêng của LMSPS đánh giá là tốt nhất không
-phải là các tập tốt nhất đối với HAN. Mức cải thiện của LMSPS trên HAN
+gợi ý đó, như RMS đã làm \citep{ning2022automatic}. Theo độ đo đã cố định từ trước, các tập mà mạng
+riêng của LMSPS đánh giá là tốt nhất không phải là các tập tốt nhất đối với HAN: LMSPS xếp hạng cao
+các meta-path danh mục gần rỗng mà HAN loại bỏ phần lớn. Mức cải thiện của LMSPS trên HAN
 \citep[Bảng~4]{li2024longrange} được đo trên bài toán phân loại nút, nơi mỗi nút được mã hóa từ vùng
 lân cận của nó. Trong bài toán dự đoán liên kết của chúng tôi, phần lớn tham số của HAN là các
 embedding người dùng tự do mà không meta-path nào định hình.
@@ -34,16 +37,21 @@ embedding người dùng tự do mà không meta-path nào định hình.
 meta-path phía sản phẩm. Phép chia ngẫu nhiên duy nhất bỏ qua ngày nhận xét, điều cho phép mô
 hình học từ các tương tác về sau và có thể làm thay đổi thứ hạng của các mô hình
 \citep{ji2023leakage,meng2020splitting}. Mọi tập dùng chung một cấu hình không tinh chỉnh. Khi giai
-đoạn khởi động trọng số meta-path ngắn hơn, tập tìm được lại vượt tập thủ công ở sáu meta-path,
-trong một phép kiểm tra chỉ dùng một seed (Mục~\ref{sec:res-sensitivity}). Phép tìm kiếm của chúng
+đoạn khởi động trọng số meta-path ngắn hơn, cả ba tập tìm được với sáu meta-path lại vượt tập thủ
+công, trong một phép kiểm tra chỉ dùng một seed (Mục~\ref{sec:res-sensitivity}). Tìm kiếm chỉ được
+chạy ở hai kích thước tập, nên phép so sánh cùng kích thước chỉ có $M = 4$ và $M = 6$ meta-path. Các
+tập và độ đo chính được cố định từ trước, nhưng phép so sánh giữa \val{v3-nsets} tập được đặt ra sau
+khi đã có kết quả seed~1 của mọi tập. Phép so sánh đã đặt từ trước giữa \code{a1} với M5 và M6 cho kết
+quả cùng chiều (\val{han-4-hit-pt} và \val{han-6-hit-pt}). Bài báo chỉ so sánh các mô hình dùng
+meta-path. Một GAT không phân biệt kiểu được báo cáo trong tài liệu bổ sung. Phép tìm kiếm của chúng
 tôi nhỏ hơn so với bài báo gốc vì được định cỡ cho một GPU. Các lần chạy của nó đồng thuận hơn mức
-ngẫu nhiên, nhưng một phép tìm kiếm lớn hơn có thể chọn khác. Các tập thủ công được thiết kế theo các nguyên
-tắc nêu rõ chứ không phải bởi một chuyên gia về lĩnh vực này, nên một chuyên gia có thể chọn những
-tập khác. Việc huấn luyện HAN chưa hội tụ hẳn: BPR xác thực còn cải thiện tới \val{han-gain-max}
-trong mười epoch cuối, nhưng với các tập tìm được thì nhiều nhất chỉ \val{searched-gain-max}. Do
-đó, huấn luyện lâu hơn nhiều khả năng sẽ nới rộng hơn là thu hẹp khoảng cách giữa hai cách. Sản
-phẩm chỉ liên kết với các danh mục lá (Mục~\ref{sec:data}). Nếu liên kết mọi danh mục cấp trên, các
-ứng viên và lựa chọn của tìm kiếm sẽ khác.
+ngẫu nhiên, nhưng một phép tìm kiếm lớn hơn có thể chọn khác. Các tập thủ công được thiết kế theo các
+nguyên tắc nêu rõ chứ không phải bởi một chuyên gia về lĩnh vực này, nên một chuyên gia có thể chọn
+những tập khác. Việc huấn luyện HAN chưa hội tụ hẳn: BPR xác thực còn cải thiện tới
+\val{v3-han-gain-max} trong mười epoch cuối, nhưng với các tập tìm được thì nhiều nhất chỉ
+\val{v3-searched-gain-max}. Do đó, huấn luyện lâu hơn nhiều khả năng sẽ nới rộng hơn là thu hẹp
+khoảng cách giữa hai cách. Sản phẩm chỉ liên kết với các danh mục lá (Mục~\ref{sec:data}). Nếu liên
+kết mọi danh mục cấp trên, các ứng viên và lựa chọn của tìm kiếm sẽ khác.
 
 Hướng nghiên cứu tiếp theo gồm: (1) một phép tìm kiếm thấy đặc trưng của chính sản
 phẩm hoặc bỏ qua meta-path gần rỗng, (2) một phép tìm kiếm được đánh giá bằng chính mô hình gợi

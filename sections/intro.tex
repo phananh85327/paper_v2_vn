@@ -1,6 +1,7 @@
 % sections/intro.tex -- Section 1 (paper_v2_vn, translated in L4 from paper_v2's
-% sections/intro.tex; terms as in glossary_vn.tex). The claims stay within paper_v2's; every number
-% is \val{} from numbers.tex.
+% sections/intro.tex; terms as in glossary_vn.tex). Rewritten on 20 December 2026 for the 12-set
+% design (no random sets, popularity model or GAT in the main text). Every number is \val{} from
+% numbers.tex or numbers_v3.tex.
 \section{Giới thiệu}
 \label{sec:intro}
 
@@ -21,39 +22,39 @@ Hướng phát hiện tự động nhằm đảm nhận việc lựa chọn này
 meta-path ứng viên, cho biết các meta-path nó tìm được nâng Micro-F1 của HAN thêm
 \val{lmsps-t4-gain-min} đến \val{lmsps-t4-gain-max} điểm trên bốn bộ dữ liệu cho bài toán phân loại nút
 \citep[Bảng~4]{li2024longrange}. Liệu chúng có giúp ích cho HAN trong bài toán gợi ý hay không
-thì, theo hiểu biết của chúng tôi, chưa được kiểm chứng và câu trả lời không hiển nhiên, vì ba lý do.
+thì, theo hiểu biết của chúng tôi, chưa được kiểm chứng và câu trả lời không hiển nhiên, vì hai lý do.
 Thứ nhất, LMSPS đánh giá meta-path bằng mạng riêng mà nó dùng khi tìm kiếm chứ không phải bằng HAN,
-nên những meta-path tốt nhất với mạng đó chưa chắc là tốt nhất với HAN. Thứ hai, trong tìm kiếm kiến trúc mạng nơ-ron, các phương pháp tìm kiếm thường không tốt
-hơn các lựa chọn ngẫu nhiên \citep{li2019random,yu2020evaluating}. Thứ ba, việc tìm kiếm tốn giờ
-GPU, trong khi thiết kế thủ công không cần giờ GPU nào.
+nên những meta-path tốt nhất với mạng đó chưa chắc là tốt nhất với HAN. Thứ hai, việc tìm kiếm tốn
+giờ GPU, trong khi thiết kế thủ công không cần giờ GPU nào.
 
 Vì vậy, chúng tôi đặt câu hỏi: \emph{so với thiết kế thủ công, tìm kiếm meta-path cho gợi ý
 sản phẩm dựa trên HAN có đáng với chi phí không?} Trên Amazon-Meta \citep{leskovec2007viral},
-chúng tôi so sánh hai cách chọn meta-path cho HAN từ cùng \val{search-cands} ứng viên.
+chúng tôi so sánh hai cách chọn meta-path từ cùng \val{search-cands} ứng viên.
 Cách thứ nhất là thủ công, với các tập được thiết kế với sự hỗ trợ
 của AI theo các nguyên tắc nêu rõ và cố định trước khi có bất kỳ kết quả nào. Cách thứ hai là tìm
 kiếm bằng LMSPS, được điều chỉnh cho bài toán dự đoán liên kết người dùng--sản phẩm và chạy
 \val{search-runs} lần cho mỗi kích thước tập, vì một lần chạy không xếp hạng được các tập tốt nhất
-của nó. Để biết việc chọn meta-path ảnh hưởng đến đâu, chúng tôi dùng các tập chọn ngẫu nhiên từ
-cùng các ứng viên làm đối chứng. Mỗi tập được huấn luyện trên HAN và metapath2vec
-\citep{dong2017metapath2vec} và thử nghiệm trên cùng các cạnh giữ lại. Độ đo chính là Hit@10 lấy
-mẫu, cố định từ trước, còn xếp hạng toàn bộ dùng để kiểm tra. Mô hình phổ biến và một GAT không
-phân biệt kiểu làm mô hình cơ sở.
+của nó. Chúng tôi gọi HAN dùng một tập thủ công là HAN và HAN dùng một tập do LMSPS chọn là
+HAN+LMSPS. Mỗi cách có \val{v3-nsets-man} tập. Mỗi tập được huấn luyện trên HAN và trên metapath2vec
+\citep{dong2017metapath2vec} với \val{v3-seeds} seed rồi thử nghiệm trên cùng các cạnh giữ lại. Độ
+đo chính là Hit@10 lấy mẫu, cố định từ trước, còn xếp hạng toàn bộ dùng để kiểm tra.
 
-Trên lược đồ này, câu trả lời tùy thuộc vào bối cảnh, vì kết quả của tìm kiếm khá gần với thiết kế thủ công.
-Theo độ đo đã cố định từ trước, các tập tìm được kém các tập thủ công \val{han-4-hit-relabs}\% và
-\val{han-6-hit-relabs}\% trong HAN với bốn và sáu meta-path (\val{han-4-hit-pt} và \val{han-6-hit-pt})
-và kém \val{mtv-4-hit-relabs}\% và \val{mtv-6-hit-relabs}\% trong metapath2vec. Trong HAN, chúng ngang bằng
-khi xếp hạng toàn bộ, sau khoảng \val{search-total-h}~giờ~GPU tìm kiếm. Vì vậy, thiết kế thủ công là lựa chọn
-tốt hơn khi có chuyên gia làm được việc này trong thời gian ngắn hơn thời gian tìm kiếm, còn tìm kiếm cho
-các tập gần tương đương khi không có chuyên gia. Các tập tìm được thua chủ yếu ở sách và nhạc, những sản phẩm
-mà các meta-path danh mục của chúng không đến được. Đối chứng ngẫu nhiên cho thấy trên lược đồ này việc chọn
-meta-path ít ảnh hưởng: trong HAN, các tập chọn ngẫu nhiên đạt kết quả ít nhất ngang bằng cả hai cách. Ngoài
-ra, GAT vượt cả hai mô hình dùng meta-path. Có hai giới hạn vẫn cần xem xét. Thứ nhất, khi giai đoạn khởi động
-(warm-up) của trọng số meta-path trong HAN ngắn hơn, tập tìm được lại vượt tập thủ công ở sáu meta-path, trong
-một phép kiểm tra chỉ dùng một seed (Mục~\ref{sec:res-sensitivity}). Thứ hai, do lược đồ nhỏ, bộ dữ liệu này
-không kiểm chứng được trường hợp mà tìm kiếm tự động nhắm tới, đó là những lược đồ quá lớn để thiết kế thủ công
-hay chọn ngẫu nhiên.
+Trên lược đồ này, câu trả lời tùy thuộc vào bối cảnh, vì kết quả của tìm kiếm khá gần với thiết kế
+thủ công. Theo độ đo đã cố định từ trước, ở cùng kích thước tập, HAN+LMSPS kém HAN
+\val{v3-han-4-hit-relabs}\% với bốn meta-path và \val{v3-han-6-hit-relabs}\% với sáu meta-path.
+Tập thủ công cao hơn trong cả \val{v3-han-same-hit-pairs} cặp tập cùng kích thước,
+\val{v3-han-same-hit-sig-man} cặp với $p < 0,05$. Trên metapath2vec, khoảng cách là
+\val{v3-mtv-4-hit-relabs}\% và \val{v3-mtv-6-hit-relabs}\%. Khi xếp hạng toàn bộ, HAN+LMSPS nhỉnh
+hơn HAN \val{v3-han-4-fhit-relabs}\% với bốn meta-path và ngang bằng với sáu meta-path. Các kết quả
+này có được sau khoảng \val{search-total-h}~giờ~GPU tìm kiếm. Vì vậy, thiết kế thủ công là lựa chọn
+tốt hơn khi có chuyên gia làm được việc này trong thời gian ngắn hơn thời gian tìm kiếm, còn tìm
+kiếm cho các tập gần tương đương khi không có chuyên gia. Với sáu meta-path, các tập tìm được thua
+chủ yếu ở sách và nhạc, những sản phẩm mà các meta-path danh mục của chúng không đến được. Có hai
+giới hạn vẫn cần xem xét. Thứ nhất, khi giai đoạn khởi động (warm-up) của trọng số meta-path trong
+HAN ngắn hơn, cả ba tập tìm được với sáu meta-path lại vượt tập thủ công, trong một phép kiểm tra
+chỉ dùng một seed (Mục~\ref{sec:res-sensitivity}). Thứ hai, do lược đồ nhỏ, bộ dữ liệu này không
+kiểm chứng được trường hợp mà tìm kiếm tự động nhắm tới, đó là những lược đồ quá lớn để thiết kế
+thủ công.
 
 Các đóng góp của chúng tôi gồm:
 \begin{itemize}
@@ -63,9 +64,9 @@ Các đóng góp của chúng tôi gồm:
   \item LMSPS được điều chỉnh cho bài toán dự đoán liên kết, kèm các biện pháp chống rò rỉ dữ liệu
         và một cách kết hợp nhiều lần chạy tìm kiếm thành một quyết định
         (Mục~\ref{sec:method}).
-  \item Một phép so sánh có kiểm soát giữa các tập meta-path tìm được và thủ công trên HAN và
-        metapath2vec, với đối chứng ngẫu nhiên, trong đó các tập và độ đo chính được cố định từ
-        trước (Mục~\ref{sec:setup} và~\ref{sec:results}).
+  \item Một phép so sánh có kiểm soát giữa HAN và HAN+LMSPS cùng metapath2vec và
+        metapath2vec+\allowbreak LMSPS, trong đó các tập và độ đo chính được cố định từ trước và mọi tập được
+        huấn luyện với \val{v3-seeds} seed (Mục~\ref{sec:setup} và~\ref{sec:results}).
   \item Một góc nhìn chi phí--hiệu quả về tìm kiếm so với thiết kế thủ công, với bằng chứng ở mức
         meta-path cho thấy các tập tìm được thua ở đâu (Mục~\ref{sec:results}).
 \end{itemize}
