@@ -1,0 +1,9 @@
+% manual sets kept (12-set design): HAN test Hit@10 at seed 1, sampled and full ranking;
+% x = group 1 (3 paths), 2 (4) or 3 (6)
+x hit fhit set
+0.925 0.6478 0.0203 m3
+1.075 0.6497 0.0192 m2
+2.090 0.6627 0.0212 m8
+2.150 0.6647 0.0216 m5
+2.210 0.6696 0.0228 m7
+3.150 0.6916 0.0257 m6

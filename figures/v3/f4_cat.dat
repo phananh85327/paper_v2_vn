@@ -1,0 +1,5 @@
+% paths of kind "cat" HAN used at seed 1 in the 12 kept sets: the search's mean alpha rank
+% over both sizes (1 = most preferred of 36) and HAN's mean weight as a multiple of an equal share
+rank weight uses path
+22.07 0.963 1 PCCCP
+27.63 1.102 5 PCP

@@ -1,0 +1,10 @@
+% paths of kind "users" HAN used at seed 1 in the 12 kept sets: the search's mean alpha rank
+% over both sizes (1 = most preferred of 36) and HAN's mean weight as a multiple of an equal share
+rank weight uses path
+3.47 1.312 4 PUPPUP
+3.60 1.685 7 PUPUP
+9.68 1.523 6 PUP
+10.90 1.190 1 PPPUPP
+11.48 0.902 3 PPUPP
+12.67 1.020 5 PPUP
+19.18 0.915 1 PCPUP
