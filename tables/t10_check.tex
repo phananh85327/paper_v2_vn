@@ -1,25 +1,21 @@
 % t10_check.tex -- the control run of 12 December 2026 (paper, end of Section 7.4; supplement, Kết
 % quả đầy đủ): HAN at seed 1 with PCP in place of PPCCPP in a1 (paper_v2_vn, as paper_v2's
 % tables/t10_check.tex). Values from numbers_check.tex (tools/make_check_vals.py) and numbers.tex.
+% 20 December 2026 (12-set design): the column of the random draws is gone.
 \begin{table}[htbp]
   \centering
   \small
   \caption{Lần chạy đối chứng: Hit@10 trên tập thử nghiệm của HAN với seed~1 khi thay \code{PPCCPP}
-    bằng \code{PCP} trong \code{a1}. Thủ công là M5 với $M = 4$ và M6 với $M = 6$. Ngẫu nhiên là
-    khoảng của năm tập chọn ngẫu nhiên cùng kích thước.}
+    bằng \code{PCP} trong \code{a1}. Thủ công là M5 với $M = 4$ và M6 với $M = 6$, cũng với seed~1.}
   \label{tab:check}
-  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
     \toprule
-    $M$ & Xếp hạng & \code{a1} & Đã thay & Thủ công & Ngẫu nhiên \\
+    $M$ & Xếp hạng & \code{a1} & Đã thay & Thủ công \\
     \midrule
-    4 & Lấy mẫu & \val{chk-a1-4-hit} & \val{chk-f4-hit} & \val{chk-m5-hit}
-      & \val{chk-r4-min}--\val{chk-r4-max} \\
-    4 & Toàn bộ & \val{han-f4a1-fhit-s1} & \val{chk-f4-fhit} & \val{han-m5-fhit-s1}
-      & \val{han-r4-fhit-min}--\val{han-r4-fhit-max} \\
-    6 & Lấy mẫu & \val{chk-a1-6-hit} & \val{chk-f6-hit} & \val{chk-m6-hit}
-      & \val{chk-r6-min}--\val{chk-r6-max} \\
-    6 & Toàn bộ & \val{han-f6a1-fhit-s1} & \val{chk-f6-fhit} & \val{han-m6-fhit-s1}
-      & \val{han-r6-fhit-min}--\val{han-r6-fhit-max} \\
+    4 & Lấy mẫu & \val{chk-a1-4-hit} & \val{chk-f4-hit} & \val{chk-m5-hit} \\
+    4 & Toàn bộ & \val{han-f4a1-fhit-s1} & \val{chk-f4-fhit} & \val{han-m5-fhit-s1} \\
+    6 & Lấy mẫu & \val{chk-a1-6-hit} & \val{chk-f6-hit} & \val{chk-m6-hit} \\
+    6 & Toàn bộ & \val{han-f6a1-fhit-s1} & \val{chk-f6-fhit} & \val{han-m6-fhit-s1} \\
     \bottomrule
   \end{tabular*}
 \end{table}

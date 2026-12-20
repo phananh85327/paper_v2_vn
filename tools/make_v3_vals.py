@@ -334,6 +334,11 @@ def compute(D, figdir):
                 put(f'v3-{m}-{S(a)}-{key}-mean', M.f(D.mean(model, a, col), dg))
                 put(f'v3-{m}-{S(a)}-{key}-sd', M.f(D.sd(model, a, col), dg))
                 sds.setdefault((m, key), []).append(D.sd(model, a, col))
+            put(f'v3-{m}-{S(a)}-fndcg-mean', M.f(D.mean(model, a, 'ndcg10_full'), 4), 'full-ranking NDCG@10')
+            put(f'v3-{m}-{S(a)}-fndcg-sd', M.f(D.sd(model, a, 'ndcg10_full'), 4))
+            sds.setdefault((m, 'fndcg'), []).append(D.sd(model, a, 'ndcg10_full'))
+        put(f'v3-{m}-fndcg-sd-max', M.f(max(sds[(m, 'fndcg')]), 4), 'largest seed SD over the 12 sets')
+        put(f'v3-{m}-val-sd-max', M.f(max(sds[(m, 'val')]), 4), 'largest seed SD over the 12 sets')
         for key, col, dg in METRICS:
             put(f'v3-{m}-{key}-sd-max', M.f(max(sds[(m, key)]), dg), 'largest seed SD over the 12 sets')
             put(f'v3-{m}-{key}-sd-med', M.f(st.median(sds[(m, key)]), dg), 'median seed SD over the 12 sets')
@@ -413,6 +418,8 @@ def compute(D, figdir):
                 w, npairs = wins([vals[a] for a in man], [vals[a] for a in srch])
                 tot['wins'] += w
                 tot['pairs'] += npairs
+                tot['him'] = tot.get('him', 0) + sum(vals[x] > vals[y] for x in man for y in srch)
+                tot['his'] = tot.get('his', 0) + sum(vals[x] < vals[y] for x in man for y in srch)
                 for x in man:
                     for y in srch:
                         diff, p = M.welch(D.seeds(model, x, col), D.seeds(model, y, col))
@@ -422,6 +429,8 @@ def compute(D, figdir):
             put(f'v3-{m}-same-{key}-pairs', M.n(tot['pairs']))
             put(f'v3-{m}-same-{key}-sig-man', M.n(tot['sigm']), 'of them with Welch p < 0.05')
             put(f'v3-{m}-same-{key}-sig-srch', M.n(tot['sigs']), 'pairs where the LMSPS set is higher with p < 0.05')
+            put(f'v3-{m}-same-{key}-hi-man', M.n(tot['him']), 'pairs where the manual set is higher (printed precision)')
+            put(f'v3-{m}-same-{key}-hi-srch', M.n(tot['his']), 'pairs where the LMSPS set is higher; the rest tie')
 
     section('Spread over each size and the validation picks (3-seed means)')
     for m, model in tags:
@@ -434,6 +443,7 @@ def compute(D, figdir):
         pick = min(KEEP, key=lambda a: D.mean(model, a, 'val_bpr'))
         put(f'v3-{m}-valpick', S(pick), 'lowest mean validation BPR among the 12 sets', name=True)
         put(f'v3-{m}-valpick-upper', S(pick).upper() if pick in MAN else S(pick), name=True)
+        assert S(pick) == {'han': 'm6', 'mtv': 'm5'}[m], 'tables/t3_sets.tex marks M6 (HAN) and M5 (metapath2vec)'
         best = max(KEEP, key=lambda a: D.mean(model, a, 'hit10'))
         assert best == pick, f'{model}: the text says the validation pick {S(pick)} is also the top set ({S(best)})'
         put(f'v3-{m}-valpick-hit', M.f(D.mean(model, pick, 'hit10'), 3), 'its mean test Hit@10, the highest of the 12')
@@ -465,11 +475,14 @@ def compute(D, figdir):
             for g, _ in M.DEG[1:]:
                 gap = st.mean(groups[a][g] for a in srch) - st.mean(groups[a][g] for a in man)
                 put(f'v3-{m}-{ns}-hit-{g}-gap', M.sg(gap, 3), 'LMSPS sets minus manual sets of this size')
+                put(f'v3-{m}-{ns}-hit-{g}-man', M.f(st.mean(groups[a][g] for a in man), 3), 'manual sets of this size')
+                put(f'v3-{m}-{ns}-hit-{g}-srch', M.f(st.mean(groups[a][g] for a in srch), 3), 'LMSPS sets of this size')
     hpick = min(KEEP, key=lambda a: D.mean('HAN', a, 'val_bpr'))
     gat = {g: st.mean(r['deg'][lab][1] for r in (D.logs[f'gat_union_s{s}'] for s in (1, 2, 3))) for g, lab in M.DEG}
     hd = deg_mean('HAN', hpick, 'han')
     for g, _ in M.DEG[1:]:
         put(f'v3-gat-lead-{g}', M.sg(gat[g] - hd[g], 3), f'GAT minus HAN {S(hpick)} (the validation pick)')
+        put(f'v3-gat-hit-{g}', M.f(gat[g], 3), 'GAT, mean of seeds 1-3')
 
     section('Dense category paths within the kept sets of 4 and 6 paths (3-seed means)')
     for ns in (4, 6):
@@ -566,37 +579,26 @@ def compute(D, figdir):
     put('v3-han-gain-max', M.f(max(gains), 4))
     put('v3-searched-gain-max', M.f(max(M.gain_last10(r) for r in hanlogs if '_v3_' in r['file']), 4))
 
-    section('F3 data: HAN test Hit@10 of the 12 sets, 3-seed mean and SD (x = group 1: 3 paths, 2: 4, 3: 6)')
-    base, spread = {'searched': -0.15, 'manual': 0.15}, {'searched': 0.05, 'manual': 0.06}
-    groups, xy = {}, {}
-    for a in KEEP:
-        g = 1 if size(a) <= 3 else 2 if size(a) == 4 else 3
-        groups.setdefault((g, D.family(a)), []).append(a)
-    for (g, fam), sub in groups.items():
-        sub.sort(key=lambda a: D.mean('HAN', a, 'hit10'))
-        off = 0.0 if g == 1 else base[fam]
-        step = 0.15 if g == 1 else spread[fam]
-        for i, a in enumerate(sub):
-            xy[a] = (g + off + step * (i - (len(sub) - 1) / 2), g)
+    section('F3 data: HAN test Hit@10 of the 12 sets, 3-seed mean and SD, one x slot per set')
+    best4 = max(D.mean('HAN', a, 'hit10_full') for a in MAN if size(a) == 4)
+    assert all(D.mean('HAN', a, 'hit10_full') > best4 for a in ('amazon_lp_v3_f4_c', 'amazon_lp_v3_f4_a2')), \
+        'Section 7.1 and figures/f3_sets.tex say c and a2 (4 paths) beat every 4-path manual set on full ranking'
+    order = [a for g in (3, 4, 6) for a in [x for x in MAN if size(x) == g] + [x for x in SRCH if size(x) == g]]
+    assert [S(a) for a in order] == ['m2', 'm3', 'm5', 'm7', 'm8', 'f4a1', 'f4a2', 'f4c', 'm6', 'f6a1', 'f6a2', 'f6c'], \
+        'figures/f3_sets.tex names the sets on its x axis in this order'
+    xs, x = {}, 0.0
+    for i, a in enumerate(order):
+        x += 1.0 if i == 0 or size(a) == size(order[i - 1]) else 1.6     # a wider gap between the sizes
+        xs[a] = x
     for fam in ('searched', 'manual'):
         with open(os.path.join(figdir, f'f3_{fam}.dat'), 'w', encoding='utf-8', newline='\n') as fh:
-            fh.write(f'% {fam} sets kept (12-set design): HAN test Hit@10, mean and SD over 3 seeds, sampled and\n'
-                     '% full ranking; x = group 1 (3 paths), 2 (4) or 3 (6)\n')
+            fh.write(f'% {fam} sets of the 12-set design: HAN test Hit@10, mean and SD over 3 seeds, sampled and\n'
+                     '% full ranking; x = the set\'s slot on the axis of figures/f3_sets.tex (M2 M3 | M5 M7 M8 a1 a2 c |\n'
+                     '% M6 a1 a2 c)\n')
             fh.write('x hit hitsd fhit fhitsd set\n')
-            for a in sorted((a for a in KEEP if D.family(a) == fam), key=lambda a: xy[a][0]):
-                fh.write(f'{xy[a][0]:.3f} {D.mean("HAN", a, "hit10"):.4f} {D.sd("HAN", a, "hit10"):.4f} '
+            for a in (a for a in order if D.family(a) == fam):
+                fh.write(f'{xs[a]:.1f} {D.mean("HAN", a, "hit10"):.4f} {D.sd("HAN", a, "hit10"):.4f} '
                          f'{D.mean("HAN", a, "hit10_full"):.4f} {D.sd("HAN", a, "hit10_full"):.4f} {S(a)}\n')
-    with open(os.path.join(figdir, 'f3_labels.dat'), 'w', encoding='utf-8', newline='\n') as fh:
-        fh.write('x y label anchor\n')
-        for a in KEEP:
-            x, g = xy[a]
-            y = D.mean('HAN', a, 'hit10')
-            if D.family(a) == 'manual':
-                fh.write(f'{x:.3f} {y:.4f} {S(a).upper()} {"north" if S(a) == "m5" else "east" if S(a) == "m8" else "west"}\n')
-            elif g == 2:
-                fh.write(f'{x:.3f} {y:.4f} {S(a)[2:]} east\n')
-            elif S(a) == 'f6a2':
-                fh.write(f'{x:.3f} {y:.4f} a1,a2,c north\n')
 
 
 def write_tex(path, args, lang, M):

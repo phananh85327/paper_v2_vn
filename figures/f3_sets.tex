@@ -1,44 +1,67 @@
-% f3_sets.tex -- F3: HAN test Hit@10 of all 24 sets by family (paper_v2_vn, translated in L3 from
-% paper_v2's figures/f3_sets.tex). Data: f3_*.dat, written by make_numbers.py from results.csv
-% (seed 1 of every set).
+% f3_sets.tex -- F3: HAN test Hit@10 of the 12 sets, sampled (left) and full ranking (right)
+% (paper_v2_vn; redrawn on 20 December 2026 for the 12-set design). Data: figures/v3/f3_*.dat, written
+% by tools/make_v3_vals.py from results.csv: mean and SD over the three seeds of every set, one x slot
+% per set (the script checks the order of the tick labels below).
+\pgfplotsset{setsfig/.style={
+    width=0.53\linewidth, height=5.4cm, xmin=0.3, xmax=13.9, clip=false,
+    xtick={1,2,3.6,4.6,5.6,6.6,7.6,8.6,10.2,11.2,12.2,13.2},
+    xticklabels={M2,M3,M5,M7,M8,a1,a2,c,M6,a1,a2,c}, xtick style={draw=none},
+    tick label style={font=\scriptsize}, label style={font=\footnotesize},
+    title style={font=\footnotesize, yshift=-2pt},
+    ymajorgrids, grid style={black!8}, axis line style={black!60}, ytick style={black!60},
+    error bars/y dir=both, error bars/y explicit,
+    error bars/error bar style={line width=0.6pt},
+    error bars/error mark options={rotate=90, mark size=1.6pt, line width=0.6pt}}}
 \begin{widefigure}[htbp]
   \centering
   \begin{tikzpicture}
-    \begin{axis}[
-        width=0.9\linewidth, height=5.4cm,
-        xmin=0.45, xmax=3.6, ymin=0.612, ymax=0.712,
-        xtick={1,2,3}, xticklabels={2--3 meta-path, 4 meta-path, 6 meta-path},
-        ylabel={Hit@10 thử nghiệm của HAN (lấy mẫu)},
+    \begin{axis}[setsfig, ymin=0.628, ymax=0.695, ytick={0.63,0.64,0.65,0.66,0.67,0.68,0.69},
         yticklabel style={/pgf/number format/fixed, /pgf/number format/precision=2},
-        ytick={0.62,0.64,0.66,0.68,0.70},
-        tick label style={font=\scriptsize}, label style={font=\footnotesize},
-        ymajorgrids, grid style={black!8}, axis line style={black!60}, tick style={black!60},
+        ylabel={Hit@10 thử nghiệm của HAN}, title={Lấy mẫu (độ đo đã cố định từ trước)},
         legend style={font=\scriptsize, at={(0.02,0.98)}, anchor=north west, draw=none,
-          fill=white, fill opacity=0.85, text opacity=1},
-        legend cell align=left]
-      \draw[black!20] (axis cs:1.5,0.612) -- (axis cs:1.5,0.712);
-      \draw[black!20] (axis cs:2.5,0.612) -- (axis cs:2.5,0.712);
-      \addplot[only marks, mark=*, mark size=2.6pt, mark options={fill=cSearch, draw=white,
-          line width=0.4pt}] table[x=x, y=hit] {figures/f3_searched.dat};
+          fill=white, fill opacity=0.85, text opacity=1}, legend cell align=left]
+      \draw[black!25] (axis cs:2.8,0.628) -- (axis cs:2.8,0.695);
+      \draw[black!25] (axis cs:9.4,0.628) -- (axis cs:9.4,0.695);
+      \addplot[only marks, mark=*, mark size=2.2pt, color=cSearch, mark options={fill=cSearch,
+          draw=white, line width=0.3pt}] table[x=x, y=hit, y error=hitsd] {figures/v3/f3_searched.dat};
       \addlegendentry{tìm được (LMSPS)}
-      \addplot[only marks, mark=square*, mark size=2.4pt, mark options={fill=cManual, draw=white,
-          line width=0.4pt}] table[x=x, y=hit] {figures/f3_manual.dat};
+      \addplot[only marks, mark=square*, mark size=2pt, color=cManual, mark options={fill=cManual,
+          draw=white, line width=0.3pt}] table[x=x, y=hit, y error=hitsd] {figures/v3/f3_manual.dat};
       \addlegendentry{thủ công}
-      \addplot[only marks, mark=triangle*, mark size=3pt, mark options={fill=cRandom, draw=white,
-          line width=0.4pt}] table[x=x, y=hit] {figures/f3_random.dat};
-      \addlegendentry{chọn ngẫu nhiên}
-      \addplot[only marks, mark=none, point meta=explicit symbolic,
-          visualization depends on={value \thisrow{anchor}\as\labelanchor},
-          nodes near coords, nodes near coords style={font=\scriptsize, text=black!80,
-            anchor=\labelanchor, inner sep=2.5pt}]
-        table[x=x, y=y, meta=label] {figures/f3_labels.dat};
+      \node[font=\scriptsize, text=black!70, anchor=north] at (axis cs:1.5,0.628)
+        [yshift=-11pt] {3 meta-path};
+      \node[font=\scriptsize, text=black!70, anchor=north] at (axis cs:6.1,0.628)
+        [yshift=-11pt] {4 meta-path};
+      \node[font=\scriptsize, text=black!70, anchor=north] at (axis cs:11.7,0.628)
+        [yshift=-11pt] {6 meta-path};
+    \end{axis}
+  \end{tikzpicture}\hfill
+  \begin{tikzpicture}
+    \begin{axis}[setsfig, ymin=0.0160, ymax=0.0262, ytick={0.016,0.018,0.020,0.022,0.024,0.026},
+        scaled y ticks=false,
+        yticklabel style={/pgf/number format/fixed, /pgf/number format/fixed zerofill,
+          /pgf/number format/precision=3},
+        title={Xếp hạng toàn bộ}]
+      \draw[black!25] (axis cs:2.8,0.0160) -- (axis cs:2.8,0.0262);
+      \draw[black!25] (axis cs:9.4,0.0160) -- (axis cs:9.4,0.0262);
+      \addplot[only marks, mark=*, mark size=2.2pt, color=cSearch, mark options={fill=cSearch,
+          draw=white, line width=0.3pt}] table[x=x, y=fhit, y error=fhitsd]
+        {figures/v3/f3_searched.dat};
+      \addplot[only marks, mark=square*, mark size=2pt, color=cManual, mark options={fill=cManual,
+          draw=white, line width=0.3pt}] table[x=x, y=fhit, y error=fhitsd] {figures/v3/f3_manual.dat};
+      \node[font=\scriptsize, text=black!70, anchor=north] at (axis cs:1.5,0.0160)
+        [yshift=-11pt] {3 meta-path};
+      \node[font=\scriptsize, text=black!70, anchor=north] at (axis cs:6.1,0.0160)
+        [yshift=-11pt] {4 meta-path};
+      \node[font=\scriptsize, text=black!70, anchor=north] at (axis cs:11.7,0.0160)
+        [yshift=-11pt] {6 meta-path};
     \end{axis}
   \end{tikzpicture}
-  \Description{Biểu đồ điểm Hit@10 thử nghiệm của HAN cho cả 24 tập meta-path, nhóm theo kích thước tập, mỗi loại tập một hình dạng và màu điểm riêng. Các tập tìm được nằm ở phía thấp của các tập lấy từ các ứng viên. Các tập thủ công nằm giữa các tập chọn ngẫu nhiên.}
-  \caption{Hit@10 thử nghiệm của HAN cho cả 24 tập meta-path, mỗi tập một seed (độ lệch chuẩn qua
-    ba seed của các tập chính nhiều nhất là \val{han-m6-hit-sd}). Ở seed này, các tập tìm được đứng
-    cuối trong số các tập lấy từ cùng \val{search-cands} ứng viên ở cả hai kích thước, dù với chênh
-    lệch nằm trong nhiễu giữa các seed. M5 và M6 nằm gần giữa các tập chọn ngẫu nhiên. Để so sánh:
-    mô hình phổ biến \val{pop-hit}, GAT \val{gat-hit-mean}.}
+  \Description{Hai biểu đồ điểm cạnh nhau, mỗi điểm là một tập meta-path với thanh lỗi một độ lệch chuẩn, nhóm theo số meta-path. Bên trái là Hit@10 lấy mẫu, bên phải là Hit@10 khi xếp hạng toàn bộ, đều của HAN. Ở cả hai, bốn tập sáu meta-path cao nhất. Ở cùng kích thước, các tập thủ công cao hơn các tập tìm được khi lấy mẫu. Khi xếp hạng toàn bộ, hai tập tìm được bốn meta-path vượt các tập thủ công cùng kích thước.}
+  \caption{Hit@10 thử nghiệm của HAN cho cả \val{v3-nsets} tập, trung bình qua \val{v3-seeds} seed
+    với thanh lỗi một độ lệch chuẩn, nhóm theo số meta-path. Trái: lấy mẫu, độ đo đã cố định từ
+    trước. Phải: xếp hạng toàn bộ. Theo cả hai cách, \val{v3-han-6-nsets} tập 6 meta-path đứng đầu. Ở
+    cùng kích thước, các tập thủ công cao hơn khi lấy mẫu, còn khi xếp hạng toàn bộ \code{c} và
+    \code{a2} với 4 meta-path vượt mọi tập thủ công cùng kích thước.}
   \label{fig:sets}
 \end{widefigure}

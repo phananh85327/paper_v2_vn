@@ -1,7 +1,8 @@
 % t8_settings.tex -- the settings of the search and of every model (appendix; paper_v2_vn,
 % translated in L3 from paper_v2's tables/t8_settings.tex). Values from numbers.tex: the search's
 % from its 60 run records, which make_numbers.py checks are alike apart from the seed and the set
-% size; the models' from the commands and model prints in their logs.
+% size; the models' from the commands and model prints in their logs. 20 December 2026 (12-set
+% design): no popularity model; every set has three seeds.
 \begin{widetable}[htbp]
   \centering
   \footnotesize
@@ -73,16 +74,12 @@
     Dừng & như HAN, tối đa \val{gat-cap} epoch. Seed~\val{gat-rerun-seed} chạm mức trần đó và được
       chạy lại với \val{gat-rerun-cap}, dừng ở epoch \val{gat-rerun-stop} \\
     \midrule
-    \multicolumn{2}{@{}l}{\emph{Mô hình phổ biến}} \\
-    Điểm & số người dùng huấn luyện của sản phẩm, bằng điểm thì xếp ngẫu nhiên. Một bảng xếp hạng
-      chung cho mọi người dùng \\
-    \midrule
     \multicolumn{2}{@{}l}{\emph{Đánh giá}} \\
     Phép chia & 80/10/10 ngẫu nhiên, seed của phép chia~\val{split-seed}. Mỗi cạnh xác thực
       và thử nghiệm có \val{split-negatives} mẫu âm, lấy mẫu một lần \\
     Độ đo & Hit@10 lấy mẫu (cố định từ trước) và NDCG@10. Khi xếp hạng toàn bộ, Hit@10 và NDCG@10
       theo cạnh và Recall@20 theo người dùng \\
-    Seed & 1 đến 3 cho so sánh chính và GAT, 1 cho các tập khác \\
+    Seed & 1 đến \val{v3-seeds} cho mọi lần chạy: cả \val{v3-nsets} tập trên HAN và metapath2vec, cùng GAT \\
     \bottomrule
   \end{tabularx}
 \end{widetable}
