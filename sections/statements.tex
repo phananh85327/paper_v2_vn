@@ -1,11 +1,11 @@
-% sections/statements.tex -- the code and data statement and the AI statement (paper_v2_vn,
-% translated in L7 from paper_v2's sections/statements.tex. The AI statement is the author's own
-% wording, N28.) The details are in the Reproducibility section of supplement_vn.tex (N31). For a
-% repository the code paragraph says "bộ mã nguồn", as the AI statement does (the author's choice,
-% not the glossary's word). 20 December 2026 (12-set design): the HAN commit is the one that holds the
+% sections/statements.tex -- the code and data statement (paper_v2_vn, translated in L7 from
+% paper_v2's sections/statements.tex). The details are in the Reproducibility section of
+% supplement_vn.tex (N31). For a repository the code paragraph says "bộ mã nguồn" (the author's
+% choice, not the glossary's word). 20 December 2026 (12-set design): the HAN commit is the one that holds the
 % seeds 2 and 3 of the eight further sets (\val{v3-repo-han-commit}; only recommend_api.py, its test and
 % the README changed since \val{repo-han-commit}), and the numbers of the 12-set comparison come from
-% tools/make_v3_vals.py in this folder. The AI statement is untouched.
+% tools/make_v3_vals.py in this folder. 21 December 2026: the AI statement (Sử dụng trợ lý AI, N28)
+% is dropped from the paper.
 \section*{Mã nguồn và dữ liệu}
 Mã nguồn được công bố công khai: \url{https://github.com/phananh85327/LMSPS} chứa quy trình xử lý
 dữ liệu và tìm kiếm, còn \url{https://github.com/phananh85327/han-improve} chứa các mô hình và phần
@@ -16,14 +16,3 @@ sạch từ tệp thô của SNAP (vốn chúng tôi không phân phối lại) 
 tính các con số, bảng và hình từ các bản ghi đó. Các con số của phép so sánh giữa \val{v3-nsets}
 tập được tính từ cùng các bản ghi bởi script \code{tools/make_v3_vals.py} đi kèm mã nguồn của bài
 báo (tài liệu bổ sung).
-
-\section*{Sử dụng trợ lý AI}
-Chúng tôi đã sử dụng một trợ lý AI, Claude (Anthropic). Các tập meta-path thủ công được thiết kế với
-sự hỗ trợ của nó theo các nguyên tắc ở Mục~\ref{sec:setup}, trước khi có bất kỳ kết quả nào. Nó đã
-rà soát mã nguồn, đề xuất hướng đi và sửa lỗi. Nó cũng hỗ trợ viết script tính các con
-số, bảng và hình của bài báo từ các bản ghi lần chạy. Tác giả đã đề xuất nghiên cứu,
-cùng các phương pháp nền tảng, bộ dữ liệu và các bài báo tham chiếu, trong một đề cương dự án
-dự định so sánh các meta-path được tìm ra với các meta-path chọn thủ công trên HAN và metapath2vec,
-với GAT làm đối chứng. Tác giả cũng đã viết các phiên bản đầu tiên của cả hai bộ mã nguồn,
-điều chỉnh mã gốc của LMSPS và HAN cho bài toán dự đoán liên kết. Mọi thực nghiệm đều do tác giả chạy.
-Tác giả đã rà soát toàn bộ công việc này và chịu trách nhiệm hoàn toàn về nội dung.
