@@ -119,8 +119,9 @@ các embedding theo từng meta-path bằng cơ chế chú ý mức ngữ nghĩa
 mỗi meta-path dùng chung cho mọi nút. Chúng tôi giữ cả hai mức và thay đổi ba điểm.
 \emph{Đồ thị:} đồ thị sản phẩm của mỗi meta-path giữ \val{han-set-topk} láng giềng mạnh nhất của
 mỗi sản phẩm theo số đường đi (walk count) sau mỗi bước, vì nếu không cắt tỉa, các meta-path có hai
-bước qua người dùng sẽ nối một sản phẩm với phần lớn kho sản phẩm. Đồ thị là nhị phân, đối xứng và
-cho mỗi sản phẩm một cạnh tự nối. \emph{Người dùng:} HAN chỉ mã hóa các sản phẩm. Mỗi
+bước qua người dùng sẽ nối một sản phẩm với phần lớn kho sản phẩm. Mỗi cạnh chỉ cho biết hai sản phẩm có nối với
+nhau hay không và luôn đi theo cả hai chiều. Mỗi sản phẩm cũng được nối với chính nó, nên một sản
+phẩm không có láng giềng vẫn giữ được đặc trưng của mình. \emph{Người dùng:} HAN chỉ mã hóa các sản phẩm. Mỗi
 người dùng có một embedding tự do và một cặp được tính điểm bằng công thức~\eqref{eq:score} với BPR.
 Các embedding người dùng chiếm \val{han-user-params}~triệu trong số
 \val{v3-han-params-min}--\val{v3-han-params-max}~triệu tham số của HAN. \emph{Trọng số meta-path:} tầng
