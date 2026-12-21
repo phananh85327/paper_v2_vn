@@ -74,9 +74,10 @@ tập tự động cạnh mỗi tập thủ công có cùng số meta-path: \val
 (M5, M7 và M8 so với \code{a1}, \code{a2} và \code{c}) và \val{v3-han-6-hit-pairs} cặp với $M = 6$
 (M6 so với \code{a1}, \code{a2} và \code{c}). Mỗi cặp được
 so sánh bằng kiểm định $t$ hai phía của Welch trên ba seed của mỗi bên
-\citep{welch1947generalization}. Với chỉ ba seed mỗi bên, kiểm định này khó phát hiện các chênh lệch
-nhỏ. Chỉ Hit@10 lấy mẫu được cố định từ trước. Các độ đo khác và giá trị $p$ của chúng chỉ mang tính
-bổ trợ. Các giá trị $p$ này không được hiệu chỉnh cho việc thực hiện nhiều phép so sánh. Quan hệ giữa
+\citep{welch1947generalization}. Với chỉ ba seed, một cặp không có $p < 0,05$ chưa chắc là hai tập ngang
+nhau. Các giá trị $p$ cũng không được hiệu chỉnh cho việc thực hiện nhiều phép so sánh. Vì Hit@10 lấy
+mẫu là độ đo duy nhất được cố định từ trước, các độ đo khác và giá trị $p$ của chúng chỉ mang tính bổ
+trợ. Quan hệ giữa
 các tập dùng hệ số tương quan Spearman với giá trị $p$ hoán vị từ \val{perm-shuffles} lần xáo trộn.
 \emph{Tập chọn theo xác thực} là tập có BPR xác thực trung bình thấp nhất.
 
