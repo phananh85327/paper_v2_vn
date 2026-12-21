@@ -16,7 +16,7 @@
     \node[box] (raw) {Tập dữ liệu Amazon-Meta (SNAP)\\\val{raw-records} sản phẩm,\\\val{raw-reviews} dòng nhận
       xét};
     \node[box, below=4mm of raw] (clean) {Làm sạch: gộp ấn bản, loại \val{placeholder-ids} tài
-      khoản, giữ nhận xét tích cực, \val{rule-kcore}-lõi};
+      khoản, giữ nhận xét tích cực, $k$-core với $k$ bằng \val{rule-kcore}};
     \node[box, below=4mm of clean] (graph) {Đồ thị: sản phẩm, danh mục, người dùng. Cạnh người
       dùng--sản phẩm chia 80/10/10};
     % two ways to choose the paths

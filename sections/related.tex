@@ -10,11 +10,11 @@ của từng cặp người dùng--sản phẩm bằng cơ chế đồng chú ý
 Giống HAN \citep{wang2019heterogeneous}, HGRec \citep{shi2020hgrec}, FHRec \citep{mu2021fhrec} và
 AMERec \citep{yan2021attention} học một embedding cho mỗi meta-path và hợp nhất
 các embedding bằng cơ chế chú ý. Trong khi đó, metapath2vec học embedding của nút từ các bước đi ngẫu
-nhiên theo một meta-path \citep{dong2017metapath2vec}. Tất cả các phương pháp này đều coi
-meta-path là cho sẵn.
+nhiên theo một meta-path \citep{dong2017metapath2vec}. Tất cả các phương pháp này đều sử dụng
+meta-path được cho sẵn và cố định từ trước.
 
 \paragraph{Phát hiện meta-path tự động.} Các phương pháp dựa trên truy vấn tìm $k$ meta-path tốt nhất nối hai nút cho trước \citep{zhu2020topk}. Các phương pháp dựa trên tìm kiếm
-học xem một mô hình nên dùng những meta-path nào, hoặc những cấu trúc phong phú hơn. GEMS tiến hóa
+học xem một mô hình nên dùng những meta-path nào, hoặc những cấu trúc phong phú hơn. GEMS tìm
 các tập cấu trúc meta bằng thuật toán di truyền \citep{han2020genetic} và RMS mở
 rộng các tập meta-path bằng học tăng cường \citep{ning2022automatic}. Cả hai đều đánh giá ứng
 viên bằng chính mô hình gợi ý. Cách làm này rất chậm vì phải huấn luyện một mô hình gợi ý cho mỗi ứng viên: theo
@@ -25,7 +25,7 @@ kiểu DARTS \citep{liu2019darts} giảm chi phí này bằng cách chỉ huấn
 huấn luyện cùng lúc trong một siêu mạng. DiffMG tìm một đồ thị
 meta dẫn dắt một mạng nơ-ron đồ thị cho bài toán phân loại nút và dự đoán liên kết
 người dùng--sản phẩm, rồi giữ kết quả tốt nhất trong ba lần chạy tìm kiếm theo điểm xác thực
-\citep{ding2021diffmg}. LMSPS lấy mẫu dần các meta-path từ một tập ứng viên lớn
+\citep{ding2021diffmg}. LMSPS lấy mẫu lũy tiến các meta-path từ một tập ứng viên lớn
 \citep{li2024longrange}. Chúng tôi điều chỉnh LMSPS cho bài toán dự đoán liên kết. Khác với GEMS
 và RMS, LMSPS đánh giá các tập của nó bằng mạng riêng, một mạng đóng vai trò thay cho HAN
 (Mục~\ref{sec:res-weights} và~\ref{sec:conclusion}).

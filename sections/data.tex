@@ -43,15 +43,15 @@ dữ liệu \url{https://cseweb.ucsd.edu/~jmcauley/datasets/amazon/links.html}, 
 năm 2026.} và đi kèm các tệp đã loại bỏ trùng lặp. Theo hiểu biết của chúng tôi, chưa có bước nào như
 vậy được báo cáo cho tập dữ liệu Amazon-Meta.
 
-\paragraph{Các bước khác.} Chúng tôi loại mọi tài khoản khách hàng có ít nhất
-\val{rule-placeholder-repeats} nhận xét cho cùng một sản phẩm (\val{placeholder-ids} tài khoản,
+\paragraph{Các bước khác.} Chúng tôi loại mọi tài khoản khách hàng có từ
+\val{rule-placeholder-repeats} nhận xét trở lên cho cùng một sản phẩm (\val{placeholder-ids} tài khoản,
 \val{placeholder-lines} dòng nhận xét). Một nhận xét là một tương tác tích cực khi nó có từ
 \val{rule-pos-rating} sao trở lên, như \val{raw-pos-pct}\% số dòng thô, trừ khi có ít nhất
 \val{rule-helpful-votes} người đọc đã bình chọn cho nó và chưa đến \val{rule-helpful-pct}\% thấy
 nó hữu ích, điều này loại \val{raw-unhelpful-pct}\% số nhận xét tích cực. Mỗi người dùng chỉ được
-tính một lần cho mỗi tác phẩm. Sau đó, một \val{rule-kcore}-lõi ($k$-core), áp dụng sau khi gộp và
-sau quy tắc tài khoản để chỉ đếm các tương tác khác nhau, giữ lại những người dùng và sản phẩm có
-ít nhất \val{rule-kcore} tương tác mỗi bên (\val{kcore-iterations} vòng).
+tính một lần cho mỗi tác phẩm. Sau đó, một $k$-core với $k$ bằng \val{rule-kcore} được áp dụng sau khi
+gộp và sau quy tắc tài khoản để chỉ đếm các tương tác khác nhau. Bước này giữ lại những người dùng
+và sản phẩm có ít nhất \val{rule-kcore} tương tác mỗi bên (\val{kcore-iterations} vòng).
 
 \input{tables/t1_data}
 
@@ -59,7 +59,7 @@ sau quy tắc tài khoản để chỉ đếm các tương tác khác nhau, gi�
 \val{after-edges} cạnh người dùng--sản phẩm và giảm tỷ lệ cạnh thử nghiệm có bản sao trong tập huấn
 luyện từ \valt{before-testleak-pct}\% xuống \valt{after-testleak-pct}\% (Bảng~\ref{tab:data}). Một
 phép kiểm tra thứ hai, cho các sản phẩm có tập người nhận xét giống hệt nhau, tìm thấy
-\val{twin-test} cạnh thử nghiệm có một sản phẩm song sinh như vậy trong tập huấn luyện. Loại bỏ các
+\val{twin-test} cạnh thử nghiệm có một sản phẩm như vậy trong tập huấn luyện. Loại bỏ các
 cạnh này không làm Hit@10 thử nghiệm của lần chạy nào thay đổi quá \val{twin-maxdiff}.
 
 \subsection{Đồ thị và phép chia}
