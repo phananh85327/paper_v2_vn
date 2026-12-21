@@ -7,7 +7,9 @@
 % order), with a column for the kind of set and one for its size. The ranks in brackets and the mean
 % rank of each group (an average of places) are gone. The group means take their place. The same-size
 % rows are four short rows (pairs where each side is higher, with the pairs at p < 0.05 in brackets,
-% and the gap at each size) so that their labels fit the three narrow columns they span.
+% and the gap at each size) so that their labels fit the three narrow columns they span. The caption
+% was trimmed on 21 December 2026: M, the kind of set, the 99 negatives, full ranking, the group means and
+% the Welch test are explained in Sections 5 and 6 or by the table itself.
 \newcommand{\mainval}[3]{\val{v3-#1-#2-#3-mean}\,$\pm$\,\val{v3-#1-#2-#3-sd}}
 \newcommand{\mainrow}[4]{#1 & #2 & #3 & \mainval{han}{#4}{hit} & \mainval{han}{#4}{fhit}
   & \mainval{mtv}{#4}{hit} & \mainval{mtv}{#4}{fhit} \\}
@@ -16,18 +18,12 @@
   \small
   \setlength{\tabcolsep}{4pt}
   \caption{Cả \val{v3-nsets} tập trên tập thử nghiệm: trung bình $\pm$ độ lệch chuẩn qua
-    \val{v3-seeds} seed. Các dòng được xếp theo Hit@10 lấy mẫu của HAN, từ cao xuống thấp (các tập
-    có cùng giá trị in ra được xếp theo giá trị chưa làm tròn). $M$ là số meta-path của tập. Các tập
-    M là tập thủ công, \code{a1}, \code{a2} và \code{c} là các tập tự động (Bảng~\ref{tab:sets}).
-    Lấy mẫu: mỗi cạnh thử nghiệm được xếp hạng so với \val{split-negatives} mẫu âm, với Hit@10 là độ
-    đo đã cố định từ trước. Toàn bộ: so với mọi sản phẩm mà người dùng không có cạnh nối tới. Hai dòng
-    trung bình tính trên \val{v3-nsets-man} tập của mỗi nhóm. Phần cùng kích thước so sánh mỗi tập
-    tự động với mỗi tập thủ công có cùng $M$, \val{v3-han-4-hit-pairs} cặp với $M = 4$ và
-    \val{v3-han-6-hit-pairs} cặp với $M = 6$. Hai dòng đầu của phần này đếm số cặp mà mỗi bên cao hơn
-    (trong ngoặc là số cặp có $p < 0,05$). Cặp có hai giá trị bằng nhau ở độ chính xác in ra không
-    được tính. Hai dòng cuối là chênh lệch giữa trung bình của các tập tự động với trung bình của
-    các tập thủ công cùng kích thước. $p$ là của kiểm định Welch hai phía trên ba seed của mỗi bên,
-    không hiệu chỉnh cho nhiều phép so sánh.}
+    \val{v3-seeds} seed, xếp theo Hit@10 lấy mẫu của HAN từ cao xuống thấp. Hit@10 lấy mẫu là độ đo
+    đã cố định từ trước. Phần cùng kích thước so sánh mỗi tập tự động với mỗi tập thủ công có cùng
+    $M$: \val{v3-han-4-hit-pairs} cặp với $M = 4$ và \val{v3-han-6-hit-pairs} cặp với $M = 6$. Hai
+    dòng đầu của phần này đếm số cặp mà mỗi bên cao hơn (trong ngoặc là số cặp có $p < 0,05$) và
+    không tính cặp bằng nhau ở độ chính xác in ra. Hai dòng cuối là chênh lệch tương đối giữa trung
+    bình của các tập tự động và của các tập thủ công.}
   \label{tab:main}
   \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllllll@{}}
     \toprule
