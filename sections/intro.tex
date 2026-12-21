@@ -17,7 +17,7 @@ hưởng: hiệu năng của các mô hình gợi ý dựa trên meta-path
 ``\foreignlanguage{english}{highly sensitive to the meta-paths they use}'' (rất nhạy với các meta-path mà chúng sử dụng) \citep{ning2022automatic}.
 
 Các meta-path thường được chọn thủ công, một việc đòi hỏi kiến thức chuyên gia và không dùng lại
-được từ bộ dữ liệu này sang bộ dữ liệu khác \citep[][Phụ lục~D]{han2020genetic,li2024longrange}.
+được từ bộ dữ liệu này sang bộ dữ liệu khác \citep{han2020genetic,li2024longrange}.
 Hướng phát hiện tự động nhằm đảm nhận việc lựa chọn này (Mục~\ref{sec:related}). LMSPS
 \citep{li2024longrange}, một phương pháp tìm kiếm được thực hiện trên một không gian lớn các
 meta-path ứng viên, cho biết các meta-path nó tìm được nâng Micro-F1 của HAN thêm
@@ -31,8 +31,8 @@ giờ GPU, trong khi thiết kế thủ công không cần giờ GPU nào.
 Vì vậy, chúng tôi đặt câu hỏi: \emph{so với thiết kế thủ công, tìm kiếm meta-path cho gợi ý
 sản phẩm dựa trên HAN có đáng với chi phí không?} Trên tập dữ liệu Amazon-Meta \citep{leskovec2007viral},
 chúng tôi so sánh hai cách chọn meta-path từ cùng \val{search-cands} ứng viên.
-Cách thứ nhất là thủ công, với các tập được thiết kế với sự hỗ trợ
-của AI theo các nguyên tắc nêu rõ và cố định trước khi có bất kỳ kết quả nào. Cách thứ hai là tìm
+Cách thứ nhất là thủ công, với các tập được thiết kế theo các nguyên tắc nêu rõ nhằm mô phỏng cách
+một chuyên gia lựa chọn meta-path và được cố định trước khi có bất kỳ kết quả chạy nào. Cách thứ hai là tìm
 kiếm bằng LMSPS, được điều chỉnh cho bài toán dự đoán liên kết người dùng--sản phẩm và chạy
 \val{search-runs} lần cho mỗi kích thước tập, vì một lần chạy không xếp hạng được các tập tốt nhất
 của nó. Chúng tôi gọi HAN dùng một tập thủ công là HAN và HAN dùng một tập do LMSPS chọn là
