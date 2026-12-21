@@ -52,7 +52,7 @@ tính điểm các tập lấy mẫu với nhiễu Gumbel mới, mà trên dữ 
 thay đổi nhiều hơn chênh lệch giữa các tập. Chúng tôi tính điểm mỗi tập một lần, không có nhiễu,
 bằng BPR xác thực của nó so với \val{split-negatives} mẫu âm cố định của mỗi cạnh xác thực. Mỗi lần
 chạy cũng ghi lại \emph{nhóm đồng hạng} của nó, tức các tập nằm trong phạm vi
-$\delta = \val{search-delta}$ so với tập có điểm tốt nhất.
+$\delta = \valt{search-delta}$ so với tập có điểm tốt nhất.
 
 \subsection{Một quyết định từ nhiều lần chạy}
 \label{sec:fleet}
@@ -73,7 +73,7 @@ Chúng tôi khớp giá trị mất mát xác thực của tập $s$ trong lần
 bình phương tối thiểu và so sánh \val{search-avg-sets-4} và \val{search-avg-sets-6} tập được tính
 điểm trong ít nhất năm lần chạy. Sau đó, chúng tôi áp dụng quy tắc một sai số chuẩn: các tập có $b_s$
 cách giá trị của tập tốt nhất không quá một sai số chuẩn (\val{search-se-4} với $M = 4$ meta-path và
-\val{search-se-6} với $M = 6$ meta-path) tạo thành một cửa sổ, trong đó tập đơn giản nhất theo tổng
+\valt{search-se-6} với $M = 6$ meta-path) tạo thành một cửa sổ, trong đó tập đơn giản nhất theo tổng
 số bước được ưu tiên, vì các meta-path ngắn hơn cũng tạo ra đồ thị HAN thưa hơn. Với $M = 4$
 meta-path, cửa sổ này chứa \val{search-window-4} tập: \code{a1} (tập tốt nhất) và \code{a2}. Cả hai
 đều được chuyển cho các mô hình. Với $M = 6$ meta-path, nó chứa \val{search-window-6} tập gần ngang
@@ -85,8 +85,8 @@ các meta-path của nó xuất hiện thường xuyên nhất trong các tập 
 đồng thuận \code{c} gồm $M$ meta-path phổ biến nhất trong các lựa chọn. Vì bản thân cách bỏ phiếu
 đã tạo ra một mức đồng thuận nhất định, chúng tôi so sánh nó với \val{search-null-fleets} loạt chạy
 có điểm bị xáo trộn trong từng lần chạy (Hình~\ref{fig:ties}b). Mức đồng
-thuận giữa các lần chạy cao hơn mức ngẫu nhiên, nhưng không nhiều: \val{search-null-share-4}\% và
-\val{search-null-share-6}\% số loạt chạy xáo trộn có số lựa chọn khác nhau ít như vậy.
+thuận giữa các lần chạy cao hơn mức ngẫu nhiên, nhưng không nhiều: \valt{search-null-share-4}\% và
+\valt{search-null-share-6}\% số loạt chạy xáo trộn có số lựa chọn khác nhau ít như vậy.
 
 \paragraph{Những gì được chuyển cho các mô hình.} Mỗi kích thước chuyển giao \code{a1}, \code{a2}
 và \code{c} (Bảng~\ref{tab:sets}). Cả sáu tập được đưa vào HAN và metapath2vec như nhau. Ngưỡng dung sai $\delta$ được cố định trước các lần chạy cuối, dựa

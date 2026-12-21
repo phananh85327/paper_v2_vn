@@ -417,7 +417,11 @@ builds both).
         paragraph drops the 30 search runs, the seeds and the primary metric, which the abstract,
         contribution~3 and Sections~5 and~6 give. Section~4.2 says more plainly that \code{PCCCP}
         leaves no product without a neighbour (\vi{còn với PCCCP con số này là 0}), because it goes up
-        to the parent category and then down to the sibling categories.
+        to the parent category and then down to the sibling categories. Numbers in running text,
+        captions and single settings no longer end in zeros after the decimal comma (0,01\% for
+        0,010\%, 73\% for 73,0\%): they use \verb|\valt{key}| from \code{numbers_trim.tex}, which
+        prints the same value without trailing zeros. Table columns and pairs compared side by side
+        keep \verb|\val|, so that they keep the same decimals. The numbers files are unchanged.
 \end{enumerate}
 
 \section{Questions}\label{sec:questions}

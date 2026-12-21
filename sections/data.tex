@@ -23,7 +23,7 @@ xét xuất hiện dưới nhiều sản phẩm: bản DVD và bản VHS của m
 loại các cặp (khách hàng, sản phẩm) lặp lại vẫn giữ những bản sao này. Trong dữ liệu được xây dựng
 theo cách đó (Bảng~\ref{tab:data}, \emph{trước}), \val{before-clustered-pct}\% số sản phẩm nằm
 trong \val{before-clusters} cụm ấn bản, còn \val{before-valleak-pct}\% số cạnh xác thực cùng
-\val{before-testleak-pct}\% số cạnh thử nghiệm có một bản sao trong tập huấn luyện: cùng một khách
+\valt{before-testleak-pct}\% số cạnh thử nghiệm có một bản sao trong tập huấn luyện: cùng một khách
 hàng nhận xét một ấn bản khác của cùng tác phẩm. Bản sao làm lộ cạnh giữ lại. Rò rỉ như vậy dẫn
 đến việc đánh giá quá cao hiệu năng \citep[\S3.3]{kaufman2012leakage}: một mô hình có thể đạt điểm
 cao nhờ tìm ra các bản sao thay vì học sở thích của người dùng. Meta-path tìm bản sao tốt nhất là
@@ -57,7 +57,7 @@ sau quy tắc tài khoản để chỉ đếm các tương tác khác nhau, gi�
 
 \paragraph{Tác động.} Việc gộp và quy tắc tài khoản thu nhỏ đồ thị từ \val{before-edges} xuống
 \val{after-edges} cạnh người dùng--sản phẩm và giảm tỷ lệ cạnh thử nghiệm có bản sao trong tập huấn
-luyện từ \val{before-testleak-pct}\% xuống \val{after-testleak-pct}\% (Bảng~\ref{tab:data}). Một
+luyện từ \valt{before-testleak-pct}\% xuống \valt{after-testleak-pct}\% (Bảng~\ref{tab:data}). Một
 phép kiểm tra thứ hai, cho các sản phẩm có tập người nhận xét giống hệt nhau, tìm thấy
 \val{twin-test} cạnh thử nghiệm có một sản phẩm song sinh như vậy trong tập huấn luyện. Loại bỏ các
 cạnh này không làm Hit@10 thử nghiệm của lần chạy nào thay đổi quá \val{twin-maxdiff}.
