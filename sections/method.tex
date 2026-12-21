@@ -51,9 +51,10 @@ huấn luyện, rồi đọc đặc trưng của mỗi cạnh từ phiên bản 
 viên cuối gồm $V = \val{search-pool}$ meta-path, cho ra tổng cộng \val{search-sets} tập khác nhau với
 mỗi kích thước. Nhóm này đủ nhỏ để tính điểm và xếp hạng được cả \val{search-sets} tập. Một lần chạy
 kéo dài \val{search-epochs} epoch, \val{search-warmup} epoch đầu với toàn bộ nhóm ứng viên. LMSPS
-tính điểm các tập lấy mẫu với nhiễu Gumbel mới, mà trên dữ liệu của chúng tôi làm điểm của một tập
-thay đổi nhiều hơn chênh lệch giữa các tập. Chúng tôi tính điểm mỗi tập một lần, không có nhiễu,
-bằng BPR xác thực của nó so với \val{split-negatives} mẫu âm cố định của mỗi cạnh xác thực. Mỗi lần
+tính điểm các tập lấy mẫu với nhiễu Gumbel mới. Trên dữ liệu của chúng tôi, nhiễu Gumbel làm điểm
+của cùng một tập dao động nhiều hơn chênh lệch giữa các tập. Vì vậy, chúng tôi tính điểm mỗi tập đúng
+một lần và không thêm nhiễu. Điểm của mỗi tập là BPR xác thực của nó so với \val{split-negatives}
+mẫu âm cố định của mỗi cạnh xác thực. Mỗi lần
 chạy cũng ghi lại \emph{nhóm đồng hạng} của nó, tức các tập nằm trong phạm vi
 $\delta = \valt{search-delta}$ so với tập có điểm tốt nhất.
 
