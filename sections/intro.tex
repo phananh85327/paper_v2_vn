@@ -29,7 +29,7 @@ nên những meta-path tốt nhất với mạng đó chưa chắc là tốt nh�
 giờ GPU, trong khi thiết kế thủ công không cần giờ GPU nào.
 
 Vì vậy, chúng tôi đặt câu hỏi: \emph{so với thiết kế thủ công, tìm kiếm meta-path cho gợi ý
-sản phẩm dựa trên HAN có đáng với chi phí không?} Trên Amazon-Meta \citep{leskovec2007viral},
+sản phẩm dựa trên HAN có đáng với chi phí không?} Trên tập dữ liệu Amazon-Meta \citep{leskovec2007viral},
 chúng tôi so sánh hai cách chọn meta-path từ cùng \val{search-cands} ứng viên.
 Cách thứ nhất là thủ công, với các tập được thiết kế với sự hỗ trợ
 của AI theo các nguyên tắc nêu rõ và cố định trước khi có bất kỳ kết quả nào. Cách thứ hai là tìm
@@ -53,8 +53,9 @@ với $p < 0,05$. Trên metapath2vec, khoảng cách là \val{v3-mtv-4-hit-relab
 \val{v3-mtv-6-hit-relabs}\%. Theo xếp hạng toàn bộ, HAN+LMSPS nhỉnh hơn HAN cùng kích thước
 \val{v3-han-4-fhit-relabs}\% với bốn meta-path và ngang bằng với sáu meta-path. Các kết quả
 này có được sau khoảng \val{search-total-h}~giờ~GPU tìm kiếm. Vì vậy, thiết kế thủ công là lựa chọn
-tốt hơn khi có chuyên gia làm được việc này trong thời gian ngắn hơn thời gian tìm kiếm, còn tìm
-kiếm cho các tập gần tương đương khi không có chuyên gia. Với sáu meta-path, các tập tìm được thua
+tốt hơn khi có chuyên gia làm được việc này trong thời gian ngắn hơn thời gian tìm kiếm. Khi không
+có chuyên gia, tìm kiếm cho các tập gần tương đương nhưng đòi hỏi cao về mặt phần cứng. Với sáu
+meta-path, các tập tìm được thua
 chủ yếu ở sách và nhạc, những sản phẩm mà các meta-path danh mục của chúng không đến được. Có hai
 giới hạn vẫn cần xem xét. Thứ nhất, khi giai đoạn khởi động (warm-up) của trọng số meta-path trong
 HAN ngắn hơn, cả ba tập tìm được với sáu meta-path lại vượt tập thủ công, trong một phép kiểm tra
@@ -64,7 +65,7 @@ thủ công.
 
 Các đóng góp của chúng tôi gồm:
 \begin{itemize}
-  \item Một phiên bản Amazon-Meta đã làm sạch cho bài toán dự đoán liên kết, trong đó việc gộp các
+  \item Một phiên bản đã làm sạch của tập dữ liệu Amazon-Meta cho bài toán dự đoán liên kết, trong đó việc gộp các
         ấn bản trùng lặp giảm tỷ lệ cạnh thử nghiệm có bản sao trong tập huấn luyện từ
         \val{before-testleak-pct}\% xuống \val{after-testleak-pct}\% (Mục~\ref{sec:data}).
   \item LMSPS được điều chỉnh cho bài toán dự đoán liên kết, kèm các biện pháp chống rò rỉ dữ liệu

@@ -8,7 +8,7 @@
 HAN và các mô hình tương tự khai thác đồ thị không đồng nhất thông qua các meta-path, vốn thường
 được chọn thủ công. Các meta-path do phương pháp tìm kiếm LMSPS tìm được đã giúp HAN phân loại nút
 tốt hơn, nhưng việc tìm kiếm như vậy có đáng với chi phí trong bài toán gợi ý hay không thì chưa
-được kiểm chứng. Trên Amazon-Meta, chúng tôi so sánh HAN và metapath2vec dùng các tập meta-path thủ
+được kiểm chứng. Trên tập dữ liệu Amazon-Meta, chúng tôi so sánh HAN và metapath2vec dùng các tập meta-path thủ
 công, vốn được cố định từ trước, với HAN+LMSPS và metapath2vec+\allowbreak LMSPS dùng các tập do LMSPS chọn từ
 cùng \val{search-cands} ứng viên. LMSPS được điều chỉnh cho bài toán dự đoán liên kết và kết quả của
 nó được tổng hợp từ \val{search-runs} lần chạy cho mỗi kích thước tập. Mỗi bên có
@@ -29,4 +29,4 @@ trung ở những sản phẩm mà các meta-path danh mục của các tập t�
 sách và nhạc. Kết quả của tìm kiếm tự động khá gần với thiết kế thủ công, vì vậy lựa chọn giữa hai
 cách tùy thuộc vào bối cảnh: thiết kế thủ công tốt hơn khi có chuyên gia làm được việc này trong
 thời gian ngắn hơn thời gian tìm kiếm, còn tìm kiếm cho các tập gần tương đương mà không cần kiến
-thức chuyên môn.
+thức chuyên môn nhưng đòi hỏi cao về mặt phần cứng.
