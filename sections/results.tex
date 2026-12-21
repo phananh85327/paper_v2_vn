@@ -8,7 +8,7 @@
 % from numbers_check.tex.
 % 20 December 2026 (12-set design): rewritten for six manual sets against six LMSPS sets, three seeds
 % each. 7.1 gives the two views (same size, overall ranking) and the full ranking in both models, 7.2
-% the validation picks, 7.5 HAN against metapath2vec with GAT only as a pointer to the supplement. The
+% the validation picks, 7.5 HAN against metapath2vec (GAT is only in the supplement since 21 December). The
 % random control, the popularity floor, the dense-path separation and the search-preference
 % correlation are gone (the last is -0.71 with p = 0.14 over the six LMSPS sets at three seeds).
 % On the user's choice 7.1 opens with all 12 sets, then the same-size comparison, and GAT is one
@@ -169,9 +169,7 @@ thắng khi xếp hạng toàn bộ ở \val{v3-mtv-wins-full} tập, nên thứ
 hệ số tương quan Spearman chỉ \val{v3-han-mtv-rho}. Việc chọn meta-path ảnh hưởng đến metapath2vec
 nhiều hơn đến HAN. Theo Hit@10 lấy mẫu, các tập $M = 4$ meta-path chênh nhau trong phạm vi
 \valt{v3-mtv-4-hit-span} trong metapath2vec so với \val{v3-han-4-hit-span} trong HAN. Các tập $M = 6$
-chênh nhau trong phạm vi \val{v3-mtv-6-hit-span} so với \val{v3-han-6-hit-span}. Tài liệu bổ sung báo
-cáo thêm một GAT không phân biệt kiểu và không dùng meta-path, vốn vượt cả hai mô hình trên cả
-\val{v3-gat-metrics-won} độ đo.
+chênh nhau trong phạm vi \val{v3-mtv-6-hit-span} so với \val{v3-han-6-hit-span}.
 
 \subsection{Độ nhạy}
 \label{sec:res-sensitivity}
