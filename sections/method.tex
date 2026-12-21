@@ -83,7 +83,7 @@ số bước được ưu tiên, vì các meta-path ngắn hơn cũng tạo ra �
 meta-path, cửa sổ này chứa \val{search-window-4} tập: \code{a1} (tập tốt nhất) và \code{a2}. Cả hai
 đều được chuyển cho các mô hình. Với $M = 6$ meta-path, nó chứa \val{search-window-6} tập gần ngang
 nhau, một vùng phẳng mà tìm kiếm không xếp hạng được. Chúng tôi lấy hai tập đơn giản nhất, bằng
-số tập với bốn meta-path. Quyết định và lý do của nó được ghi lại trước khi HAN chạy trên các tập do tìm kiếm chọn.
+số tập với bốn meta-path.
 
 \paragraph{Bỏ phiếu.} Một quy tắc thứ hai cho mỗi lần chạy chọn, từ nhóm đồng hạng của nó, tập mà
 các meta-path của nó xuất hiện thường xuyên nhất trong các tập thắng của những lần chạy khác. Tập
@@ -93,6 +93,17 @@ chọn. Vì bản thân cách bỏ phiếu
 có điểm bị xáo trộn trong từng lần chạy (Hình~\ref{fig:ties}b). Mức đồng
 thuận giữa các lần chạy cao hơn mức ngẫu nhiên, nhưng không nhiều: \valt{search-null-share-4}\% và
 \valt{search-null-share-6}\% số loạt chạy xáo trộn có số lựa chọn khác nhau ít như vậy.
+
+\paragraph{Vì sao chỉ hai tập với sáu meta-path.} Có ba lý do. Thứ nhất, \val{search-window-6} tập
+trong cửa sổ gần như giống hệt nhau. Mỗi tập gồm \code{PUPUP}, \code{PUPPUP}, thêm một meta-path qua
+người dùng và ba meta-path danh mục gần rỗng (Mục~\ref{sec:data}). Vì vậy, huấn luyện cả
+\val{search-window-6} tập gần như là huấn luyện cùng một mô hình \val{search-window-6} lần. Thứ hai,
+cửa sổ với bốn meta-path chứa đúng \val{search-window-4} tập. Lấy hai tập với sáu meta-path giúp hai
+kích thước được xử lý như nhau. Thứ ba, tập thứ hai cho biết việc chọn tập nào trong vùng phẳng có
+quan trọng hay không, còn \code{c} cho biết quy tắc chọn có quan trọng hay không. Số hai vì thế là
+một lựa chọn chứ không phải kết quả của một phép thống kê. Trong HAN, ba tập sáu meta-path sẽ đạt Hit@10 gần như bằng nhau
+(Bảng~\ref{tab:main}) vì HAN loại phần lớn các meta-path danh mục gần rỗng
+(Mục~\ref{sec:res-weights}).
 
 \paragraph{Những gì được chuyển cho các mô hình.} Mỗi kích thước chuyển giao \code{a1}, \code{a2}
 và \code{c} (Bảng~\ref{tab:sets}). Cả sáu tập được đưa vào HAN và metapath2vec như nhau. Ngưỡng dung sai $\delta$ được cố định trước các lần chạy cuối, dựa
