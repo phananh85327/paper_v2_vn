@@ -24,7 +24,7 @@
       \draw[black!25] (axis cs:9.4,0.628) -- (axis cs:9.4,0.695);
       \addplot[only marks, mark=*, mark size=2.2pt, color=cSearch, mark options={fill=cSearch,
           draw=white, line width=0.3pt}] table[x=x, y=hit, y error=hitsd] {figures/v3/f3_searched.dat};
-      \addlegendentry{tìm được (LMSPS)}
+      \addlegendentry{tự động (LMSPS)}
       \addplot[only marks, mark=square*, mark size=2pt, color=cManual, mark options={fill=cManual,
           draw=white, line width=0.3pt}] table[x=x, y=hit, y error=hitsd] {figures/v3/f3_manual.dat};
       \addlegendentry{thủ công}
@@ -57,7 +57,7 @@
         [yshift=-11pt] {6 meta-path};
     \end{axis}
   \end{tikzpicture}
-  \Description{Hai biểu đồ điểm cạnh nhau, mỗi điểm là một tập meta-path với thanh lỗi một độ lệch chuẩn, nhóm theo số meta-path. Bên trái là Hit@10 lấy mẫu, bên phải là Hit@10 khi xếp hạng toàn bộ, đều của HAN. Ở cả hai, bốn tập sáu meta-path cao nhất. Ở cùng kích thước, các tập thủ công cao hơn các tập tìm được khi lấy mẫu. Khi xếp hạng toàn bộ, hai tập tìm được bốn meta-path vượt các tập thủ công cùng kích thước.}
+  \Description{Hai biểu đồ điểm cạnh nhau, mỗi điểm là một tập meta-path với thanh lỗi một độ lệch chuẩn, nhóm theo số meta-path. Bên trái là Hit@10 lấy mẫu, bên phải là Hit@10 khi xếp hạng toàn bộ, đều của HAN. Ở cả hai, bốn tập sáu meta-path cao nhất. Ở cùng kích thước, các tập thủ công cao hơn các tập tự động khi lấy mẫu. Khi xếp hạng toàn bộ, hai tập tự động bốn meta-path vượt các tập thủ công cùng kích thước.}
   \caption{Hit@10 thử nghiệm của HAN cho cả \val{v3-nsets} tập, trung bình qua \val{v3-seeds} seed
     với thanh lỗi một độ lệch chuẩn, nhóm theo số meta-path. Trái: lấy mẫu, độ đo đã cố định từ
     trước. Phải: xếp hạng toàn bộ. Theo cả hai cách, \val{v3-han-6-nsets} tập 6 meta-path đứng đầu. Ở

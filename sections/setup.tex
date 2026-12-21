@@ -10,25 +10,25 @@
 \section{Thiết lập thực nghiệm}
 \label{sec:setup}
 
-\paragraph{Các tập meta-path.} Chúng tôi so sánh \val{v3-nsets-srch} tập tìm được với
+\paragraph{Các tập meta-path.} Chúng tôi so sánh \val{v3-nsets-srch} tập tìm được tự động với
 \val{v3-nsets-man} tập thủ công, tổng cộng \val{v3-nsets} tập (Bảng~\ref{tab:sets}).
 \begin{itemize}
-  \item \emph{Tìm được:} với mỗi kích thước tập, \code{a1}, \code{a2} và \code{c}
+  \item \emph{Tự động:} với mỗi kích thước tập, \code{a1}, \code{a2} và \code{c}
         (Mục~\ref{sec:fleet}).
   \item \emph{Thủ công:} \val{v3-man-list}, thiết kế theo bốn nguyên tắc nêu
         rõ.
         (1) Mỗi loại liên kết giữa hai sản phẩm có một meta-path (mua kèm \code{PP}, đồng nhận xét \code{PUP}, chung
         danh mục \code{PCP}). (2) Ưu tiên meta-path ngắn. (3) Tránh meta-path gần rỗng (Mục~\ref{sec:data}), nên
         \code{PCCCP}, vốn đến được các danh mục anh em, được dùng thay cho \code{PCCP}. (4) Có các tập chính cùng kích thước
-        với các tập tìm được, M5 và M6. Mỗi tập trong \val{v3-man-other-n} tập còn lại thử một ý
+        với các tập tự động, M5 và M6. Mỗi tập trong \val{v3-man-other-n} tập còn lại thử một ý
         tưởng, chẳng hạn chỉ hành vi (M3) hoặc mọi meta-path dài tối đa hai bước (M7).
 \end{itemize}
 Các tập thủ công được cố định trước khi có bất kỳ kết quả tìm kiếm hay mô hình nào trên dữ liệu đã
-làm sạch. Các tập tìm được thì cố định trước mọi lần chạy HAN. Cả \val{v3-distinct-paths} meta-path
+làm sạch. Các tập tự động thì cố định trước mọi lần chạy HAN. Cả \val{v3-distinct-paths} meta-path
 khác nhau trong \val{v3-nsets} tập đều nằm trong \val{search-cands} ứng viên, nên phương pháp tìm
 kiếm đã có thể chọn bất kỳ meta-path nào trong số đó. Tìm kiếm chỉ được chạy với $M = 4$ và $M = 6$
 meta-path, mỗi kích thước \val{search-runs} lần (Mục~\ref{sec:fleet}). Vì vậy, M2 và M3 với
-\val{v3-size-min} meta-path không có tập tìm được nào cùng kích thước.
+\val{v3-size-min} meta-path không có tập tự động nào cùng kích thước.
 
 \input{tables/t3_sets}
 
@@ -66,10 +66,10 @@ tập được chạy sau khi đã có kết quả seed~1, với cùng mã ngu�
 nghiệm của HAN dao động nhiều nhất \valt{v3-han-hit-sd-max} (độ lệch chuẩn, trung vị
 \val{v3-han-hit-sd-med}). Chúng tôi so sánh cả \val{v3-nsets} tập theo trung bình của chúng. Trung
 bình của mỗi nhóm phụ thuộc vào việc nhóm đó có những kích thước nào: nhóm thủ công có M2 và M3 với
-\val{v3-size-min} meta-path còn nhóm tìm được có ba tập $M = 6$. Vì vậy, phép so sánh còn đặt mỗi
-tập tìm được cạnh mỗi tập thủ công có cùng số meta-path: \val{v3-han-4-hit-pairs} cặp với $M = 4$
+\val{v3-size-min} meta-path còn nhóm tự động có ba tập $M = 6$. Vì vậy, phép so sánh còn đặt mỗi
+tập tự động cạnh mỗi tập thủ công có cùng số meta-path: \val{v3-han-4-hit-pairs} cặp với $M = 4$
 (M5, M7 và M8 so với \code{a1}, \code{a2} và \code{c}) và \val{v3-han-6-hit-pairs} cặp với $M = 6$
-(M6 so với ba tập tìm được). Mỗi cặp được
+(M6 so với ba tập tự động). Mỗi cặp được
 so sánh bằng kiểm định $t$ hai phía của Welch trên ba seed của mỗi bên
 \citep{welch1947generalization}. Với chỉ ba seed mỗi bên, kiểm định này khó phát hiện các chênh lệch
 nhỏ. Chỉ Hit@10 lấy mẫu được cố định từ trước. Các độ đo khác và giá trị $p$ của chúng chỉ mang tính

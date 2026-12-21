@@ -7,7 +7,7 @@
 \begin{widetable}[htbp]
   \centering
   \small
-  \caption{Cả \val{v3-nsets} tập meta-path: \val{v3-nsets-srch} tập tìm được và \val{v3-nsets-man} tập
+  \caption{Cả \val{v3-nsets} tập meta-path: \val{v3-nsets-srch} tập tự động và \val{v3-nsets-man} tập
     thủ công. Một meta-path được viết từ sản phẩm đi ra và đại diện cho cả chính nó lẫn meta-path
     ngược của nó. Ví dụ, \code{PUP} nối hai sản phẩm được cùng một người dùng nhận xét. Tên các tập
     thủ công giữ như trong mã nguồn. Dấu * đánh dấu tập chọn theo xác thực của HAN, dấu \dag{} của
@@ -17,7 +17,7 @@
     \toprule
     Tập & Meta-path & Cách chọn \\
     \midrule
-    \multicolumn{3}{@{}l}{\emph{Tìm được: LMSPS, \val{search-runs} lần chạy cho mỗi kích thước
+    \multicolumn{3}{@{}l}{\emph{Tự động: LMSPS, \val{search-runs} lần chạy cho mỗi kích thước
       tập, kết hợp lại}} \\
     \code{a1}, 4 meta-path & \texttt{\val{set-f4a1}} & điểm trung bình tốt nhất, trong một cửa sổ
       \val{search-window-4} tập \\
@@ -34,9 +34,9 @@
       mục \\
     M3 & \texttt{\val{set-m3}} & chỉ hành vi \\
     M5\textsuperscript{\dag} & \texttt{\val{set-m5}} & M2 và \code{PPUP}, cùng kích thước với các tập
-      tìm được 4 meta-path \\
+      tự động 4 meta-path \\
     M6\textsuperscript{*} & \texttt{\val{set-m6}} & M5 và hai meta-path rộng hơn, cùng kích thước với
-      các tập tìm được 6 meta-path \\
+      các tập tự động 6 meta-path \\
     M7 & \texttt{\val{set-m7}} & mọi meta-path dài tối đa hai bước, không chọn lọc \\
     M8 & \texttt{\val{set-m8}} & các meta-path dài qua người dùng, như các lần chạy tìm kiếm trước
       đó ưa thích \\

@@ -21,14 +21,14 @@
 
 Trừ khi có ghi chú khác, mọi con số đều là trung bình qua \val{v3-seeds} seed trên tập thử nghiệm.
 
-\subsection{Tập tìm được so với tập thủ công}
+\subsection{Tập tự động so với tập thủ công}
 \label{sec:res-main}
 
 \paragraph{Cả \val{v3-nsets} tập.} Bảng~\ref{tab:main} xếp cả \val{v3-nsets} tập theo Hit@10 lấy
 mẫu của HAN và Hình~\ref{fig:sets} nhóm chúng theo số meta-path. Trung bình của \val{v3-nsets-man}
 tập mỗi nhóm gần bằng nhau: \val{v3-han-hit-mean-man} với HAN và \val{v3-han-hit-mean-srch} với
 HAN+LMSPS (\val{v3-han-hit-all-rel}\%). Tuy nhiên, trong HAN số meta-path ảnh hưởng mạnh đến kết quả:
-cả \val{v3-han-6-nsets} tập $M = 6$ meta-path đều cao hơn mọi tập còn lại. Nhóm tìm được có ba tập
+cả \val{v3-han-6-nsets} tập $M = 6$ meta-path đều cao hơn mọi tập còn lại. Nhóm tự động có ba tập
 $M = 6$. Nhóm thủ công chỉ có một tập như vậy là M6, nhưng có thêm M2 và M3 với \val{v3-size-min}
 meta-path, vốn thấp hơn mọi tập thủ công khác (\val{v3-han-m2-hit-mean} và
 \val{v3-han-m3-hit-mean}). Vì vậy, trung bình của mỗi nhóm trộn lẫn số meta-path với cách chọn
@@ -37,12 +37,12 @@ chúng. Phép so sánh cùng kích thước tách được hai yếu tố này.
 \input{tables/t4_main}
 
 \paragraph{Cùng kích thước.} Theo độ đo đã cố định từ trước, HAN+LMSPS kém HAN ở cả hai kích thước.
-Với $M = 4$, trung bình của ba tập tìm được là \val{v3-han-4-hit-mean-srch} so với
+Với $M = 4$, trung bình của ba tập tự động là \val{v3-han-4-hit-mean-srch} so với
 \val{v3-han-4-hit-mean-man} của ba tập thủ công (\val{v3-han-4-hit-rel}\%). Tập thủ công cao hơn
 trong \val{v3-han-4-hit-wins-man} trên \val{v3-han-4-hit-pairs} cặp, \val{v3-han-4-hit-sig-man} cặp
-với $p < 0,05$. Tập tìm được cao nhất (\val{v3-han-4-hit-best-srch}) vẫn thấp hơn tập thủ công thấp
+với $p < 0,05$. Tập tự động cao nhất (\val{v3-han-4-hit-best-srch}) vẫn thấp hơn tập thủ công thấp
 nhất (\val{v3-han-4-hit-worst-man}). Với $M = 6$, M6 đạt \val{v3-han-m6-hit-mean} so với trung bình
-\val{v3-han-6-hit-mean-srch} của ba tập tìm được (\valt{v3-han-6-hit-rel}\%). Nó cao hơn với
+\val{v3-han-6-hit-mean-srch} của ba tập tự động (\valt{v3-han-6-hit-rel}\%). Nó cao hơn với
 $p < 0,05$ trong \val{v3-han-6-hit-sig-man} trên \val{v3-han-6-hit-pairs} cặp. Ở mọi nhóm người
 dùng, HAN+LMSPS cũng thấp hơn HAN cùng kích thước (chênh lệch từ \val{v3-han-4-hit-d3-gap} đến \valt{v3-han-6-hit-d1-gap}), nhiều nhất
 với những người dùng có 1--5 cạnh huấn luyện.
@@ -53,10 +53,10 @@ với những người dùng có 1--5 cạnh huấn luyện.
 \val{v3-nsets-man} tập mỗi nhóm là \val{v3-han-fhit-mean-srch} với HAN+LMSPS so với
 \val{v3-han-fhit-mean-man} với HAN (\val{v3-han-fhit-all-rel}\%), một phần vì M2 và M3 thấp nhất
 trong \val{v3-nsets} tập (\val{v3-han-m2-fhit-mean} và \val{v3-han-m3-fhit-mean}). Với $M = 4$, trung
-bình của các tập tìm được cao hơn của các tập thủ công \val{v3-han-4-fhit-relabs}\%
+bình của các tập tự động cao hơn của các tập thủ công \val{v3-han-4-fhit-relabs}\%
 (\val{v3-han-4-fhit-mean-srch} so với \val{v3-han-4-fhit-mean-man}). Trong đó, \code{c} và \code{a2}
 cao hơn mọi tập thủ công cùng kích thước còn \code{a1} thấp nhất trong \val{v3-han-4-nsets} tập.
-Chỉ \val{v3-han-4-fhit-sig-srch} trên \val{v3-han-4-fhit-pairs} cặp có $p < 0,05$ và cả hai đều nghiêng về tập tìm được. Với $M = 6$, hai nhóm ngang nhau
+Chỉ \val{v3-han-4-fhit-sig-srch} trên \val{v3-han-4-fhit-pairs} cặp có $p < 0,05$ và cả hai đều nghiêng về tập tự động. Với $M = 6$, hai nhóm ngang nhau
 (\val{v3-han-6-fhit-rel}\%, không cặp nào có $p < 0,05$).
 
 \paragraph{metapath2vec.} Theo độ đo đã cố định từ trước, trung bình của \val{v3-nsets-man} tập
@@ -67,8 +67,8 @@ hơn trong \val{v3-mtv-same-hit-wins-man} trên \val{v3-mtv-same-hit-pairs} cặ
 \val{v3-mtv-same-hit-sig-man} cặp với $p < 0,05$. Khi xếp hạng toàn bộ, trung bình của hai nhóm
 gần như ngang nhau (\val{v3-mtv-fhit-mean-man} với metapath2vec so với
 \valt{v3-mtv-fhit-mean-srch}) nhưng hai kích thước cho kết quả ngược nhau. Với $M = 4$, các tập
-tìm được cao hơn \val{v3-mtv-4-fhit-relabs}\% và thắng với $p < 0,05$ trong
-\val{v3-mtv-4-fhit-sig-srch} trên \val{v3-mtv-4-fhit-pairs} cặp. Với $M = 6$, các tập tìm được thấp
+tự động cao hơn \val{v3-mtv-4-fhit-relabs}\% và thắng với $p < 0,05$ trong
+\val{v3-mtv-4-fhit-sig-srch} trên \val{v3-mtv-4-fhit-pairs} cặp. Với $M = 6$, các tập tự động thấp
 hơn \val{v3-mtv-6-fhit-relabs}\% và M6 thắng với $p < 0,05$ trong \val{v3-mtv-6-fhit-sig-man} trên
 \val{v3-mtv-6-fhit-pairs} cặp.
 
@@ -109,21 +109,21 @@ chi phí tìm kiếm chưa đem lại cho HAN kết quả vượt trội so vớ
 
 Hình~\ref{fig:weights} so sánh mức ưa thích của tìm kiếm đối với từng meta-path với trọng số mà
 HAN gán cho nó (seed~1). Hai bên thống nhất về các meta-path qua người dùng. \code{PUPUP} vốn nối các
-sản phẩm qua hai người dùng, có mặt trong cả \val{searched-with-pupup} tập tìm được và \code{PUPPUP}
+sản phẩm qua hai người dùng, có mặt trong cả \val{searched-with-pupup} tập tự động và \code{PUPPUP}
 trong \val{searched-with-puppup} tập. Cả hai đều xếp gần đầu trong các ứng viên của tìm kiếm. Qua
 \val{v3-seeds} seed, HAN không loại meta-path qua người dùng nào trong \val{v3-kind-users-uses-all}
 lần dùng. Với seed~1, nó gán cho các meta-path này trọng số cao hơn mức chia đều (trung vị
-\val{v3-kind-users-weight}). Hai bên bất đồng về danh mục. Mỗi tập tìm được chứa
+\val{v3-kind-users-weight}). Hai bên bất đồng về danh mục. Mỗi tập tự động chứa
 \val{searched-empty-min} đến \val{searched-empty-max} meta-path danh mục gần rỗng mà tìm kiếm xếp
 hạng cao, nhưng qua \val{v3-seeds} seed HAN loại \val{v3-kind-empty-dropped-all} trong
 \val{v3-kind-empty-uses-all} lần dùng các meta-path này. Với seed~1, HAN chỉ giữ một meta-path gần
 rỗng cho mỗi tập với trọng số \val{han-empty-kept-min} đến \val{han-empty-kept-max}
-(\val{han-empty-kept-f4c} với \code{c} ở $M = 4$ meta-path), nên các tập tìm được $M = 6$ vận hành
+(\val{han-empty-kept-f4c} với \code{c} ở $M = 4$ meta-path), nên các tập tự động $M = 6$ vận hành
 như các tập $M = 4$. Các meta-path danh mục dày đặc của các tập thủ công xếp hạng thấp trong tìm kiếm
 nhưng nhận được khoảng mức chia đều hoặc hơn trong HAN (trung vị \val{v3-kind-cat-weight}). Không
-tập tìm được nào chứa một meta-path danh mục dày đặc, trong khi \val{v3-man-dense-n} trên
+tập tự động nào chứa một meta-path danh mục dày đặc, trong khi \val{v3-man-dense-n} trên
 \val{v3-nsets-man} tập thủ công có (M3 chỉ dùng hành vi). Ở cùng kích thước, mọi tập thủ công đều có
-một meta-path như vậy còn mọi tập tìm được thì không. Vì vậy, phép so sánh chính không tách được tác
+một meta-path như vậy còn mọi tập tự động thì không. Vì vậy, phép so sánh chính không tách được tác
 động của nó khỏi các khác biệt khác giữa hai nhóm.
 
 \input{figures/f4_weights}
@@ -131,13 +131,13 @@ một meta-path như vậy còn mọi tập tìm được thì không. Vì vậy
 \paragraph{Nơi tập trung sự thua kém.} Một bước đơn lẻ trên cây phân cấp danh mục, \code{PCCP} nối
 \val{bg-pccp-reach-products-pct}\% số sản phẩm với một sản phẩm khác, phần lớn là DVD và video vốn
 chiếm \val{bg-pccp-reach-test-pct}\% số cạnh thử nghiệm. Với $M = 6$ meta-path, trên các sản phẩm mà
-\code{PCCP} không đến được, các tập tìm được kém M6 trung bình \val{v3-bg-6-gapabs-no} Hit@10. Trên
+\code{PCCP} không đến được, các tập tự động kém M6 trung bình \val{v3-bg-6-gapabs-no} Hit@10. Trên
 các sản phẩm nó đến được, chúng chỉ kém \val{v3-bg-6-gapabs-reach} (seed~1). Như vậy, với sáu
 meta-path, sự thua kém chủ yếu nằm ở sách và nhạc, những sản phẩm mà các meta-path danh mục của các
-tập tìm được là rỗng. Với $M = 4$, hai khoảng cách gần nhau hơn: \val{v3-bg-4-gapabs-no} so với
+tập tự động là rỗng. Với $M = 4$, hai khoảng cách gần nhau hơn: \val{v3-bg-4-gapabs-no} so với
 \val{v3-bg-4-gapabs-reach} khi so với trung bình của M5, M7 và M8.
 
-\paragraph{Vì sao các tập tìm được thua.} Phép kiểm tra trên chỉ ra các meta-path danh mục gần
+\paragraph{Vì sao các tập tự động thua.} Phép kiểm tra trên chỉ ra các meta-path danh mục gần
 rỗng. Trong tìm kiếm, một sản phẩm mà meta-path như vậy không đến được nhận một đặc trưng toàn số 0
 cho meta-path đó. Số 0 ấy vẫn mang thông tin: các sản phẩm mà một bước trên cây phân cấp đến được,
 phần lớn là DVD và video, chiếm \val{pccp-reach-train-pct}\% số cạnh huấn luyện nhưng chỉ
@@ -145,7 +145,7 @@ phần lớn là DVD và video, chiếm \val{pccp-reach-train-pct}\% số cạnh
 nên các meta-path rỗng làm lộ nhóm sản phẩm và một phần độ phổ biến của sản phẩm. Trong HAN, tín
 hiệu này phần lớn biến mất: mỗi sản phẩm giữ đặc trưng riêng của nó qua một cạnh tự nối trong mọi
 đồ thị, nên một kênh rỗng chỉ lặp lại các đặc trưng đó. HAN loại bỏ phần lớn các kênh này. Thứ mà
-các tập tìm được khi đó còn thiếu, một meta-path danh mục đến được sách và nhạc, chính là chỗ chúng
+các tập tự động khi đó còn thiếu, một meta-path danh mục đến được sách và nhạc, chính là chỗ chúng
 thua nhiều nhất với sáu meta-path. Tìm kiếm cũng có thể tận dụng một meta-path dày đặc kém hơn HAN,
 vì nó lấy trung bình đặc trưng của meta-path trên mọi điểm cuối, trong khi HAN chỉ chú ý trên
 \val{han-set-topk} láng giềng được chọn.
@@ -179,9 +179,9 @@ Với giai đoạn khởi động trọng số meta-path \val{wu5-warmup} epoch 
 (\val{v3-wu5-diff-mean} Hit@10, từ \val{v3-wu5-diff-min} đến \val{v3-wu5-diff-max}), loại nhiều
 meta-path hơn (\val{v3-wu5-dropped} trọng số dưới \val{weight-drop} so với \val{v3-han-dropped}) và
 sắp thứ tự các tập khác đi (Spearman \val{v3-wu5-rho} so với các lần chạy chính với seed~1). Khi đó,
-các tập tìm được đứng \val{v3-wu5-4-pos} trong \val{v3-han-4-nsets} tập $M = 4$ meta-path và
+các tập tự động đứng \val{v3-wu5-4-pos} trong \val{v3-han-4-nsets} tập $M = 4$ meta-path và
 \val{v3-wu5-6-pos} trong \val{v3-han-6-nsets} tập $M = 6$ meta-path. Với $M = 4$, tập thủ công vẫn cao
-hơn trong \val{v3-wu5-4-wins-man} trên \val{v3-han-4-hit-pairs} cặp. Với $M = 6$, cả ba tập tìm được
+hơn trong \val{v3-wu5-4-wins-man} trên \val{v3-han-4-hit-pairs} cặp. Với $M = 6$, cả ba tập tự động
 đều vượt M6, vốn chỉ giữ \val{wu5-m6-kept} trong $M = 6$ meta-path của nó. Phép kiểm tra này dùng một
 seed và không được lên kế hoạch từ trước nên nó không thay đổi kết quả chính nhưng cho thấy phép so
 sánh phụ thuộc vào cách HAN học trọng số meta-path: các kết luận của chúng tôi đúng với giai đoạn

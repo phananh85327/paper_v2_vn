@@ -16,12 +16,12 @@
 Trên một phiên bản đã làm sạch của tập dữ liệu Amazon-Meta với ba kiểu nút và \val{search-cands} meta-path ứng
 viên, kết quả của tìm kiếm meta-path tự động khá gần với thiết kế thủ công cho gợi ý sản phẩm dựa
 trên HAN. Tính trung bình trên các tập của mỗi bên, hai cách gần bằng nhau theo độ đo đã cố định từ
-trước và các tập tìm được cao hơn khi xếp hạng toàn bộ. Tuy nhiên, các trung bình này có lợi cho các
-tập tìm được vì nhóm này có nhiều tập sáu meta-path hơn, loại tập có Hit@10 cao nhất trong HAN. Ở cùng
+trước và các tập tự động cao hơn khi xếp hạng toàn bộ. Tuy nhiên, các trung bình này có lợi cho các
+tập tự động vì nhóm này có nhiều tập sáu meta-path hơn, loại tập có Hit@10 cao nhất trong HAN. Ở cùng
 kích thước tập, các tập mà một phép tìm kiếm gồm \val{search-runs-total} lần chạy chọn ra kém các tập thủ công \val{v3-han-4-hit-relabs}--\valt{v3-han-6-hit-relabs}\% theo độ đo đã cố
 định từ trước, với \val{v3-han-same-hit-sig-man} trên \val{v3-han-same-hit-pairs} cặp có $p < 0,05$.
 Khi xếp hạng toàn bộ, chúng nhỉnh hơn với bốn meta-path và ngang bằng với sáu meta-path. Với sáu
-meta-path, sự thua kém chủ yếu nằm ở những sản phẩm mà các meta-path danh mục của các tập tìm được
+meta-path, sự thua kém chủ yếu nằm ở những sản phẩm mà các meta-path danh mục của các tập tự động
 không đến được. Vì vậy, nên chọn cách nào tùy thuộc vào bối cảnh. Nếu có chuyên gia để thiết kế được
 meta-path trong thời gian ngắn hơn thời gian tìm kiếm, ở đây khoảng \val{search-total-h}~giờ~GPU,
 thiết kế thủ công là lựa chọn tốt hơn. Nếu không có chuyên gia, tìm kiếm tự động cho các tập gần với
@@ -40,7 +40,7 @@ embedding người dùng tự do mà không meta-path nào định hình.
 meta-path phía sản phẩm. Phép chia ngẫu nhiên duy nhất bỏ qua ngày nhận xét, điều cho phép mô
 hình học từ các tương tác về sau và có thể làm thay đổi thứ hạng của các mô hình
 \citep{ji2023leakage,meng2020splitting}. Mọi tập dùng chung một cấu hình không tinh chỉnh. Khi giai
-đoạn khởi động trọng số meta-path ngắn hơn, cả ba tập tìm được với sáu meta-path lại vượt tập thủ
+đoạn khởi động trọng số meta-path ngắn hơn, cả ba tập tự động với sáu meta-path lại vượt tập thủ
 công, trong một phép kiểm tra chỉ dùng một seed (Mục~\ref{sec:res-sensitivity}). Tìm kiếm chỉ được
 chạy ở hai kích thước tập, nên phép so sánh cùng kích thước chỉ có $M = 4$ và $M = 6$ meta-path. Các
 tập và độ đo chính được cố định từ trước, nhưng phép so sánh giữa \val{v3-nsets} tập được đặt ra sau
@@ -49,7 +49,7 @@ của chúng tôi nhỏ hơn so với bài báo gốc vì được định cỡ 
 ngẫu nhiên, nhưng một phép tìm kiếm lớn hơn có thể chọn khác. Các tập thủ công được thiết kế theo các
 nguyên tắc nêu rõ chứ không phải bởi một chuyên gia về lĩnh vực này, nên một chuyên gia có thể chọn
 những tập khác. Việc huấn luyện HAN chưa hội tụ hẳn: BPR xác thực còn cải thiện tới
-\val{v3-han-gain-max} trong mười epoch cuối, nhưng với các tập tìm được thì nhiều nhất chỉ
+\val{v3-han-gain-max} trong mười epoch cuối, nhưng với các tập tự động thì nhiều nhất chỉ
 \val{v3-searched-gain-max}. Do đó, huấn luyện lâu hơn nhiều khả năng sẽ nới rộng hơn là thu hẹp
 khoảng cách giữa hai cách. Sản phẩm chỉ liên kết với các danh mục lá (Mục~\ref{sec:data}). Nếu liên
 kết mọi danh mục cấp trên, các ứng viên và lựa chọn của tìm kiếm sẽ khác.

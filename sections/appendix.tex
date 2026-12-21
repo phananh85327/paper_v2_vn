@@ -141,7 +141,7 @@ Bảng~\ref{tab:full-han} và~\ref{tab:full-mtv} nêu mọi độ đo cho cả \
 trung bình qua \val{v3-seeds} seed. Bảng~\ref*{P-tab:main} nêu độ lệch chuẩn của Hit@10. Bảng~\ref{tab:groups} nêu Hit@10 theo số cạnh huấn luyện của người dùng. Phần còn lại của
 mục này nêu những kết quả mà Mục~\ref*{P-sec:results} không trình bày.
 
-\paragraph{Nhóm người dùng.} Trong HAN, trung bình của các tập tìm được thấp hơn của các tập thủ
+\paragraph{Nhóm người dùng.} Trong HAN, trung bình của các tập tự động thấp hơn của các tập thủ
 công cùng kích thước ở mọi nhóm người dùng, với chênh lệch \val{v3-han-4-hit-d1-gap},
 \valt{v3-han-4-hit-d2-gap} và \val{v3-han-4-hit-d3-gap} ở bốn meta-path và
 \valt{v3-han-6-hit-d1-gap}, \val{v3-han-6-hit-d2-gap} và \val{v3-han-6-hit-d3-gap} ở sáu, cho người
@@ -151,9 +151,9 @@ so với tập chọn theo xác thực của HAN (\val{v3-han-valpick-upper}) l�
 \val{v3-gat-lead-d2} và \val{v3-gat-lead-d3} trong cùng các nhóm.
 
 \paragraph{Thêm meta-path.} Trong HAN, các tập sáu meta-path cao hơn các tập bốn meta-path cùng
-cách chọn: \val{v3-han-6-hit-mean-srch} so với \val{v3-han-4-hit-mean-srch} với các tập tìm được
+cách chọn: \val{v3-han-6-hit-mean-srch} so với \val{v3-han-4-hit-mean-srch} với các tập tự động
 và \val{v3-han-m6-hit-mean} của M6 so với trung bình \val{v3-han-4-hit-mean-man} của các tập thủ
-công bốn meta-path. Trong metapath2vec, các tập tìm được sáu meta-path lại thấp hơn
+công bốn meta-path. Trong metapath2vec, các tập tự động sáu meta-path lại thấp hơn
 (\val{v3-mtv-6-hit-mean-srch} so với \valt{v3-mtv-4-hit-mean-srch}).
 
 \paragraph{Trọng số và mức ưa thích meta-path.} Với seed~1, HAN gán cho \code{PUPPUP}, \code{PUPUP}
@@ -162,7 +162,7 @@ lần mức chia đều, đồng thời loại \code{PPCCPP} ở cả \val{v3-us
 trung bình của các meta-path trong một tập, tức mức tìm kiếm ưa thích tập đó (hạng càng thấp càng
 được ưa thích), không có quan hệ rõ ràng với Hit@10 thử nghiệm của HAN: hệ số Spearman là
 \val{v3-pref-all-rho} trên cả \val{v3-pref-all-n} tập (\val{v3-pref-all-pt}) và
-\val{v3-pref-srch-rho} trên \val{v3-pref-srch-n} tập tìm được (\val{v3-pref-srch-pt}).
+\val{v3-pref-srch-rho} trên \val{v3-pref-srch-n} tập tự động (\val{v3-pref-srch-pt}).
 
 \paragraph{HAN và metapath2vec.} Hai mô hình ưa thích các tập khác nhau: trên \val{v3-nsets} tập,
 giá trị Hit@10 của chúng có hệ số tương quan Spearman chỉ \val{v3-han-mtv-rho}. Chúng cũng gợi ý
@@ -191,8 +191,8 @@ các tập đã thay. Phần tăng không đến từ việc gợi ý các sản
 sản phẩm đứng đầu khi xếp hạng toàn bộ của tập đã thay có \val{chk-f4-top1}\% đến từ 1\% sản phẩm
 được mua nhiều nhất so với \val{chk-a1-4-top1}\% của \code{a1} và \val{chk-m5-top1}\% của M5. Có
 \val{chk-dense-n} ứng viên danh mục đến được gần như mọi sản phẩm gồm \val{chk-dense-list}. Không tập
-tìm được nào chứa một trong số đó. Vì lần chạy được thực hiện sau khi có kết quả và chỉ dùng một
-seed nên chúng tôi không thay các tập tìm được bằng các tập đã thay. Sửa lựa chọn của tìm kiếm sau
+tự động nào chứa một trong số đó. Vì lần chạy được thực hiện sau khi có kết quả và chỉ dùng một
+seed nên chúng tôi không thay các tập tự động bằng các tập đã thay. Sửa lựa chọn của tìm kiếm sau
 khi biết nó thua thì phép so sánh không còn kiểm tra LMSPS. Một phép tìm kiếm được sửa theo cách
 này cần một phép thử mới và độc lập.
 
@@ -284,7 +284,7 @@ Mục~\ref*{P-sec:conclusion} nêu các hạn chế chính và tóm tắt hai h�
 hạn chế này là:
 \begin{itemize}
   \item \emph{Chi tiết huấn luyện.} BPR xác thực vẫn còn cải thiện với trung vị \val{v3-han-gain-med}
-        trong mười epoch cuối (nhiều nhất \val{v3-han-gain-max}, riêng các lần chạy của tập tìm được
+        trong mười epoch cuối (nhiều nhất \val{v3-han-gain-max}, riêng các lần chạy của tập tự động
         nhiều nhất \val{v3-searched-gain-max}), nên huấn luyện lâu hơn nhiều khả năng sẽ nới rộng hơn
         là thu hẹp các khoảng cách. Tìm kiếm đã chọn các tập của nó trên các cạnh xác thực mà HAN
         cũng dùng để dừng sớm, nên các tập chỉ được so sánh trên các cạnh thử nghiệm. Các đồ thị
