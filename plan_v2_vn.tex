@@ -40,7 +40,7 @@ committed \code{make_numbers.py} as \code{5e32eb6} of the LMSPS repository the s
 left, the author's: reading the Vietnamese text, ideally with the supervisors, since the AI
 statement says that the author reviewed the translation; corrections from that reading come in as
 L10, which started on 20 November (N17). The author's
-answers are decisions N3--N32 (Section~\ref{sec:decisions}); the parts are in
+answers are decisions N3--N33 (Section~\ref{sec:decisions}); the parts are in
 Section~\ref{sec:parts}.
 
 \section{The target}
@@ -368,6 +368,31 @@ builds both).
         parent, while the numbers (48,7\% of the products in one category, a median of 13
         categories) are for every category up to the root. Changed: Section~4, the conclusion's
         limitations, two places in the supplementary document and the glossary.
+  \item \textbf{Six manual sets against six LMSPS sets (L10, 20--21 December 2026):} after the
+        meeting with the supervisor on 20 December, the paper compares the six LMSPS sets
+        (\code{a1}, \code{a2}, \code{c} with four and with six paths) with six manual sets (M2, M3,
+        M5--M8), each trained with three seeds in HAN and in metapath2vec. Seeds 2 and 3 of eight of
+        them were run on 20 December with the same code (HAN repository \code{3eee73f}; the stage
+        \code{seeds} of \code{run_all.bat} with its list \code{HEADLINE} edited for the run only).
+        Out of the paper: the random draws, the popularity model, M1 and M4 (described in the
+        supplementary document with their seed-1 results) and the claim on the search's preference
+        (no clear relation with three seeds). The configurations are called HAN and HAN+LMSPS,
+        metapath2vec and metapath2vec+LMSPS (Section~5.3). As chosen on 21 December, the abstract, the
+        introduction, the conclusion and Section~7.1 give the overall ranking of the 12 sets first
+        (in HAN a tie on the metric fixed in advance, LMSPS ahead on full ranking) and then the
+        same-size comparison that explains it (manual higher in 12 of 12 pairs, 10 with $p < 0{,}05$).
+        GAT is one sentence in Section~7.5. Its description, settings and results are in the
+        supplementary document. New limitations: two search sizes, the 12-set comparison chosen after
+        the seed-1 results (the comparison fixed in advance, \code{a1} against M5 and M6, points the
+        same way), one manual set with six paths and only models that use meta-paths. Unlike N31's
+        supplementary document, the paper now refers to it, in three places: the footnote on M1 and
+        M4, GAT in Section~7.5 and the code statement, since the supplementary document will be
+        available to readers (decided on 21 December). The numbers come from
+        \code{tools/make_v3_vals.py} (\code{numbers_v3.tex} and \code{figures/v3}), which reproduces 83
+        values of \code{numbers.tex} and stops if a claim of the text stops holding. Every table and
+        figure was redrawn for the 12 sets (Phases 0--4 on the branch \code{claude/v3-12-sets}). The
+        final report keeps the design of the proposal (random sets, GAT and the popularity model).
+        \code{paper_v2} follows once this version is approved.
 \end{enumerate}
 
 \section{Questions}\label{sec:questions}
