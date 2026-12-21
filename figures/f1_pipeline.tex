@@ -43,9 +43,9 @@
     \draw[flow] (graph.south) -- ++(0,-6mm) -| ([xshift=-6mm]refs.west) -- (refs.west);
     \draw[flow] (refs.east) -| (test.south);
   \end{tikzpicture}}
-  \Description{Sơ đồ luồng. Tập dữ liệu Amazon-Meta được làm sạch và chuyển thành đồ thị. Hai hộp, thủ công và tìm kiếm, chọn các tập meta-path từ cùng các ứng viên. Mọi tập được chuyển cho HAN và metapath2vec. GAT dùng toàn bộ đồ thị làm mốc tham chiếu. Mọi mô hình được thử nghiệm trên cùng các cạnh giữ lại.}
+  \Description{Sơ đồ luồng. Tập dữ liệu Amazon-Meta được làm sạch và chuyển thành đồ thị. Hai hộp, thủ công và tìm kiếm, chọn các tập meta-path từ cùng các ứng viên. Mọi tập được chuyển cho HAN và metapath2vec. GAT dùng toàn bộ đồ thị làm mốc tham chiếu. Mọi mô hình được đánh giá trên cùng các cạnh thử nghiệm.}
   \caption{Tổng quan nghiên cứu. Từ cùng các meta-path ứng viên, các tập meta-path được chọn thủ
     công hoặc bằng tìm kiếm. Mọi tập được huấn luyện trên HAN và metapath2vec với \val{v3-seeds} seed
-    rồi thử nghiệm trên cùng các cạnh giữ lại, với GAT làm mốc tham chiếu không dùng meta-path.}
+    rồi đánh giá trên cùng các cạnh thử nghiệm, với GAT làm mốc tham chiếu không dùng meta-path.}
   \label{fig:pipeline}
 \end{widefigure}

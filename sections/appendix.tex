@@ -70,7 +70,7 @@ như chúng báo cáo, còn thiết lập của chúng tôi là thiết lập c�
 \label{app:search}
 
 \paragraph{Mức đồng thuận giữa các lần chạy.} Các lần chạy tính điểm những tập khác nhau, vì nhóm
-ứng viên cuối của chúng khác nhau, nhưng chúng xếp hạng giống nhau những tập mà chúng cùng có: điểm
+ứng viên cuối của chúng khác nhau, nhưng chúng xếp hạng khá giống nhau những tập mà chúng cùng có: điểm
 của hai lần chạy trên các tập chung có hệ số tương quan Spearman trung vị \val{search-agree-4} với
 bốn meta-path và \val{search-agree-6} với sáu, trong khi điểm của một tập dao động
 \val{search-noise-4} và \val{search-noise-6} (độ lệch chuẩn) từ lần chạy này sang lần chạy khác
@@ -116,7 +116,7 @@ seed sau khi chạy lại với mức trần cao hơn) và metapath2vec sau
 nút ngoại trừ một phép chiếu đầu vào cho mỗi kiểu. Đây là mô hình cơ sở đồng nhất của bộ đánh giá
 chuẩn HGB \citep{lv2021hgb}. Người dùng và sản phẩm cùng đi qua một mạng, nên một người dùng được
 dựng từ các sản phẩm mà người đó đã nhận xét. Mỗi bước huấn luyện bỏ các cạnh dương của chính nó
-khỏi đồ thị mà nó chạy trên, vì một cạnh giữ lại không bao giờ nằm trong đồ thị. GAT chạy với
+khỏi đồ thị mà nó chạy trên, vì một cạnh xác thực hay thử nghiệm không bao giờ nằm trong đồ thị. GAT chạy với
 \val{v3-seeds} seed. Nó đạt Hit@10 lấy mẫu \val{gat-hit-mean} và vượt mọi tập của cả hai mô hình
 dùng meta-path ở cả \val{v3-gat-metrics-won} độ đo (Bảng~\ref{tab:full-han}).
 

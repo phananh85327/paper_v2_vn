@@ -19,7 +19,8 @@ Gumbel-softmax tính từ $\alpha$. Nhóm ứng viên thu hẹp dần còn $V$ m
 nhất. Trọng số của mạng được học trên dữ liệu huấn luyện và $\alpha$ trên tập dữ liệu xác thực. Cuối cùng, các tập $M$ meta-path từ
 nhóm ứng viên cuối được tính điểm trên tập dữ liệu xác thực. Tập tốt nhất là kết quả. Chúng tôi bắt
 đầu từ mã nguồn của các tác giả\footnote{\url{https://github.com/JHL-HUST/LMSPS}}, vốn được xây
-dựng cho bài toán phân loại nút. Chúng tôi thay đổi mã nguồn cho bài toán dự đoán liên kết.
+dựng cho bài toán phân loại nút. Chúng tôi thay đổi mã nguồn cho bài toán dự đoán liên kết và thu
+nhỏ phép tìm kiếm để vừa với một GPU.
 
 \paragraph{Điểm và hàm mất mát.} Để có embedding $h_p$ của một sản phẩm, mỗi đặc trưng meta-path
 của nó đi qua một ánh xạ tuyến tính riêng rồi được nhân với trọng số của meta-path đó. Các kết quả
@@ -34,19 +35,21 @@ s(u, p^{-})\bigr)$, trên các cạnh huấn luyện $(u, p^{+})$ và các sản
 từ những sản phẩm mà $u$ không có cạnh huấn luyện nối tới. HAN sẽ dùng cùng thang điểm và hàm mất mát này.
 
 \paragraph{Ứng viên.} Các ứng viên là những meta-path dài từ 1 đến \val{search-hops} bước bắt đầu và
-kết thúc tại một sản phẩm, vì HAN cần một đồ thị sản phẩm cho mỗi meta-path:
-\val{search-cands-raw} meta-path, hay \val{search-cands} khi mỗi meta-path được gộp với meta-path
-ngược của nó cho cùng một đồ thị sau khi đối xứng hóa.
+kết thúc tại một sản phẩm, vì HAN cần một đồ thị sản phẩm cho mỗi meta-path: tổng cộng có
+\val{search-cands-raw} meta-path. Mỗi meta-path và meta-path ngược của nó cho cùng một đồ thị sau
+khi đối xứng hóa, nên chúng được gộp làm một và còn lại \val{search-cands} ứng viên.
 
 \paragraph{Biện pháp chống rò rỉ.} Các đặc trưng được tính trên đồ thị huấn luyện, vốn chứa cả chính
-các cạnh huấn luyện. Vì vậy, với một cạnh huấn luyện, đặc trưng meta-path qua người dùng của sản phẩm
-đã chứa sẵn người dùng của cạnh đó, điều mà một cạnh giữ lại không bao giờ có. Để tránh điều này,
+các cạnh huấn luyện. Vì vậy, đặc trưng meta-path qua người dùng của sản phẩm $p$ trong một cạnh huấn luyện
+$(u, p)$ đã chứa sẵn người dùng $u$. Ngược lại, đặc trưng này không bao giờ chứa $u$ khi $(u, p)$ là một cạnh xác thực hoặc
+thử nghiệm. Để tránh sự rò rỉ này,
 chúng tôi học $\alpha$ trên các cạnh xác thực. Ở bước cập nhật trọng số, chúng tôi tính đặc trưng
 meta-path qua người dùng \val{search-folds} lần, mỗi lần bỏ đi một phần tư khác nhau của các cạnh
 huấn luyện, rồi đọc đặc trưng của mỗi cạnh từ phiên bản không chứa cạnh đó.
 
 \paragraph{Lịch huấn luyện và cách chọn.} Một tập gồm $M = 4$ hoặc $M = 6$ meta-path. Nhóm ứng
-viên cuối gồm $V = \val{search-pool}$ meta-path, để có thể tính điểm cả \val{search-sets} tập của nhóm. Một lần chạy
+viên cuối gồm $V = \val{search-pool}$ meta-path, cho ra tổng cộng \val{search-sets} tập khác nhau với
+mỗi kích thước. Nhóm này đủ nhỏ để tính điểm và xếp hạng được cả \val{search-sets} tập. Một lần chạy
 kéo dài \val{search-epochs} epoch, \val{search-warmup} epoch đầu với toàn bộ nhóm ứng viên. LMSPS
 tính điểm các tập lấy mẫu với nhiễu Gumbel mới, mà trên dữ liệu của chúng tôi làm điểm của một tập
 thay đổi nhiều hơn chênh lệch giữa các tập. Chúng tôi tính điểm mỗi tập một lần, không có nhiễu,
@@ -57,18 +60,19 @@ $\delta = \valt{search-delta}$ so với tập có điểm tốt nhất.
 \subsection{Một quyết định từ nhiều lần chạy}
 \label{sec:fleet}
 
-Một lần chạy không xếp hạng được các tập tốt nhất của nó (Hình~\ref{fig:ties}): nhóm đồng hạng
-của nó chứa trung vị \val{search-tie-med-4} trong \val{search-sets} tập với $M = 4$ meta-path và
-\val{search-tie-med-6} với $M = 6$ meta-path. Qua \val{search-runs} lần chạy cho mỗi kích thước, có
+Một lần chạy không xếp hạng được các tập tốt nhất của nó (Hình~\ref{fig:ties}): tính trung vị qua
+\val{search-runs} lần chạy, \val{search-tie-med-4} trong tổng số \val{search-sets} tập với $M = 4$
+meta-path và \val{search-tie-med-6} tập với $M = 6$ meta-path có điểm cách tập tốt nhất không quá
+$\delta$. Qua \val{search-runs} lần chạy cho mỗi kích thước, có
 \val{search-winners-4} và \val{search-winners-6} tập thắng khác nhau. Vì vậy, chúng tôi chạy tìm
 kiếm \val{search-runs} lần cho mỗi kích thước, với seed từ 1 đến \val{search-runs} trên cùng dữ liệu
 và phép chia, rồi đưa ra một quyết định từ tất cả các lần chạy.
 
 \input{figures/f2_ties}
 
-\paragraph{Điểm trung bình.} Các lần chạy tính điểm những tập khác nhau, vì nhóm ứng viên cuối của
-chúng khác nhau, nhưng xếp hạng giống nhau những tập mà chúng cùng có (hệ số Spearman trung vị
-\val{search-agree-4} với $M = 4$ và \val{search-agree-6} với $M = 6$).
+\paragraph{Điểm trung bình.} Các lần chạy tính điểm những tập khác nhau vì nhóm ứng viên cuối của
+chúng khác nhau. Tuy vậy, hai lần chạy xếp hạng khá giống nhau những tập mà cả hai cùng tính điểm
+(hệ số Spearman trung vị \val{search-agree-4} với $M = 4$ và \val{search-agree-6} với $M = 6$).
 Chúng tôi khớp giá trị mất mát xác thực của tập $s$ trong lần chạy $r$ dưới dạng $a_r + b_s$ bằng
 bình phương tối thiểu và so sánh \val{search-avg-sets-4} và \val{search-avg-sets-6} tập được tính
 điểm trong ít nhất năm lần chạy. Sau đó, chúng tôi áp dụng quy tắc một sai số chuẩn: các tập có $b_s$
@@ -82,7 +86,8 @@ số tập với bốn meta-path. Chúng tôi cũng đã ghi lại lý do cho qu
 
 \paragraph{Bỏ phiếu.} Một quy tắc thứ hai cho mỗi lần chạy chọn, từ nhóm đồng hạng của nó, tập mà
 các meta-path của nó xuất hiện thường xuyên nhất trong các tập thắng của những lần chạy khác. Tập
-đồng thuận \code{c} gồm $M$ meta-path phổ biến nhất trong các lựa chọn. Vì bản thân cách bỏ phiếu
+đồng thuận \code{c} (viết tắt của \emph{consensus}) gồm $M$ meta-path phổ biến nhất trong các lựa
+chọn. Vì bản thân cách bỏ phiếu
 đã tạo ra một mức đồng thuận nhất định, chúng tôi so sánh nó với \val{search-null-fleets} loạt chạy
 có điểm bị xáo trộn trong từng lần chạy (Hình~\ref{fig:ties}b). Mức đồng
 thuận giữa các lần chạy cao hơn mức ngẫu nhiên, nhưng không nhiều: \valt{search-null-share-4}\% và

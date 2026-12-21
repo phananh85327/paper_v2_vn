@@ -430,7 +430,14 @@ builds both).
         sinh} (also in the supplementary document, whose paragraph is now called \vi{Sản phẩm có cùng
         người nhận xét}). Section~5.1 describes the product embedding in steps (each meta-path
         feature through its own linear map, multiplied by the path's weight, then added up, PReLU and
-        dropout) instead of \vi{tổng có trọng số}.
+        dropout) instead of \vi{tổng có trọng số}. Further wording in Sections 5.1 and 5.2: the
+        search was scaled down to fit one GPU; 55 candidates become 36 once each path is merged with
+        its reverse; the leak sentence says the feature never contains the user for a validation or test edge; the final pool of
+        10 paths gives 210 sets for each size, few enough to score them all; a median of 60 and 78 of the
+        210 sets score within $\delta$ of the best set; two runs rank their shared sets \vi{khá giống nhau} (also
+        in the supplementary document); \code{c} is short for \emph{consensus}. \vi{Cạnh giữ lại} is
+        no longer used: the text names the validation and test edges instead (Sections~3, 4.1 and~5.1,
+        the GAT paragraph and Figure~S1 of the supplementary document).
 \end{enumerate}
 
 \section{Questions}\label{sec:questions}
