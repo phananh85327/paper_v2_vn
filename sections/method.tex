@@ -69,8 +69,6 @@ $\delta$. Qua \val{search-runs} lần chạy cho mỗi kích thước, có
 kiếm \val{search-runs} lần cho mỗi kích thước, với seed từ 1 đến \val{search-runs} trên cùng dữ liệu
 và phép chia, rồi đưa ra một quyết định từ tất cả các lần chạy.
 
-\input{figures/f2_ties}
-
 \paragraph{Điểm trung bình.} Các lần chạy tính điểm những tập khác nhau vì nhóm ứng viên cuối của
 chúng khác nhau. Tuy vậy, hai lần chạy xếp hạng khá giống nhau những tập mà cả hai cùng tính điểm
 (hệ số Spearman trung vị \val{search-agree-4} với $M = 4$ và \val{search-agree-6} với $M = 6$).
@@ -109,6 +107,8 @@ một lựa chọn chứ không phải kết quả của một phép thống kê
 và \code{c} (Bảng~\ref{tab:sets}). Cả sáu tập được đưa vào HAN và metapath2vec như nhau. Ngưỡng dung sai $\delta$ được cố định trước các lần chạy cuối, dựa
 trên nhiễu giữa các lần chạy trước đó. Các điểm trung bình không phụ thuộc vào nó. Một $\delta$
 nhỏ hơn cũng không làm thay đổi \code{a1} lẫn \code{a2}.
+
+\input{figures/f2_ties}
 
 \subsection{Các mô hình dùng meta-path}
 \label{sec:models}
