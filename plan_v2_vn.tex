@@ -472,7 +472,18 @@ builds both).
         is named again (\vi{meta-path đó}, \vi{GAT}, \vi{M6}, \vi{sản phẩm $p$}), a \vi{của nó}
         that adds nothing is dropped, \vi{của mình} stands for a reflexive one, \vi{meta-path ngược
         tương ứng} for \vi{meta-path ngược của nó}, or the sentence is rebuilt. It stays once, in
-        \vi{được nối với chính nó} (the self-loop, Section~5.3).
+        \vi{được nối với chính nó} (the self-loop, Section~5.3). Section~7.5 gets a paragraph,
+        \vi{Vì sao hai cách xếp hạng khác nhau}, on why the sampled and the full ranking disagree
+        (asked on 20 December, when the reasons were judged too uncertain for the paper, and drafted
+        on 21 December as correlations, not a test). HAN's two orders of the 12 sets agree (Spearman
+        0.78), metapath2vec's much less (0.29). In metapath2vec the sampled Hit@10 falls with the
+        number of near-empty category paths in a set ($-0.87$, HAN 0.21): no manual set holds one, and
+        metapath2vec gives every path the same walks, with no weight to turn one down. On full ranking
+        that count hardly matters ($-0.19$) and the order follows how many different products the
+        top-10 lists hold (0.93, seed~1, from the HAN repository's \code{review/evidence/by_group.txt}).
+        At four paths every LMSPS set's lists are more varied than every manual set's, at six M6's are
+        more varied, as on full ranking. The six values come from \code{make_v3_vals.py}, which asserts
+        each claim of the text, and Section~7.1 points to the paragraph.
 \end{enumerate}
 
 \section{Questions}\label{sec:questions}

@@ -70,7 +70,7 @@ gần như ngang nhau (\val{v3-mtv-fhit-mean-man} với metapath2vec so với
 tự động cao hơn \val{v3-mtv-4-fhit-relabs}\% và thắng với $p < 0,05$ trong
 \val{v3-mtv-4-fhit-sig-srch} trên \val{v3-mtv-4-fhit-pairs} cặp. Với $M = 6$, các tập tự động thấp
 hơn \val{v3-mtv-6-fhit-relabs}\% và M6 thắng với $p < 0,05$ trong \val{v3-mtv-6-fhit-sig-man} trên
-\val{v3-mtv-6-fhit-pairs} cặp.
+\val{v3-mtv-6-fhit-pairs} cặp. Mục~\ref{sec:res-models} sẽ đưa ra một cách giải thích.
 
 \subsection{Chọn theo xác thực}
 \label{sec:res-val}
@@ -170,6 +170,24 @@ hệ số tương quan Spearman chỉ \val{v3-han-mtv-rho}. Việc chọn meta-p
 nhiều hơn đến HAN. Theo Hit@10 lấy mẫu, các tập $M = 4$ meta-path chênh nhau trong phạm vi
 \valt{v3-mtv-4-hit-span} trong metapath2vec so với \val{v3-han-4-hit-span} trong HAN. Các tập $M = 6$
 chênh nhau trong phạm vi \val{v3-mtv-6-hit-span} so với \val{v3-han-6-hit-span}.
+
+\paragraph{Vì sao hai cách xếp hạng khác nhau.} Với HAN, thứ tự của \val{v3-nsets} tập theo hai cách
+xếp hạng khá giống nhau (hệ số Spearman \valt{v3-han-sf-rho}). Với metapath2vec, hệ số này chỉ là
+\valt{v3-mtv-sf-rho}. Hai cách xếp hạng của metapath2vec dường như phụ thuộc vào hai yếu tố khác nhau.
+Theo Hit@10 lấy mẫu, một tập càng chứa nhiều meta-path danh mục gần rỗng thì càng thấp (hệ số
+\valt{v3-mtv-empty-hit-rho}). Các tập thủ công không chứa meta-path nào như vậy, còn mọi tập tự động
+đều chứa ít nhất một. metapath2vec cho mỗi meta-path của một tập cùng \val{mtv-set-walks-per-node}
+bước đi từ mỗi sản phẩm và không có trọng số nào để giảm phần của một meta-path. Ngược lại, HAN loại
+phần lớn các meta-path này (Mục~\ref{sec:res-weights}). Ở HAN, hệ số tương ứng là
+\valt{v3-han-empty-hit-rho}. Khi xếp hạng toàn bộ, số meta-path gần rỗng gần như không liên quan đến
+thứ tự các tập của metapath2vec (hệ số \valt{v3-mtv-empty-fhit-rho}). Thứ tự khi đó đi theo mức đa
+dạng của danh sách gợi ý, tức số sản phẩm khác nhau trong top 10 xếp hạng toàn bộ của
+\val{bg-users} người dùng thử nghiệm (hệ số \valt{v3-mtv-distinct-fhit-rho} ở seed~1). Với bốn
+meta-path, danh sách của cả ba tập tự động đều đa dạng hơn của cả ba tập thủ công. Với sáu meta-path,
+danh sách của M6 đa dạng hơn của cả ba tập tự động. Điều này khớp với kết quả xếp hạng toàn bộ ở
+Mục~\ref{sec:res-main}, nơi các tập tự động cao hơn với bốn meta-path còn M6 cao hơn với sáu
+meta-path. Đây là các mối tương quan trên \val{v3-nsets} tập chứ không phải kết quả của một phép kiểm
+tra riêng, nên chúng chỉ gợi ý một cách giải thích.
 
 \subsection{Độ nhạy}
 \label{sec:res-sensitivity}

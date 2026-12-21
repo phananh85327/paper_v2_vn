@@ -108,10 +108,12 @@ class Data:
         for b in re.findall(r'^(\S+)_s1\.pt: Hit@10 ([\d.]+)\n  by product group: Book ([\d.]+)  DVD ([\d.]+)  '
                             r'Music ([\d.]+)  Video ([\d.]+)\n  P-C-C-P reaches the product: ([\d.]+)   does not: '
                             r'([\d.]+)\n  full-ranking top 10 of (\d+) test users: mean training degree ([\d.]+) '
-                            r'\(all products ([\d.]+)\), from the top 1% most-bought ([\d.]+)%', txt, re.M):
+                            r'\(all products ([\d.]+)\), from the top 1% most-bought ([\d.]+)%, distinct products '
+                            r'(\d+)$', txt, re.M):
             self.bg[b[0]] = dict(hit=float(b[1]), book=float(b[2]), dvd=float(b[3]), music=float(b[4]),
                                  video=float(b[5]), reach=float(b[6]), no=float(b[7]), deg=float(b[9]),
-                                 top1=float(b[11]))
+                                 top1=float(b[11]), distinct=int(b[12]))
+        assert all(f'{p}_{a}' in self.bg for p in ('han', 'm2v') for a in KEEP)
 
     def seed1(self, m, a):
         return next(x for x in self.by[(m, a)] if x['seed'] == '1')
@@ -471,6 +473,33 @@ def compute(D, figdir):
                                     for a in KEEP)), 'of 12')
     put('v3-han-mtv-rho', M.sg(M.spearman([D.mean('HAN', a, 'hit10') for a in KEEP],
                                           [D.mean('metapath2vec', a, 'hit10') for a in KEEP]), 2), 'Spearman, 12 sets')
+
+    section('Why the two rankings differ (Section 7.5, added 21 December 2026): Spearman over the 12 sets')
+    sf = {m: M.spearman([D.mean(model, a, 'hit10') for a in KEEP], [D.mean(model, a, 'hit10_full') for a in KEEP])
+          for m, model in tags}
+    assert 0 < sf['mtv'] < sf['han'], 'the text: the two orders agree in HAN, much less in metapath2vec'
+    for m, _ in tags:
+        put(f'v3-{m}-sf-rho', M.ms(sf[m], 2), 'mean sampled against mean full-ranking Hit@10')
+    empty = {a: sum(kind(p, M) == 'empty' for p in D.sets[a]) for a in KEEP}
+    assert all(empty[a] == 0 for a in MAN) and all(empty[a] > 0 for a in SRCH), \
+        'the text: no manual set holds a near-empty category path, every LMSPS set holds at least one'
+    eh = {m: M.spearman([empty[a] for a in KEEP], [D.mean(model, a, 'hit10') for a in KEEP]) for m, model in tags}
+    assert eh['mtv'] < -0.5 < eh['han'], 'the text: more near-empty paths, lower sampled Hit@10 in metapath2vec only'
+    for m, _ in tags:
+        put(f'v3-{m}-empty-hit-rho', M.ms(eh[m], 2), 'near-empty category paths in the set against mean sampled Hit@10')
+    ef = M.spearman([empty[a] for a in KEEP], [D.mean('metapath2vec', a, 'hit10_full') for a in KEEP])
+    assert abs(ef) < 0.3, 'the text: on full ranking the count hardly matters in metapath2vec'
+    put('v3-mtv-empty-fhit-rho', M.ms(ef, 2), 'the same count against mean full-ranking Hit@10')
+    dist = {a: D.bg['m2v_' + a]['distinct'] for a in KEEP}
+    df = M.spearman([dist[a] for a in KEEP], [D.v('metapath2vec', a, 'hit10_full') for a in KEEP])
+    assert df > 0.5
+    put('v3-mtv-distinct-fhit-rho', M.ms(df, 2), 'different products in the full-ranking top 10 of the bg-users test '
+        'users against full-ranking Hit@10, both seed 1 (by_group.txt)')
+    m4, s4 = [a for a in MAN if size(a) == 4], [a for a in SRCH if size(a) == 4]
+    m6, s6 = [a for a in MAN if size(a) == 6], [a for a in SRCH if size(a) == 6]
+    assert len(m4) == len(s4) == len(s6) == 3 and len(m6) == 1
+    assert min(dist[a] for a in s4) > max(dist[a] for a in m4), 'the text: at 4 paths every LMSPS list is more varied'
+    assert dist[m6[0]] > max(dist[a] for a in s6), 'the text: at 6 paths the lists of M6 are more varied'
 
     section('By the user\'s number of training edges: Hit@10, 3-seed means (HAN logs); GAT against the HAN pick')
     def deg_mean(model, a, pre):

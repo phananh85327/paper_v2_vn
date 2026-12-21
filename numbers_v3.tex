@@ -710,6 +710,14 @@
 \setval{v3-mtv-wins-full}{11}  % of 12
 \setval{v3-han-mtv-rho}{\ensuremath{-0,13}}  % Spearman, 12 sets
 
+% --- Why the two rankings differ (Section 7.5, added 21 December 2026): Spearman over the 12 sets ----
+\setval{v3-han-sf-rho}{\ensuremath{0,78}}  % mean sampled against mean full-ranking Hit@10
+\setval{v3-mtv-sf-rho}{\ensuremath{0,29}}  % mean sampled against mean full-ranking Hit@10
+\setval{v3-han-empty-hit-rho}{\ensuremath{0,21}}  % near-empty category paths in the set against mean sampled Hit@10
+\setval{v3-mtv-empty-hit-rho}{\ensuremath{-0,87}}  % near-empty category paths in the set against mean sampled Hit@10
+\setval{v3-mtv-empty-fhit-rho}{\ensuremath{-0,19}}  % the same count against mean full-ranking Hit@10
+\setval{v3-mtv-distinct-fhit-rho}{\ensuremath{0,93}}  % different products in the full-ranking top 10 of the bg-users test users against full-ranking Hit@10, both seed 1 (by_group.txt)
+
 % --- By the user's number of training edges: Hit@10, 3-seed means (HAN logs); GAT against the HAN pick ---
 \setval{v3-han-f4a1-hit-d1}{0,562}
 \setval{v3-han-f4a1-hit-d2}{0,631}
