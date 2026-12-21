@@ -134,8 +134,9 @@ trọng số chỉ sau vài epoch.
 dùng đặc trưng, bằng một mô hình skip-gram trên các bước đi ngẫu nhiên theo một meta-path.
 Chúng tôi đi mọi meta-path của một tập cùng nhau, mỗi meta-path như một khuôn mẫu lặp lại
 (\code{PUP} cho P--U--P--U\ldots), bắt đầu từ mọi sản phẩm, rồi tính điểm các embedding đã cố định
-bằng công thức~\eqref{eq:score}. Người dùng chỉ được tiếp cận qua các meta-path có \code{U}, nên
-một tập không có meta-path nào như vậy sẽ để người dùng không được huấn luyện.
+bằng công thức~\eqref{eq:score}. Bước đi chỉ đến được người dùng qua các meta-path có \code{U}, nên
+embedding của người dùng chỉ được học từ những meta-path đó. Cả \val{v3-nsets} tập đều có ít nhất
+một meta-path như vậy.
 
 \paragraph{Cách gọi.} Chúng tôi gọi HAN dùng một tập thủ công là HAN và HAN dùng một tập do LMSPS
 chọn là HAN+LMSPS. Cách gọi metapath2vec và metapath2vec+\allowbreak LMSPS cũng tương tự. Dấu + chỉ hai bước nối
