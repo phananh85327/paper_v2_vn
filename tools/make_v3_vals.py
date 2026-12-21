@@ -356,6 +356,8 @@ def compute(D, figdir):
             put(f'v3-{m}-all-{key}-wins-man', rank_text(w), f'of {npairs} (manual, LMSPS) pairs, all sizes')
             top = sorted(KEEP, key=lambda a: -vals[a])
             put(f'v3-{m}-{key}-top', S(top[0]), 'highest of the 12', name=True)
+            put(f'v3-{m}-{key}-min', M.f(min(D.mean(model, a, col) for a in KEEP), dg), 'lowest 3-seed mean of the 12')
+            put(f'v3-{m}-{key}-max', M.f(max(D.mean(model, a, col) for a in KEEP), dg), 'highest 3-seed mean of the 12')
             put(f'v3-{m}-{key}-bottom', S(top[-1]), 'lowest of the 12', name=True)
             put(f'v3-{m}-{key}-top6-srch', M.n(sum(1 for a in top[:6] if a in SRCH)), 'LMSPS sets in the top half')
             six = [a for a in KEEP if size(a) == 6]
