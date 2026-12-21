@@ -75,7 +75,9 @@ hơn \val{v3-mtv-6-fhit-relabs}\% và M6 thắng với $p < 0,05$ trong \val{v3-
 \subsection{Chọn theo xác thực}
 \label{sec:res-val}
 
-BPR xác thực là một chỉ dẫn tốt cho độ đo đã cố định từ trước. Trên \val{v3-nsets} tập, BPR xác thực
+Mọi mô hình được xác thực bằng hàm mất mát BPR trên các cạnh xác thực (BPR xác thực). Lựa chọn này
+được cố định từ trước như độ đo chính. BPR xác thực cũng là một chỉ dẫn tốt cho độ đo chính. Trên
+\val{v3-nsets} tập, BPR xác thực
 trung bình và Hit@10 thử nghiệm có hệ số tương quan Spearman \val{v3-han-valtest-rho} trong HAN và
 \val{v3-mtv-valtest-rho} trong metapath2vec. Hệ số âm vì BPR càng thấp càng tốt. Với Hit@10 xếp hạng
 toàn bộ, các hệ số này yếu hơn (\valt{v3-han-valfull-rho} và \val{v3-mtv-valfull-rho}). Trong cả hai mô
@@ -92,8 +94,9 @@ Các công trình trước cũng chỉ mô tả chi phí này bằng lời \cite
 LMSPS còn bỏ cả thời gian thiết kế thủ công lẫn thời gian tìm kiếm ra khỏi phép so sánh hiệu quả
 của mình \citep{li2024longrange}. Tuy vậy, chi phí của tìm kiếm cho chúng
 tôi một mốc để so sánh: toàn bộ \val{search-runs-total} lần chạy tìm kiếm mất khoảng
-\val{search-total-h}~giờ~GPU, chưa kể thời gian điều chỉnh mã nguồn. Thiết kế thủ công rẻ hơn tìm
-kiếm chừng nào việc thiết kế mất ít hơn khoảng thời gian này. Chúng tôi cho rằng điều đó hợp lý trên
+\val{search-total-h}~giờ~GPU, chưa kể thời gian điều chỉnh mã nguồn. Mốc này còn tùy thuộc vào phần cứng cũng
+như các yếu tố khác. Ít nhất với thiết lập của chúng tôi, thiết kế thủ công rẻ hơn tìm kiếm chừng nào
+việc thiết kế do một chuyên gia thực hiện và mất ngang bằng hoặc ít hơn khoảng thời gian này. Chúng tôi cho rằng điều đó hợp lý trên
 một lược đồ chỉ có ba kiểu nút. Ở đây, các tập thủ công được thiết kế theo bốn nguyên tắc trong một
 vài buổi và phần lớn thời gian dành cho việc xây dựng chính các nguyên tắc này. Các phép kiểm tra độ
 dày đặc đi kèm chỉ mất vài phút CPU. Trong khi đó, tìm kiếm thu được những
@@ -122,7 +125,7 @@ rỗng cho mỗi tập với trọng số \val{han-empty-kept-min} đến \val{h
 như các tập $M = 4$. Các meta-path danh mục dày đặc của các tập thủ công xếp hạng thấp trong tìm kiếm
 nhưng nhận được khoảng mức chia đều hoặc hơn trong HAN (trung vị \val{v3-kind-cat-weight}). Không
 tập tự động nào chứa một meta-path danh mục dày đặc, trong khi \val{v3-man-dense-n} trên
-\val{v3-nsets-man} tập thủ công có (M3 chỉ dùng hành vi). Ở cùng kích thước, mọi tập thủ công đều có
+\val{v3-nsets-man} tập thủ công có (M3 chỉ dùng hành vi tiêu dùng). Ở cùng kích thước, mọi tập thủ công đều có
 một meta-path như vậy còn mọi tập tự động thì không. Vì vậy, phép so sánh chính không tách được tác
 động của meta-path danh mục dày đặc khỏi các khác biệt khác giữa hai nhóm.
 
@@ -157,8 +160,10 @@ M5 và M6. Hit@10 tăng từ \val{chk-a1-4-hit} lên \val{chk-f4-hit} với $M =
 \val{chk-f6-below-m6} vì HAN loại \val{chk-f6-dropped} meta-path gần rỗng). Ở các sản phẩm
 \code{PCCP} không đến được, khoảng cách so với tập thủ công giảm từ \val{chk-a1-4-gap-no} xuống
 \valt{chk-f4-gap-no} với $M = 4$ và từ \val{chk-a1-6-gap-no} xuống \val{chk-f6-gap-no} với $M = 6$.
-Như vậy, một meta-path danh mục dày đặc thu hẹp phần lớn khoảng cách ở những sản phẩm này. Một lần
-chạy sau khi có kết quả không thay đổi kết quả chính.
+Như vậy, một meta-path danh mục dày đặc thu hẹp phần lớn khoảng cách ở những sản phẩm này. Lần chạy đối
+chứng này được thực hiện sau khi đã có kết quả nên không được dùng để thay đổi kết quả chính. Dùng tập
+đã thay sẽ gây hiểu lầm vì tập này không còn là lựa chọn của LMSPS, trong khi bài báo đánh giá chính
+phép tìm kiếm như tiêu đề đã nêu.
 
 \subsection{HAN và metapath2vec}
 \label{sec:res-models}

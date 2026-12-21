@@ -19,16 +19,19 @@
         rõ.
         (1) Mỗi loại liên kết giữa hai sản phẩm có một meta-path (mua kèm \code{PP}, đồng nhận xét \code{PUP}, chung
         danh mục \code{PCP}). (2) Ưu tiên meta-path ngắn. (3) Tránh meta-path gần rỗng (Mục~\ref{sec:data}), nên
-        \code{PCCCP}, vốn đến được các danh mục anh em, được dùng thay cho \code{PCCP}. (4) Có các tập chính cùng kích thước
-        với các tập tự động, M5 và M6. Mỗi tập trong \val{v3-man-other-n} tập còn lại thử một ý
-        tưởng, chẳng hạn chỉ hành vi (M3) hoặc mọi meta-path dài tối đa hai bước (M7).
+        \code{PCCCP}, vốn đến được các danh mục anh em, được dùng thay cho \code{PCCP}. (4) Hai tập chính M5 và M6 có cùng kích
+        thước với các tập tự động. Mỗi tập trong \val{v3-man-other-n} tập còn lại thử một ý tưởng,
+        chẳng hạn như chỉ dùng hành vi tiêu dùng (M3) hoặc mọi meta-path dài tối đa hai bước (M7). Các
+        tập thủ công vì thế có kích thước đa dạng từ \val{v3-size-min} đến \val{v3-size-max} meta-path.
 \end{itemize}
 Các tập thủ công được cố định trước khi có bất kỳ kết quả tìm kiếm hay mô hình nào trên dữ liệu đã
 làm sạch. Các tập tự động thì cố định trước mọi lần chạy HAN. Cả \val{v3-distinct-paths} meta-path
 khác nhau trong \val{v3-nsets} tập đều nằm trong \val{search-cands} ứng viên, nên phương pháp tìm
 kiếm đã có thể chọn bất kỳ meta-path nào trong số đó. Tìm kiếm chỉ được chạy với $M = 4$ và $M = 6$
 meta-path, mỗi kích thước \val{search-runs} lần (Mục~\ref{sec:fleet}). Vì vậy, M2 và M3 với
-\val{v3-size-min} meta-path không có tập tự động nào cùng kích thước.
+\val{v3-size-min} meta-path không có tập tự động nào cùng kích thước. Đây cũng là chủ đích của chúng
+tôi: các tập thủ công được thiết kế để so sánh nhiều kích thước và nhiều ý tưởng thay vì bám sát kích
+thước của các tập tự động.
 
 \input{tables/t3_sets}
 
@@ -69,7 +72,7 @@ bình của mỗi nhóm phụ thuộc vào việc nhóm đó có những kích t
 \val{v3-size-min} meta-path còn nhóm tự động có ba tập $M = 6$. Vì vậy, phép so sánh còn đặt mỗi
 tập tự động cạnh mỗi tập thủ công có cùng số meta-path: \val{v3-han-4-hit-pairs} cặp với $M = 4$
 (M5, M7 và M8 so với \code{a1}, \code{a2} và \code{c}) và \val{v3-han-6-hit-pairs} cặp với $M = 6$
-(M6 so với ba tập tự động). Mỗi cặp được
+(M6 so với \code{a1}, \code{a2} và \code{c}). Mỗi cặp được
 so sánh bằng kiểm định $t$ hai phía của Welch trên ba seed của mỗi bên
 \citep{welch1947generalization}. Với chỉ ba seed mỗi bên, kiểm định này khó phát hiện các chênh lệch
 nhỏ. Chỉ Hit@10 lấy mẫu được cố định từ trước. Các độ đo khác và giá trị $p$ của chúng chỉ mang tính
