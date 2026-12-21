@@ -79,7 +79,9 @@ nhau. Các giá trị $p$ cũng không được hiệu chỉnh cho việc thực
 mẫu là độ đo duy nhất được cố định từ trước, các độ đo khác và giá trị $p$ của chúng chỉ mang tính bổ
 trợ. Quan hệ giữa
 các tập dùng hệ số tương quan Spearman với giá trị $p$ hoán vị từ \val{perm-shuffles} lần xáo trộn.
-\emph{Tập chọn theo xác thực} là tập có BPR xác thực trung bình thấp nhất.
+Với mỗi mô hình, \emph{tập chọn theo xác thực} là tập có BPR xác thực trung bình thấp nhất trong
+\val{v3-nsets} tập. Đây là tập mà một người chỉ dựa vào dữ liệu xác thực sẽ chọn, khi chưa biết kết
+quả thử nghiệm.
 
 \paragraph{Phần cứng và chi phí.} Mọi lần chạy đều dùng một GPU NVIDIA \val{env-gpu} với Python
 \val{env-python} và PyTorch \val{env-torch} (CUDA \val{env-cuda}). Toàn bộ \val{search-runs-total}
