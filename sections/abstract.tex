@@ -10,8 +10,8 @@ HAN và các mô hình tương tự khai thác đồ thị không đồng nhất
 tốt hơn, nhưng việc tìm kiếm như vậy có đáng với chi phí trong bài toán gợi ý hay không thì chưa
 được kiểm chứng. Trên tập dữ liệu Amazon-Meta, chúng tôi so sánh HAN và metapath2vec dùng các tập meta-path thủ
 công, vốn được cố định từ trước, với HAN+LMSPS và metapath2vec+\allowbreak LMSPS dùng các tập do LMSPS chọn từ
-cùng \val{search-cands} ứng viên. LMSPS được điều chỉnh cho bài toán dự đoán liên kết và kết quả của
-nó được tổng hợp từ \val{search-runs} lần chạy cho mỗi kích thước tập. Mỗi bên có
+cùng \val{search-cands} ứng viên. LMSPS được điều chỉnh cho bài toán dự đoán liên kết và kết quả tìm
+kiếm được tổng hợp từ \val{search-runs} lần chạy cho mỗi kích thước tập. Mỗi bên có
 \val{v3-nsets-man} tập và mỗi tập được huấn luyện với \val{v3-seeds} seed. Độ đo chính là Hit@10
 lấy mẫu và được cố định từ trước. Tính trung bình trên các tập của mỗi bên, HAN và HAN+LMSPS gần
 bằng nhau theo độ đo này (\val{v3-han-hit-mean-man} và \val{v3-han-hit-mean-srch}) còn khi xếp hạng

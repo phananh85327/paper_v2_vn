@@ -35,13 +35,13 @@ meta-path, mỗi kích thước \val{search-runs} lần (Mục~\ref{sec:fleet}).
 \paragraph{Độ đo.} Mỗi cạnh xác thực và thử nghiệm $(u, p)$ được xếp hạng so với
 \val{split-negatives} mẫu âm, lấy mẫu một lần trong số các sản phẩm mà $u$ không có cạnh nối tới.
 Hạng $r$ của $p$ là số ứng viên có điểm cao hơn hoặc bằng điểm của $p$, tính cả chính $p$.
-Như vậy, $p$ luôn được xếp sau các ứng viên bằng điểm với nó, nên các trường hợp bằng điểm
+Như vậy, $p$ luôn được xếp sau mọi ứng viên có cùng điểm, nên các trường hợp bằng điểm
 được tính bất lợi cho mô hình. Chúng tôi báo cáo Hit@10 ($[r \le 10]$) và NDCG@10
 ($[r \le 10] / \log_2(r + 1)$) trên \val{split-test} cạnh thử nghiệm. Chúng tôi không báo cáo
 Recall@10 và Precision@10 vì với một sản phẩm liên quan cho mỗi lần xếp hạng, chúng lần lượt bằng
 Hit@10 và Hit@10$/10$. Hit@10 lấy mẫu là độ đo chúng tôi đã cố định từ trước, nhưng các độ đo lấy
 mẫu có thể xếp thứ tự các mô hình khác với xếp hạng toàn bộ \citep{krichene2022sampled}. Để kiểm
-tra, chúng tôi cũng xếp hạng mỗi cạnh thử nghiệm so với mọi sản phẩm mà người dùng của nó không có
+tra, chúng tôi cũng xếp hạng mỗi cạnh thử nghiệm $(u, p)$ so với mọi sản phẩm mà $u$ không có
 cạnh nối tới (gần như toàn bộ \val{after-products} sản phẩm), rồi báo cáo Hit@10 theo cạnh và
 Recall@20 theo người dùng, với mọi sản phẩm thử nghiệm của một người dùng được xếp hạng cùng nhau,
 trên \val{test-users} người dùng có cạnh thử nghiệm. Các cạnh thử nghiệm cũng được chia theo số cạnh

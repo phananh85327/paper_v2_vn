@@ -43,7 +43,7 @@ Loại bỏ các cạnh này không làm Hit@10 thử nghiệm của lần chạ
 vựng gồm \val{title-vocab} token, giảm chiều bằng SVD rút gọn xuống \val{title-dim} chiều. Vectơ này
 khác 0 với \val{title-coverage-pct}\% số sản phẩm.
 
-\paragraph{Liên kết danh mục.} Sản phẩm chỉ liên kết với các danh mục lá của nó. Nếu liên kết thêm
+\paragraph{Liên kết danh mục.} Sản phẩm chỉ liên kết với các danh mục lá. Nếu liên kết thêm
 mọi danh mục cấp trên, sản phẩm trung vị sẽ có \val{cat-all-median} danh mục thay vì
 \val{after-leafcats-med}, \val{cat-all-largest-pct}\% số sản phẩm sẽ rơi vào cùng một danh mục và
 các đường đi P--C--P sẽ dày đặc gấp \val{cat-pcp-ratio} lần. Với liên kết đến danh mục lá,
@@ -57,7 +57,7 @@ các đường đi P--C--P sẽ dày đặc gấp \val{cat-pcp-ratio} lần. V�
 Bảng~\ref{tab:changes} liệt kê những gì nghiên cứu này thay đổi trong ba phương pháp gốc, kèm lý do.
 Phần lớn các thay đổi xuất phát từ bài toán. LMSPS và HAN được xây dựng cho bài toán phân loại nút.
 Dự đoán liên kết cần một điểm cho cặp người dùng--sản phẩm, một hàm mất mát trên các cặp như vậy
-và, trong tìm kiếm, sự cẩn trọng để một cạnh huấn luyện không chạm tới chính đặc trưng của nó. Các
+và, trong tìm kiếm, sự cẩn trọng để một cạnh huấn luyện không lọt vào đặc trưng dùng để dự đoán chính cạnh đó. Các
 thay đổi khác làm cho phép so sánh công bằng: mọi tập meta-path đều gặp cùng một phía người dùng,
 cùng các thiết lập và cùng quy tắc dừng, trong HAN cũng như trong metapath2vec. Phần còn lại làm cho
 quyết định của tìm kiếm tái lập được: tìm kiếm tính điểm mọi tập của nhóm ứng viên cuối mà không có
@@ -115,16 +115,16 @@ seed sau khi chạy lại với mức trần cao hơn) và metapath2vec sau
 \citep{velickovic2018graph} được huấn luyện với BPR, chạy trên hợp của mọi quan hệ và bỏ qua kiểu
 nút ngoại trừ một phép chiếu đầu vào cho mỗi kiểu. Đây là mô hình cơ sở đồng nhất của bộ đánh giá
 chuẩn HGB \citep{lv2021hgb}. Người dùng và sản phẩm cùng đi qua một mạng, nên một người dùng được
-dựng từ các sản phẩm mà người đó đã nhận xét. Mỗi bước huấn luyện bỏ các cạnh dương của chính nó
-khỏi đồ thị mà nó chạy trên, vì một cạnh xác thực hay thử nghiệm không bao giờ nằm trong đồ thị. GAT chạy với
-\val{v3-seeds} seed. Nó đạt Hit@10 lấy mẫu \val{gat-hit-mean} và vượt mọi tập của cả hai mô hình
+dựng từ các sản phẩm mà người đó đã nhận xét. Mỗi bước huấn luyện bỏ các cạnh dương của chính bước đó
+khỏi đồ thị mà mô hình chạy trên, vì một cạnh xác thực hay thử nghiệm không bao giờ nằm trong đồ thị. GAT chạy với
+\val{v3-seeds} seed, đạt Hit@10 lấy mẫu \val{gat-hit-mean} và vượt mọi tập của cả hai mô hình
 dùng meta-path ở cả \val{v3-gat-metrics-won} độ đo (Bảng~\ref{tab:full-han}).
 
 \paragraph{Hai tập thủ công khác.} Mã nguồn còn hai tập thủ công được thiết kế cùng lúc với các
 tập khác. M1 (\texttt{\val{set-m1}}) gồm một meta-path hành vi và một meta-path nội dung. M4
 (\texttt{\val{set-m4}}) chỉ gồm meta-path danh mục. M1 là tập duy nhất có hai meta-path. M4 là tập
-duy nhất không có meta-path nào qua người dùng, nên với nó metapath2vec không huấn luyện được
-embedding người dùng (Mục~\ref*{P-sec:models}). Sau khi đã có kết quả seed~1, phép so sánh được thu
+duy nhất không có meta-path nào qua người dùng, nên metapath2vec không huấn luyện được
+embedding người dùng trên tập này (Mục~\ref*{P-sec:models}). Sau khi đã có kết quả seed~1, phép so sánh được thu
 hẹp bằng cách bỏ hai tập này. Chúng chỉ được chạy với seed~1. Với seed này, HAN đạt Hit@10 lấy mẫu
 \val{han-m1-hit-s1} với M1 và \val{han-m4-hit-s1} với M4, so với khoảng
 \val{v3-han-hit-min}--\val{v3-han-hit-max} của \val{v3-nsets} tập (trung bình ba seed).
@@ -158,7 +158,7 @@ công bốn meta-path. Trong metapath2vec, các tập tự động sáu meta-pat
 
 \paragraph{Trọng số và mức ưa thích meta-path.} Với seed~1, HAN gán cho \code{PUPPUP}, \code{PUPUP}
 và \code{PUP} trọng số bằng \val{v3-weight-puppup}, \val{v3-weight-pupup} và \val{v3-weight-pup}
-lần mức chia đều, đồng thời loại \code{PPCCPP} ở cả \val{v3-uses-ppccpp} tập chứa nó. Hạng $\alpha$
+lần mức chia đều, đồng thời loại \code{PPCCPP} ở cả \val{v3-uses-ppccpp} tập chứa meta-path này. Hạng $\alpha$
 trung bình của các meta-path trong một tập, tức mức tìm kiếm ưa thích tập đó (hạng càng thấp càng
 được ưa thích), không có quan hệ rõ ràng với Hit@10 thử nghiệm của HAN: hệ số Spearman là
 \val{v3-pref-all-rho} trên cả \val{v3-pref-all-n} tập (\val{v3-pref-all-pt}) và
@@ -173,7 +173,7 @@ nghiệm (seed~1), các sản phẩm của HAN có trung vị \val{v3-bg-han-deg
 trung bình. Trong các gợi ý của HAN, \val{v3-bg-han-top1-med}\% đến từ 1\% sản phẩm được mua nhiều
 nhất, so với \val{bg-gat-top1}\% của GAT và nhiều nhất \val{v3-bg-mtv-top1-max}\% của metapath2vec.
 Theo nhóm sản phẩm, HAN dẫn trước metapath2vec \val{v3-bg-han-mtv-dvd} với DVD và
-\val{v3-bg-han-mtv-video} với video nhưng kém nó với nhạc (\val{v3-bg-han-mtv-music}, trung vị trên
+\val{v3-bg-han-mtv-video} với video nhưng kém metapath2vec với nhạc (\val{v3-bg-han-mtv-music}, trung vị trên
 \val{v3-nsets} tập). Hai mô hình đổi chỗ cho nhau giữa xếp hạng lấy mẫu và xếp hạng toàn bộ
 (Mục~\ref*{P-sec:res-models}): các sản phẩm phổ biến của HAN dễ dàng thắng \val{split-negatives}
 mẫu âm ngẫu nhiên, trong khi các sản phẩm đuôi dài của metapath2vec làm tốt hơn một cách tương đối
@@ -193,7 +193,7 @@ sản phẩm đứng đầu khi xếp hạng toàn bộ của tập đã thay c�
 \val{chk-dense-n} ứng viên danh mục đến được gần như mọi sản phẩm gồm \val{chk-dense-list}. Không tập
 tự động nào chứa một trong số đó. Vì lần chạy được thực hiện sau khi có kết quả và chỉ dùng một
 seed nên chúng tôi không thay các tập tự động bằng các tập đã thay. Sửa lựa chọn của tìm kiếm sau
-khi biết nó thua thì phép so sánh không còn kiểm tra LMSPS. Một phép tìm kiếm được sửa theo cách
+khi biết lựa chọn đó thua thì phép so sánh không còn kiểm tra LMSPS. Một phép tìm kiếm được sửa theo cách
 này cần một phép thử mới và độc lập.
 
 \input{tables/t5_groups}
@@ -215,14 +215,14 @@ cụ gợi ý và tài liệu.
 \paragraph{Dữ liệu.} Tập dữ liệu Amazon-Meta lấy từ SNAP (Mục~\ref*{P-sec:data}). Script \code{generate_data.bat}
 trong kho mã LMSPS (thư mục \code{hgb}) trích xuất và làm sạch tệp thô, ghi các tệp đồ thị và rà
 soát kết quả, với các thiết lập ở Mục~\ref*{P-sec:data}. Mỗi lần chạy ghi lại một dấu vân tay
-(fingerprint) của các cạnh huấn luyện trong phép chia của nó, \texttt{\val{split-fingerprint}} với
-seed của phép chia~\val{split-seed}. Script \code{check_handover.py} của kho mã HAN xác nhận rằng dữ
-liệu của nó chính là dữ liệu mà tìm kiếm đã chạy trên.
+(fingerprint) của các cạnh huấn luyện, \texttt{\val{split-fingerprint}} với
+seed của phép chia~\val{split-seed}. Script \code{check_handover.py} của kho mã HAN xác nhận rằng các
+mô hình dùng đúng dữ liệu mà tìm kiếm đã chạy trên.
 
 \paragraph{Môi trường.} Một GPU NVIDIA \val{env-gpu} (\val{env-gpu-mem}\,GB) chạy Windows, với
 Python \val{env-python}, PyTorch \val{env-torch} xây dựng cho CUDA \val{env-cuda} và NumPy
 \val{env-numpy}. Tìm kiếm còn dùng DGL \val{env-dgl} cho bước lan truyền đặc trưng một lần trên
-CPU. Tệp \code{requirements.txt} của mỗi kho mã nêu phiên bản các gói của nó. Các script của cả
+CPU. Tệp \code{requirements.txt} của mỗi kho mã nêu phiên bản các gói cần dùng. Các script của cả
 hai kho chạy trong một môi trường conda. \val{v3-runs-total} lần chạy mô hình được báo cáo mất
 khoảng \val{v3-models-hours}~giờ~GPU: \val{v3-han-hours} cho \val{v3-han-runs} lần chạy HAN và
 \val{v3-mtv-hours} cho \val{v3-mtv-runs} lần chạy metapath2vec. GAT mất thêm \val{v3-gat-hours}~giờ~GPU
@@ -250,7 +250,7 @@ hai lần chạy thử với seed~1 trùng khớp về $\alpha$, về nhóm ứn
 tập được tính điểm. Việc huấn luyện HAN không lặp lại chính xác đến từng bit trên GPU, nhưng các
 khác biệt nhỏ. Một lần chạy lặp lại (\code{a1} với bốn meta-path, seed~1) dừng ở cùng epoch với
 cùng epoch tốt nhất (\val{repeat-han-best}), BPR xác thực (\val{repeat-han-val}) và Hit@10 thử
-nghiệm (\val{repeat-han-hit}). Trong các nhóm người dùng, Hit@10 của nó khác nhau nhiều nhất
+nghiệm (\val{repeat-han-hit}). Trong các nhóm người dùng, Hit@10 của hai lần chạy khác nhau nhiều nhất
 \val{repeat-han-groupdiff}.
 
 \paragraph{Bản ghi.} Kho mã LMSPS lưu nhật ký và bản ghi của mọi lần tìm kiếm
@@ -268,7 +268,7 @@ lại một phần các con số cũ để đối chiếu.
 \paragraph{Công cụ gợi ý.} Kho mã HAN có các công cụ để xem một mô hình đã huấn luyện gợi ý những
 gì. Script \code{recommend.py} liệt kê các sản phẩm hàng đầu cho một người dùng và các sản phẩm
 giống nhất với một sản phẩm. Các script \code{recommend_6path.bat} và \code{recommend_4path.bat}
-chạy nó trên GAT và, với HAN và metapath2vec, trên một kết quả đại diện cho mỗi loại tập meta-path.
+chạy \code{recommend.py} trên GAT và, với HAN và metapath2vec, trên một kết quả đại diện cho mỗi loại tập meta-path.
 Script \code{recommend_api.py} phục vụ cùng các truy vấn đó qua HTTP.
 
 \paragraph{Không có trong các kho mã.} Các kho mã không chứa: (1) tệp thô, vốn vẫn nằm trên
@@ -286,9 +286,9 @@ hạn chế này là:
   \item \emph{Chi tiết huấn luyện.} BPR xác thực vẫn còn cải thiện với trung vị \val{v3-han-gain-med}
         trong mười epoch cuối (nhiều nhất \val{v3-han-gain-max}, riêng các lần chạy của tập tự động
         nhiều nhất \val{v3-searched-gain-max}), nên huấn luyện lâu hơn nhiều khả năng sẽ nới rộng hơn
-        là thu hẹp các khoảng cách. Tìm kiếm đã chọn các tập của nó trên các cạnh xác thực mà HAN
+        là thu hẹp các khoảng cách. Tìm kiếm đã chọn các tập trên các cạnh xác thực mà HAN
         cũng dùng để dừng sớm, nên các tập chỉ được so sánh trên các cạnh thử nghiệm. Các đồ thị
-        meta-path qua người dùng của HAN chứa chính các cạnh huấn luyện mà nó học để dự đoán. Tìm
+        meta-path qua người dùng của HAN chứa chính các cạnh huấn luyện mà mô hình học để dự đoán. Tìm
         kiếm có hiệu chỉnh điều này, HAN thì không, vì phép hiệu chỉnh không giúp ích cho HAN trên
         một mẫu nhỏ.
   \item \emph{Chỉ liên kết với danh mục lá:} nếu liên kết mọi danh mục cấp trên, các ứng viên và

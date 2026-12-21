@@ -42,7 +42,7 @@ Với $M = 4$, trung bình của ba tập tự động là \val{v3-han-4-hit-mea
 trong \val{v3-han-4-hit-wins-man} trên \val{v3-han-4-hit-pairs} cặp, \val{v3-han-4-hit-sig-man} cặp
 với $p < 0,05$. Tập tự động cao nhất (\val{v3-han-4-hit-best-srch}) vẫn thấp hơn tập thủ công thấp
 nhất (\val{v3-han-4-hit-worst-man}). Với $M = 6$, M6 đạt \val{v3-han-m6-hit-mean} so với trung bình
-\val{v3-han-6-hit-mean-srch} của ba tập tự động (\valt{v3-han-6-hit-rel}\%). Nó cao hơn với
+\val{v3-han-6-hit-mean-srch} của ba tập tự động (\valt{v3-han-6-hit-rel}\%). M6 cao hơn với
 $p < 0,05$ trong \val{v3-han-6-hit-sig-man} trên \val{v3-han-6-hit-pairs} cặp. Ở mọi nhóm người
 dùng, HAN+LMSPS cũng thấp hơn HAN cùng kích thước (chênh lệch từ \val{v3-han-4-hit-d3-gap} đến \valt{v3-han-6-hit-d1-gap}), nhiều nhất
 với những người dùng có 1--5 cạnh huấn luyện.
@@ -89,8 +89,8 @@ BPR xác thực tốt nhất là một cách chọn đáng tin cậy theo độ 
 
 Thiết kế thủ công không dùng GPU (Bảng~\ref{tab:cost}).
 Các công trình trước cũng chỉ mô tả chi phí này bằng lời \citep{han2020genetic,li2024longrange}.
-LMSPS còn bỏ thời gian thiết kế thủ công ra khỏi phép so sánh hiệu quả của mình, cùng với thời gian
-tìm kiếm của chính nó \citep{li2024longrange}. Tuy vậy, chi phí của tìm kiếm cho chúng
+LMSPS còn bỏ cả thời gian thiết kế thủ công lẫn thời gian tìm kiếm ra khỏi phép so sánh hiệu quả
+của mình \citep{li2024longrange}. Tuy vậy, chi phí của tìm kiếm cho chúng
 tôi một mốc để so sánh: toàn bộ \val{search-runs-total} lần chạy tìm kiếm mất khoảng
 \val{search-total-h}~giờ~GPU, chưa kể thời gian điều chỉnh mã nguồn. Thiết kế thủ công rẻ hơn tìm
 kiếm chừng nào việc thiết kế mất ít hơn khoảng thời gian này. Chúng tôi cho rằng điều đó hợp lý trên
@@ -108,11 +108,11 @@ chi phí tìm kiếm chưa đem lại cho HAN kết quả vượt trội so vớ
 \label{sec:res-weights}
 
 Hình~\ref{fig:weights} so sánh mức ưa thích của tìm kiếm đối với từng meta-path với trọng số mà
-HAN gán cho nó (seed~1). Hai bên thống nhất về các meta-path qua người dùng. \code{PUPUP} vốn nối các
+HAN gán cho meta-path đó (seed~1). Hai bên thống nhất về các meta-path qua người dùng. \code{PUPUP} vốn nối các
 sản phẩm qua hai người dùng, có mặt trong cả \val{searched-with-pupup} tập tự động và \code{PUPPUP}
 trong \val{searched-with-puppup} tập. Cả hai đều xếp gần đầu trong các ứng viên của tìm kiếm. Qua
 \val{v3-seeds} seed, HAN không loại meta-path qua người dùng nào trong \val{v3-kind-users-uses-all}
-lần dùng. Với seed~1, nó gán cho các meta-path này trọng số cao hơn mức chia đều (trung vị
+lần dùng. Với seed~1, HAN gán cho các meta-path này trọng số cao hơn mức chia đều (trung vị
 \val{v3-kind-users-weight}). Hai bên bất đồng về danh mục. Mỗi tập tự động chứa
 \val{searched-empty-min} đến \val{searched-empty-max} meta-path danh mục gần rỗng mà tìm kiếm xếp
 hạng cao, nhưng qua \val{v3-seeds} seed HAN loại \val{v3-kind-empty-dropped-all} trong
@@ -124,7 +124,7 @@ nhưng nhận được khoảng mức chia đều hoặc hơn trong HAN (trung v
 tập tự động nào chứa một meta-path danh mục dày đặc, trong khi \val{v3-man-dense-n} trên
 \val{v3-nsets-man} tập thủ công có (M3 chỉ dùng hành vi). Ở cùng kích thước, mọi tập thủ công đều có
 một meta-path như vậy còn mọi tập tự động thì không. Vì vậy, phép so sánh chính không tách được tác
-động của nó khỏi các khác biệt khác giữa hai nhóm.
+động của meta-path danh mục dày đặc khỏi các khác biệt khác giữa hai nhóm.
 
 \input{figures/f4_weights}
 
@@ -132,7 +132,7 @@ một meta-path như vậy còn mọi tập tự động thì không. Vì vậy,
 \val{bg-pccp-reach-products-pct}\% số sản phẩm với một sản phẩm khác, phần lớn là DVD và video vốn
 chiếm \val{bg-pccp-reach-test-pct}\% số cạnh thử nghiệm. Với $M = 6$ meta-path, trên các sản phẩm mà
 \code{PCCP} không đến được, các tập tự động kém M6 trung bình \val{v3-bg-6-gapabs-no} Hit@10. Trên
-các sản phẩm nó đến được, chúng chỉ kém \val{v3-bg-6-gapabs-reach} (seed~1). Như vậy, với sáu
+các sản phẩm mà \code{PCCP} đến được, chúng chỉ kém \val{v3-bg-6-gapabs-reach} (seed~1). Như vậy, với sáu
 meta-path, sự thua kém chủ yếu nằm ở sách và nhạc, những sản phẩm mà các meta-path danh mục của các
 tập tự động là rỗng. Với $M = 4$, hai khoảng cách gần nhau hơn: \val{v3-bg-4-gapabs-no} so với
 \val{v3-bg-4-gapabs-reach} khi so với trung bình của M5, M7 và M8.
@@ -143,11 +143,11 @@ cho meta-path đó. Số 0 ấy vẫn mang thông tin: các sản phẩm mà m�
 phần lớn là DVD và video, chiếm \val{pccp-reach-train-pct}\% số cạnh huấn luyện nhưng chỉ
 \val{bg-pccp-reach-products-pct}\% số sản phẩm và do đó cũng chừng ấy phần các mẫu âm ngẫu nhiên,
 nên các meta-path rỗng làm lộ nhóm sản phẩm và một phần độ phổ biến của sản phẩm. Trong HAN, tín
-hiệu này phần lớn biến mất: mỗi sản phẩm giữ đặc trưng riêng của nó qua một cạnh tự nối trong mọi
+hiệu này phần lớn biến mất: mỗi sản phẩm giữ đặc trưng riêng qua một cạnh tự nối trong mọi
 đồ thị, nên một kênh rỗng chỉ lặp lại các đặc trưng đó. HAN loại bỏ phần lớn các kênh này. Thứ mà
 các tập tự động khi đó còn thiếu, một meta-path danh mục đến được sách và nhạc, chính là chỗ chúng
 thua nhiều nhất với sáu meta-path. Tìm kiếm cũng có thể tận dụng một meta-path dày đặc kém hơn HAN,
-vì nó lấy trung bình đặc trưng của meta-path trên mọi điểm cuối, trong khi HAN chỉ chú ý trên
+vì tìm kiếm lấy trung bình đặc trưng của meta-path trên mọi điểm cuối, trong khi HAN chỉ chú ý trên
 \val{han-set-topk} láng giềng được chọn.
 
 \paragraph{Một lần chạy đối chứng.} Lần chạy với seed~1 cho mỗi kích thước thay meta-path gần
@@ -182,7 +182,7 @@ sắp thứ tự các tập khác đi (Spearman \val{v3-wu5-rho} so với các l
 các tập tự động đứng \val{v3-wu5-4-pos} trong \val{v3-han-4-nsets} tập $M = 4$ meta-path và
 \val{v3-wu5-6-pos} trong \val{v3-han-6-nsets} tập $M = 6$ meta-path. Với $M = 4$, tập thủ công vẫn cao
 hơn trong \val{v3-wu5-4-wins-man} trên \val{v3-han-4-hit-pairs} cặp. Với $M = 6$, cả ba tập tự động
-đều vượt M6, vốn chỉ giữ \val{wu5-m6-kept} trong $M = 6$ meta-path của nó. Phép kiểm tra này dùng một
-seed và không được lên kế hoạch từ trước nên nó không thay đổi kết quả chính nhưng cho thấy phép so
+đều vượt M6, vốn chỉ giữ \val{wu5-m6-kept} trong $M = 6$ meta-path. Phép kiểm tra này dùng một
+seed và không được lên kế hoạch từ trước nên không thay đổi kết quả chính nhưng cho thấy phép so
 sánh phụ thuộc vào cách HAN học trọng số meta-path: các kết luận của chúng tôi đúng với giai đoạn
 khởi động \val{han-set-beta-warmup}~epoch.

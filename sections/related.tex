@@ -27,10 +27,10 @@ meta dẫn dắt một mạng nơ-ron đồ thị cho bài toán phân loại n�
 người dùng--sản phẩm, rồi giữ kết quả tốt nhất trong ba lần chạy tìm kiếm theo điểm xác thực
 \citep{ding2021diffmg}. LMSPS lấy mẫu lũy tiến các meta-path từ một tập ứng viên lớn
 \citep{li2024longrange}. Chúng tôi điều chỉnh LMSPS cho bài toán dự đoán liên kết. Khác với GEMS
-và RMS, LMSPS đánh giá các tập của nó bằng mạng riêng, một mạng đóng vai trò thay cho HAN
+và RMS, LMSPS đánh giá các tập meta-path bằng mạng riêng, một mạng đóng vai trò thay cho HAN
 (Mục~\ref{sec:res-weights} và~\ref{sec:conclusion}).
 
-\paragraph{Đánh giá phương pháp tìm kiếm.} LMSPS so sánh các meta-path của nó với các meta-path
+\paragraph{Đánh giá phương pháp tìm kiếm.} LMSPS so sánh các meta-path của mình với các meta-path
 gốc của HAN, vốn được chọn thủ công, ngay trong HAN \citep[Bảng~4]{li2024longrange}. Chúng tôi so
 sánh các tập do LMSPS chọn với các tập thủ công từ cùng các ứng viên, ở hai kích thước tập và với
 ba seed cho mỗi tập, trên HAN và metapath2vec, nơi các meta-path thực sự được sử dụng.

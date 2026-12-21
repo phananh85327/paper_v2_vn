@@ -33,7 +33,7 @@ gợi ý đó, như RMS đã làm \citep{ning2022automatic}. Theo độ đo đã
 riêng của LMSPS đánh giá là tốt nhất không phải là các tập tốt nhất đối với HAN: LMSPS xếp hạng cao
 các meta-path danh mục gần rỗng mà HAN loại bỏ phần lớn. Mức cải thiện của LMSPS trên HAN
 \citep[Bảng~4]{li2024longrange} được đo trên bài toán phân loại nút, nơi mỗi nút được mã hóa từ vùng
-lân cận của nó. Trong bài toán dự đoán liên kết của chúng tôi, phần lớn tham số của HAN là các
+lân cận của mình. Trong bài toán dự đoán liên kết của chúng tôi, phần lớn tham số của HAN là các
 embedding người dùng tự do mà không meta-path nào định hình.
 
 \paragraph{Hạn chế.} Nghiên cứu dùng một bộ dữ liệu, một bài toán và một lược đồ nhỏ, chỉ với các
@@ -45,7 +45,7 @@ công, trong một phép kiểm tra chỉ dùng một seed (Mục~\ref{sec:res-s
 chạy ở hai kích thước tập, nên phép so sánh cùng kích thước chỉ có $M = 4$ và $M = 6$ meta-path. Các
 tập và độ đo chính được cố định từ trước, nhưng phép so sánh giữa \val{v3-nsets} tập được đặt ra sau
 khi đã có kết quả seed~1 của mọi tập. Bài báo chỉ so sánh các mô hình dùng meta-path. Phép tìm kiếm
-của chúng tôi nhỏ hơn so với bài báo gốc vì được định cỡ cho một GPU. Các lần chạy của nó đồng thuận hơn mức
+của chúng tôi nhỏ hơn so với bài báo gốc vì được định cỡ cho một GPU. Các lần chạy tìm kiếm đồng thuận hơn mức
 ngẫu nhiên, nhưng một phép tìm kiếm lớn hơn có thể chọn khác. Các tập thủ công được thiết kế theo các
 nguyên tắc nêu rõ chứ không phải bởi một chuyên gia về lĩnh vực này, nên một chuyên gia có thể chọn
 những tập khác. Việc huấn luyện HAN chưa hội tụ hẳn: BPR xác thực còn cải thiện tới
@@ -56,6 +56,6 @@ kết mọi danh mục cấp trên, các ứng viên và lựa chọn của tìm
 
 Hướng nghiên cứu tiếp theo gồm: (1) một phép tìm kiếm thấy đặc trưng của chính sản
 phẩm hoặc bỏ qua meta-path gần rỗng, (2) một phép tìm kiếm được đánh giá bằng chính mô hình gợi
-ý của nó, như
+ý, như
 RMS, (3) các meta-path phía người dùng, (4) truy vấn top-$k$ của \citet{zhu2020topk}, (5) các lược
 đồ lớn hơn, các bộ dữ liệu khác và các phép chia theo ngày, nơi tìm kiếm có thể đem lại lợi ích.

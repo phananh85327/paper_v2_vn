@@ -37,10 +37,10 @@
         table[x=x, y=y, meta=label] {figures/v3/f4_labels.dat};
     \end{axis}
   \end{tikzpicture}
-  \Description{Biểu đồ phân tán, mỗi điểm là một meta-path: mức ưa thích trung bình của tìm kiếm đối với meta-path so với trọng số trung bình mà HAN gán cho nó. Cả hai đều ưa các meta-path qua người dùng. Các meta-path danh mục gần rỗng được tìm kiếm ưa thích, nhưng HAN loại bỏ phần lớn các lần dùng chúng. Các meta-path danh mục dày đặc bị tìm kiếm xếp hạng thấp nhưng được HAN sử dụng.}
+  \Description{Biểu đồ phân tán, mỗi điểm là một meta-path: mức ưa thích trung bình của tìm kiếm so với trọng số trung bình mà HAN gán cho meta-path đó. Cả hai đều ưa các meta-path qua người dùng. Các meta-path danh mục gần rỗng được tìm kiếm ưa thích, nhưng HAN loại bỏ phần lớn các lần dùng chúng. Các meta-path danh mục dày đặc bị tìm kiếm xếp hạng thấp nhưng được HAN sử dụng.}
   \caption{HAN làm gì với các meta-path: mỗi điểm là một meta-path của \val{v3-nsets} tập, đặt theo
-    mức ưa thích trung bình của tìm kiếm đối với nó (cả hai kích thước tập) và trọng số trung bình HAN
-    gán cho nó trên các tập chứa nó (seed 1). Hai bên thống nhất về các meta-path qua người dùng. Hai
+    mức ưa thích trung bình của tìm kiếm (cả hai kích thước tập) và trọng số trung bình HAN
+    gán cho meta-path đó trên các tập chứa meta-path này (seed 1). Hai bên thống nhất về các meta-path qua người dùng. Hai
     bên bất đồng về các meta-path danh mục gần rỗng, vốn được tìm kiếm xếp hạng cao còn HAN phần lớn
     loại bỏ (qua \val{v3-seeds} seed, \val{v3-kind-empty-dropped-all} trong
     \val{v3-kind-empty-uses-all} lần dùng có trọng số dưới \val{weight-drop}) và về các meta-path

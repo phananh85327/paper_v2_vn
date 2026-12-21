@@ -12,7 +12,7 @@
 
 Các hệ thống gợi ý thường biết nhiều hơn việc ai đã mua gì: sản phẩm thuộc về các danh mục, khách
 hàng mua kèm một số sản phẩm với nhau và người dùng nhận xét về chúng. Một đồ thị không đồng nhất
-chứa được mọi quan hệ này và meta-path là một cách phổ biến để khai thác nó:
+chứa được mọi quan hệ này và meta-path là một cách phổ biến để khai thác đồ thị này:
 \code{PUP}, sản phẩm--người dùng--sản phẩm, nối hai sản phẩm được cùng một người dùng nhận xét.
 HAN \citep{wang2019heterogeneous} biến mỗi meta-path thành một đồ thị và gán trọng số cho các
 meta-path bằng cơ chế chú ý. Nhiều mô hình gợi ý được xây dựng trên meta-path
@@ -24,11 +24,11 @@ Các meta-path thường được chọn thủ công, một việc đòi hỏi k
 được từ bộ dữ liệu này sang bộ dữ liệu khác \citep{han2020genetic,li2024longrange}.
 Hướng phát hiện tự động nhằm đảm nhận việc lựa chọn này (Mục~\ref{sec:related}). LMSPS
 \citep{li2024longrange}, một phương pháp tìm kiếm được thực hiện trên một không gian lớn các
-meta-path ứng viên, cho biết các meta-path nó tìm được nâng Micro-F1 của HAN thêm
+meta-path ứng viên, cho biết các meta-path do phương pháp này tìm được nâng Micro-F1 của HAN thêm
 \val{lmsps-t4-gain-min} đến \val{lmsps-t4-gain-max} điểm trên bốn bộ dữ liệu cho bài toán phân loại nút
 \citep[Bảng~4]{li2024longrange}. Liệu chúng có giúp ích cho HAN trong bài toán gợi ý hay không
 thì, theo hiểu biết của chúng tôi, chưa được kiểm chứng và câu trả lời không hiển nhiên, vì hai lý do.
-Thứ nhất, LMSPS đánh giá meta-path bằng mạng riêng mà nó dùng khi tìm kiếm chứ không phải bằng HAN,
+Thứ nhất, LMSPS đánh giá meta-path bằng mạng riêng dùng khi tìm kiếm chứ không phải bằng HAN,
 nên những meta-path tốt nhất với mạng đó chưa chắc là tốt nhất với HAN. Thứ hai, việc tìm kiếm tốn
 giờ GPU, trong khi thiết kế thủ công không cần giờ GPU nào.
 
