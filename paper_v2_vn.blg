@@ -16,52 +16,47 @@ Reallocated glb_str_end (elt_size=4) to 20 items from 10.
 Reallocated singl_function (elt_size=4) to 100 items from 50.
 Warning--page numbers missing in both pages and numpages fields in ji2023leakage
 Warning--page numbers missing in both pages and numpages fields in li2024longrange
-Warning--empty address in li2019random
 Warning--empty address in liu2019darts
 Warning--page numbers missing in both pages and numpages fields in liu2019darts
-Warning--empty address in velickovic2018graph
-Warning--page numbers missing in both pages and numpages fields in velickovic2018graph
-Warning--empty address in yu2020evaluating
-Warning--page numbers missing in both pages and numpages fields in yu2020evaluating
-You've used 25 entries,
+You've used 20 entries,
             6335 wiz_defined-function locations,
-            1700 strings with 24884 characters,
-and the built_in function-call counts, 31321 in all, are:
-= -- 3744
-> -- 1105
+            1673 strings with 23663 characters,
+and the built_in function-call counts, 24908 in all, are:
+= -- 3080
+> -- 854
 < -- 0
-+ -- 382
-- -- 367
-* -- 2382
-:= -- 2978
-add.period$ -- 130
-call.type$ -- 25
-change.case$ -- 213
-chr.to.int$ -- 25
-cite$ -- 34
-duplicate$ -- 2836
-empty$ -- 1990
-format.name$ -- 463
-if$ -- 7547
++ -- 295
+- -- 281
+* -- 1881
+:= -- 2349
+add.period$ -- 104
+call.type$ -- 20
+change.case$ -- 167
+chr.to.int$ -- 20
+cite$ -- 24
+duplicate$ -- 2233
+empty$ -- 1567
+format.name$ -- 357
+if$ -- 6046
 int.to.chr$ -- 2
 int.to.str$ -- 1
-missing$ -- 113
-newline$ -- 260
-num.names$ -- 175
-pop$ -- 1132
+missing$ -- 88
+newline$ -- 217
+num.names$ -- 140
+pop$ -- 864
 preamble$ -- 1
-purify$ -- 413
+purify$ -- 327
 quote$ -- 0
-skip$ -- 1028
+skip$ -- 806
 stack$ -- 0
-substring$ -- 2321
-swap$ -- 293
+substring$ -- 1875
+swap$ -- 235
 text.length$ -- 0
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 652
-warning$ -- 9
-while$ -- 140
+type$ -- 502
+warning$ -- 4
+while$ -- 112
 width$ -- 0
-write$ -- 560
-(There were 9 warnings)
+write$ -- 456
+(There were 4 warnings)

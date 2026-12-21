@@ -2,7 +2,7 @@
 %%% Do NOT edit. File created by BibTeX with style
 %%% ACM-Reference-Format-Journals [18-Jan-2012].
 
-\begin{thebibliography}{5}
+\begin{thebibliography}{7}
 
 %%% ====================================================================
 %%% NOTE TO THE USER: you can override these defaults by providing
@@ -79,6 +79,24 @@
 \href{https://doi.org/10.52202/079017-1404}{doi:\nolinkurl{10.52202/079017-1404}}
 
 
+\bibitem[Lv et~al\mbox{.}(2021)]%
+        {lv2021hgb}
+\bibfield{author}{\bibinfo{person}{Qingsong Lv}, \bibinfo{person}{Ming Ding},
+  \bibinfo{person}{Qiang Liu}, \bibinfo{person}{Yuxiang Chen},
+  \bibinfo{person}{Wenzheng Feng}, \bibinfo{person}{Siming He},
+  \bibinfo{person}{Chang Zhou}, \bibinfo{person}{Jianguo Jiang},
+  \bibinfo{person}{Yuxiao Dong}, {and} \bibinfo{person}{Jie Tang}.}
+  \bibinfo{year}{2021}\natexlab{}.
+\newblock \showarticletitle{Are We Really Making Much Progress? {R}evisiting,
+  Benchmarking, and Refining Heterogeneous Graph Neural Networks}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 27th ACM SIGKDD Conference on
+  Knowledge Discovery and Data Mining (KDD)}}. \bibinfo{publisher}{Association
+  for Computing Machinery}, \bibinfo{address}{New York, NY, USA},
+  \bibinfo{pages}{1150--1160}.
+\newblock
+\href{https://doi.org/10.1145/3447548.3467350}{doi:\nolinkurl{10.1145/3447548.3467350}}
+
+
 \bibitem[McAuley et~al\mbox{.}(2015)]%
         {mcauley2015image}
 \bibfield{author}{\bibinfo{person}{Julian McAuley},
@@ -91,6 +109,24 @@
   Machinery}, \bibinfo{address}{New York, NY, USA}, \bibinfo{pages}{43--52}.
 \newblock
 \href{https://doi.org/10.1145/2766462.2767755}{doi:\nolinkurl{10.1145/2766462.2767755}}
+
+
+\bibitem[Veli\v{c}kovi\'{c} et~al\mbox{.}(2018)]%
+        {velickovic2018graph}
+\bibfield{author}{\bibinfo{person}{Petar Veli\v{c}kovi\'{c}},
+  \bibinfo{person}{Guillem Cucurull}, \bibinfo{person}{Arantxa Casanova},
+  \bibinfo{person}{Adriana Romero}, \bibinfo{person}{Pietro Li\`{o}}, {and}
+  \bibinfo{person}{Yoshua Bengio}.} \bibinfo{year}{2018}\natexlab{}.
+\newblock \showarticletitle{Graph Attention Networks}. In
+  \bibinfo{booktitle}{\emph{International Conference on Learning
+  Representations (ICLR)}}. \bibinfo{publisher}{OpenReview.net}.
+\newblock
+\urldef\tempurl%
+\url{https://openreview.net/forum?id=rJXMpikCZ}
+\showURL{%
+\tempurl}
+\newblock
+\shownote{arXiv:1710.10903}.
 
 
 \bibitem[Wang et~al\mbox{.}(2019)]%

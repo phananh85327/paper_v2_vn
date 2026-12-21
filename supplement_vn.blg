@@ -15,45 +15,47 @@ Reallocated global_strs (elt_size=200001) to 20 items from 10.
 Reallocated glb_str_end (elt_size=4) to 20 items from 10.
 Reallocated singl_function (elt_size=4) to 100 items from 50.
 Warning--page numbers missing in both pages and numpages fields in li2024longrange
-You've used 5 entries,
+Warning--empty address in velickovic2018graph
+Warning--page numbers missing in both pages and numpages fields in velickovic2018graph
+You've used 7 entries,
             6335 wiz_defined-function locations,
-            1570 strings with 19925 characters,
-and the built_in function-call counts, 6244 in all, are:
-= -- 680
-> -- 203
+            1585 strings with 20632 characters,
+and the built_in function-call counts, 9058 in all, are:
+= -- 958
+> -- 345
 < -- 0
-+ -- 69
-- -- 68
-* -- 470
-:= -- 598
-add.period$ -- 25
-call.type$ -- 5
-change.case$ -- 40
-chr.to.int$ -- 5
-cite$ -- 6
-duplicate$ -- 588
-empty$ -- 412
-format.name$ -- 88
-if$ -- 1454
++ -- 119
+- -- 116
+* -- 716
+:= -- 892
+add.period$ -- 36
+call.type$ -- 7
+change.case$ -- 64
+chr.to.int$ -- 7
+cite$ -- 10
+duplicate$ -- 830
+empty$ -- 582
+format.name$ -- 144
+if$ -- 2096
 int.to.chr$ -- 2
 int.to.str$ -- 1
-missing$ -- 24
-newline$ -- 84
-num.names$ -- 35
-pop$ -- 234
+missing$ -- 34
+newline$ -- 105
+num.names$ -- 49
+pop$ -- 348
 preamble$ -- 1
-purify$ -- 80
+purify$ -- 120
 quote$ -- 0
-skip$ -- 215
+skip$ -- 303
 stack$ -- 0
-substring$ -- 481
-swap$ -- 62
+substring$ -- 658
+swap$ -- 85
 text.length$ -- 0
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 136
-warning$ -- 1
-while$ -- 31
+type$ -- 196
+warning$ -- 3
+while$ -- 40
 width$ -- 0
-write$ -- 146
-(There was 1 warning)
+write$ -- 191
+(There were 3 warnings)
