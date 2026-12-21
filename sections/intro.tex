@@ -1,7 +1,8 @@
 % sections/intro.tex -- Section 1 (paper_v2_vn, translated in L4 from paper_v2's
 % sections/intro.tex; terms as in glossary_vn.tex). Rewritten on 20 December 2026 for the 12-set
 % design (no random sets, popularity model or GAT in the main text). Every number is \val{} from
-% numbers.tex or numbers_v3.tex.
+% numbers.tex or numbers_v3.tex. 21 December 2026: the comparison of the 12 sets is in Hit@10 scores (the
+% mean of the sets of each side). The mean rank of each side (an average of places) is gone.
 \section{Giới thiệu}
 \label{sec:intro}
 
@@ -40,13 +41,12 @@ HAN+LMSPS. Mỗi cách có \val{v3-nsets-man} tập. Mỗi tập được huấn
 đo chính là Hit@10 lấy mẫu, cố định từ trước, còn xếp hạng toàn bộ dùng để kiểm tra.
 
 Trên lược đồ này, câu trả lời tùy thuộc vào bối cảnh, vì kết quả của tìm kiếm khá gần với thiết kế
-thủ công. Khi xếp chung cả \val{v3-nsets} tập, HAN và HAN+LMSPS có cùng hạng trung bình theo độ đo
-đã cố định từ trước (\val{v3-han-hit-meanrank-man} và \val{v3-han-hit-meanrank-srch}) còn khi xếp
-hạng toàn bộ thì HAN+LMSPS đứng trên (\val{v3-han-fhit-meanrank-srch} so với
-\val{v3-han-fhit-meanrank-man}). Cách xếp chung này trộn lẫn số meta-path với cách chọn chúng: cả
-\val{v3-han-6-nsets} tập có sáu meta-path chiếm \val{v3-han-hit-top-six} vị trí đầu trong HAN, mà
-nhóm tìm được có ba tập như vậy còn nhóm thủ công chỉ có một. Vì vậy, chúng tôi cũng so sánh các tập
-cùng kích thước. Ở cùng kích thước, HAN+LMSPS kém HAN \val{v3-han-4-hit-relabs}\% với bốn meta-path
+thủ công. Tính trung bình trên các tập của mỗi bên, HAN và HAN+LMSPS gần bằng nhau theo độ đo đã cố
+định từ trước (\val{v3-han-hit-mean-man} và \val{v3-han-hit-mean-srch}) còn khi xếp hạng toàn bộ thì
+HAN+LMSPS cao hơn (\val{v3-han-fhit-mean-srch} so với \val{v3-han-fhit-mean-man}). Các trung bình này
+trộn lẫn số meta-path với cách chọn chúng: cả \val{v3-han-6-nsets} tập có sáu meta-path đều cao hơn
+mọi tập còn lại trong HAN, mà nhóm tìm được có ba tập như vậy còn nhóm thủ công chỉ có một. Vì vậy,
+chúng tôi so sánh các tập cùng kích thước. Ở cùng kích thước, HAN+LMSPS kém HAN \val{v3-han-4-hit-relabs}\% với bốn meta-path
 và \val{v3-han-6-hit-relabs}\% với sáu meta-path theo độ đo đã cố định từ trước. Tập thủ công cao
 hơn trong cả \val{v3-han-same-hit-pairs} cặp tập cùng kích thước, \val{v3-han-same-hit-sig-man} cặp
 với $p < 0,05$. Trên metapath2vec, khoảng cách là \val{v3-mtv-4-hit-relabs}\% và

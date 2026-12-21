@@ -4,8 +4,9 @@
 % times. Every number is \val{} from numbers.tex or numbers_v3.tex. Table: tables/t3_sets.tex (T3).
 % 20 December 2026 (12-set design): six manual sets against six LMSPS sets, three seeds for every set.
 % The random sets, M1, M4 and the popularity model left the paper and the GAT settings went to the
-% supplement. The two views of the results (overall ranking, same size) are set out under Seed và
-% thống kê.
+% supplement. 21 December 2026: Seed và thống kê sets out one comparison of the 12 sets by their Hit@10
+% scores, the mean of each group and the same-size pairs as part of it. The mean rank of each group (an
+% average of places) and the "two views" are gone.
 \section{Thiết lập thực nghiệm}
 \label{sec:setup}
 
@@ -64,12 +65,12 @@ luyện. Mỗi tập được huấn luyện trên mỗi mô hình với các se
 cáo trung bình cùng độ lệch chuẩn qua các seed. Seed 2 và 3 của \val{v3-later-sets}
 tập được chạy sau khi đã có kết quả seed~1, với cùng mã nguồn và cấu hình. Qua các seed, Hit@10 thử
 nghiệm của HAN dao động nhiều nhất \val{v3-han-hit-sd-max} (độ lệch chuẩn, trung vị
-\val{v3-han-hit-sd-med}). Chúng tôi xem kết quả theo hai cách. \emph{Xếp hạng chung} xếp cả
-\val{v3-nsets} tập theo trung bình của chúng và so sánh hạng trung bình của hai nhóm. \emph{So sánh
-cùng kích thước} đặt mỗi tập tìm được cạnh mỗi tập thủ công có cùng số meta-path:
-\val{v3-han-4-hit-pairs} cặp với $M = 4$ (M5, M7 và M8 so với \code{a1}, \code{a2} và \code{c}) và
-\val{v3-han-6-hit-pairs} cặp với $M = 6$ (M6 so với ba tập tìm được). Cách thứ hai công bằng hơn
-vì nó không phụ thuộc vào việc mỗi nhóm có những kích thước nào. Mỗi cặp được
+\val{v3-han-hit-sd-med}). Chúng tôi so sánh cả \val{v3-nsets} tập theo trung bình của chúng. Trung
+bình của mỗi nhóm phụ thuộc vào việc nhóm đó có những kích thước nào: nhóm thủ công có M2 và M3 với
+\val{v3-size-min} meta-path còn nhóm tìm được có ba tập $M = 6$. Vì vậy, phép so sánh còn đặt mỗi
+tập tìm được cạnh mỗi tập thủ công có cùng số meta-path: \val{v3-han-4-hit-pairs} cặp với $M = 4$
+(M5, M7 và M8 so với \code{a1}, \code{a2} và \code{c}) và \val{v3-han-6-hit-pairs} cặp với $M = 6$
+(M6 so với ba tập tìm được). Mỗi cặp được
 so sánh bằng kiểm định $t$ hai phía của Welch trên ba seed của mỗi bên
 \citep{welch1947generalization}. Với chỉ ba seed mỗi bên, kiểm định này khó phát hiện các chênh lệch
 nhỏ. Chỉ Hit@10 lấy mẫu được cố định từ trước. Các độ đo khác và giá trị $p$ của chúng chỉ mang tính

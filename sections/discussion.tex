@@ -6,17 +6,18 @@
 % path closes the gap). 20 December 2026 (12-set design): the conclusion follows the same-size
 % comparison with three seeds for every set. The random-control argument, the GAT and user-representation
 % claim and the random-set test in the lesson are gone. The limitations add the two search sizes, the
-% 12-set comparison set after the seed-1 results (with the comparison fixed in advance, a1 against M5
-% and M6, pointing the same way) and the meta-path-only scope. Every number is \val{} from numbers.tex
-% or numbers_v3.tex.
+% 12-set comparison set after the seed-1 results and the meta-path-only scope. 21 December 2026: the
+% first paragraph gives the comparison of the 12 sets in Hit@10 terms (no mean rank), and the sentence
+% on the comparison fixed in advance (a1 against M5 and M6) left the limitations, as the paper now has
+% one comparison only. Every number is \val{} from numbers.tex or numbers_v3.tex.
 \section{Kết luận}
 \label{sec:conclusion}
 
 Trên một phiên bản Amazon-Meta đã làm sạch với ba kiểu nút và \val{search-cands} meta-path ứng
 viên, kết quả của tìm kiếm meta-path tự động khá gần với thiết kế thủ công cho gợi ý sản phẩm dựa
-trên HAN. Xếp chung cả \val{v3-nsets} tập, hai cách có cùng hạng trung bình theo độ đo đã cố định từ
-trước và các tập tìm được đứng trên khi xếp hạng toàn bộ. Tuy nhiên, cách xếp chung này có lợi cho
-các tập tìm được vì nhóm này có nhiều tập sáu meta-path hơn, loại tập mà HAN xếp cao nhất. Ở cùng
+trên HAN. Tính trung bình trên các tập của mỗi bên, hai cách gần bằng nhau theo độ đo đã cố định từ
+trước và các tập tìm được cao hơn khi xếp hạng toàn bộ. Tuy nhiên, các trung bình này có lợi cho các
+tập tìm được vì nhóm này có nhiều tập sáu meta-path hơn, loại tập có Hit@10 cao nhất trong HAN. Ở cùng
 kích thước tập, các tập mà một phép tìm kiếm gồm \val{search-runs-total} lần chạy chọn ra kém các tập thủ công \val{v3-han-4-hit-relabs}--\val{v3-han-6-hit-relabs}\% theo độ đo đã cố
 định từ trước, với \val{v3-han-same-hit-sig-man} trên \val{v3-han-same-hit-pairs} cặp có $p < 0,05$.
 Khi xếp hạng toàn bộ, chúng nhỉnh hơn với bốn meta-path và ngang bằng với sáu meta-path. Với sáu
@@ -43,10 +44,8 @@ hình học từ các tương tác về sau và có thể làm thay đổi thứ
 công, trong một phép kiểm tra chỉ dùng một seed (Mục~\ref{sec:res-sensitivity}). Tìm kiếm chỉ được
 chạy ở hai kích thước tập, nên phép so sánh cùng kích thước chỉ có $M = 4$ và $M = 6$ meta-path. Các
 tập và độ đo chính được cố định từ trước, nhưng phép so sánh giữa \val{v3-nsets} tập được đặt ra sau
-khi đã có kết quả seed~1 của mọi tập. Phép so sánh đã đặt từ trước giữa \code{a1} với M5 và M6 cho kết
-quả cùng chiều (\val{han-4-hit-pt} và \val{han-6-hit-pt}). Bài báo chỉ so sánh các mô hình dùng
-meta-path. Phép tìm kiếm của chúng
-tôi nhỏ hơn so với bài báo gốc vì được định cỡ cho một GPU. Các lần chạy của nó đồng thuận hơn mức
+khi đã có kết quả seed~1 của mọi tập. Bài báo chỉ so sánh các mô hình dùng meta-path. Phép tìm kiếm
+của chúng tôi nhỏ hơn so với bài báo gốc vì được định cỡ cho một GPU. Các lần chạy của nó đồng thuận hơn mức
 ngẫu nhiên, nhưng một phép tìm kiếm lớn hơn có thể chọn khác. Các tập thủ công được thiết kế theo các
 nguyên tắc nêu rõ chứ không phải bởi một chuyên gia về lĩnh vực này, nên một chuyên gia có thể chọn
 những tập khác. Việc huấn luyện HAN chưa hội tụ hẳn: BPR xác thực còn cải thiện tới

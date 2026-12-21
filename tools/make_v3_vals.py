@@ -14,9 +14,10 @@ the helpers of <lmsps>/paper/make_numbers.py without changing that file. It writ
 --selftest first recomputes values of numbers.tex over all 24 sets with the old definitions (seed 1, the
 original 32 HAN runs) and stops if one differs, so the code the new values come from is checked first.
 
-Conventions: "mean" and "sd" are over the three seeds; ranks and places are 1 for the highest Hit@10 (or
-the lowest validation BPR); ranks are computed on the means as printed (3 decimals for sampled metrics, 4
-for full ranking), equal printed means share the average rank. "wins-man" counts the (manual, LMSPS)
+Conventions: "mean" and "sd" are over the three seeds; places are 1 for the highest Hit@10. The sets are
+compared by their scores: since 21 December 2026 no value here is an average of places (the mean rank of
+each group is gone). Means are compared as printed (3 decimals for sampled metrics, 4 for full
+ranking) where a count of pairs depends on it. "wins-man" counts the (manual, LMSPS)
 pairs in which the manual set is higher, a tie counting one half (the Mann-Whitney U count); "sig" counts
 the pairs whose two-sided Welch test over the 3 + 3 seeds gives p < 0.05. The path weights, the
 product-group check and the warm-up check stay at seed 1, the only seed their records exist for (the
@@ -134,20 +135,6 @@ class Data:
 # ------------------------------------------------------------------------------------------------
 # helpers
 # ------------------------------------------------------------------------------------------------
-def avg_ranks(vals):
-    """1 = highest; equal values share the average rank."""
-    order = sorted(vals, key=lambda k: -vals[k])
-    out, i = {}, 0
-    while i < len(order):
-        j = i
-        while j + 1 < len(order) and vals[order[j + 1]] == vals[order[i]]:
-            j += 1
-        for q in range(i, j + 1):
-            out[order[q]] = (i + j) / 2 + 1
-        i = j + 1
-    return out
-
-
 def rank_text(r):
     return f'{r:.0f}' if r == int(r) else f'{r:.1f}'
 
@@ -343,15 +330,12 @@ def compute(D, figdir):
             put(f'v3-{m}-{key}-sd-max', M.f(max(sds[(m, key)]), dg), 'largest seed SD over the 12 sets')
             put(f'v3-{m}-{key}-sd-med', M.f(st.median(sds[(m, key)]), dg), 'median seed SD over the 12 sets')
 
-    section('Overall ranking of the 12 sets by the 3-seed mean (printed precision, ties share the average rank)')
+    section('All 12 sets compared by the 3-seed mean: the mean of each group, top and bottom')
+    # 21 December 2026: the paper compares the sets by their Hit@10 scores only. The mean rank of each
+    # group (an average of places) is gone from the paper and from this file.
     for m, model in tags:
         for key, col, dg in METRICS:
             vals = {a: round(D.mean(model, a, col), dg) for a in KEEP}
-            rk = avg_ranks(vals)
-            for a in KEEP:
-                put(f'v3-{m}-{S(a)}-{key}-rank', rank_text(rk[a]))
-            put(f'v3-{m}-{key}-meanrank-man', M.f(st.mean(rk[a] for a in MAN), 1), 'mean rank of the manual sets')
-            put(f'v3-{m}-{key}-meanrank-srch', M.f(st.mean(rk[a] for a in SRCH), 1), 'mean rank of the LMSPS sets')
             w, npairs = wins([vals[a] for a in MAN], [vals[a] for a in SRCH])
             put(f'v3-{m}-all-{key}-wins-man', rank_text(w), f'of {npairs} (manual, LMSPS) pairs, all sizes')
             top = sorted(KEEP, key=lambda a: -vals[a])
@@ -368,6 +352,21 @@ def compute(D, figdir):
             for g, sub in (('man', MAN), ('srch', SRCH)):
                 put(f'v3-{m}-{key}-mean-{g}', M.f(st.mean(D.mean(model, a, col) for a in sub), dg),
                     'mean of the six sets of the group')
+            mm = st.mean(D.mean(model, a, col) for a in MAN)
+            sm = st.mean(D.mean(model, a, col) for a in SRCH)
+            put(f'v3-{m}-{key}-all-rel', M.sg(100 * (sm - mm) / mm, 1),
+                'mean of the six LMSPS sets against the mean of the six manual sets, %')
+            put(f'v3-{m}-{key}-all-relabs', M.f(abs(100 * (sm - mm) / mm), 1))
+    # Section 7.1 says these in Hit@10 terms: M2 and M3 (3 paths) are below every other manual set on HAN
+    # sampled Hit@10, and they are the two lowest of the 12 on HAN full-ranking Hit@10.
+    m2m3 = ('amazon_lp_manual_2', 'amazon_lp_manual_3')
+    assert max(D.mean('HAN', a, 'hit10') for a in m2m3) < min(D.mean('HAN', a, 'hit10') for a in MAN
+                                                             if a not in m2m3), 'Section 7.1: M2, M3 lowest manual'
+    assert set(sorted(KEEP, key=lambda a: D.mean('HAN', a, 'hit10_full'))[:2]) == set(m2m3), \
+        'Section 7.1: M2 and M3 are the two lowest of the 12 on HAN full-ranking Hit@10'
+    t4 = sorted(KEEP, key=lambda a: -D.mean('HAN', a, 'hit10'))
+    assert [S(a) for a in t4] == ['m6', 'f6a1', 'f6a2', 'f6c', 'm5', 'm8', 'm7', 'f4c', 'm3', 'f4a2', 'm2', 'f4a1'], \
+        'tables/t4_main.tex lists the 12 sets in this order: HAN sampled Hit@10, unrounded 3-seed mean'
 
     section('GAT (supplement): its 3-seed mean against the best 3-seed mean of the 12 sets in either model')
     gat_rows = D.by[('GAT', '-')]
@@ -433,6 +432,17 @@ def compute(D, figdir):
             put(f'v3-{m}-same-{key}-sig-srch', M.n(tot['sigs']), 'pairs where the LMSPS set is higher with p < 0.05')
             put(f'v3-{m}-same-{key}-hi-man', M.n(tot['him']), 'pairs where the manual set is higher (printed precision)')
             put(f'v3-{m}-same-{key}-hi-srch', M.n(tot['his']), 'pairs where the LMSPS set is higher; the rest tie')
+    # Section 7.1 in Hit@10 terms (HAN): with 4 paths the best LMSPS set is below the worst manual set on
+    # sampled Hit@10 (printed precision), with 6 paths M6 is above all three LMSPS sets, and on full
+    # ranking a1 is the lowest of the six 4-path sets.
+    hit = lambda a, col: D.mean('HAN', a, col)
+    four_m, four_s = [a for a in MAN if size(a) == 4], [a for a in SRCH if size(a) == 4]
+    assert round(max(hit(a, 'hit10') for a in four_s), 3) < round(min(hit(a, 'hit10') for a in four_m), 3), \
+        'Section 7.1: with 4 paths the best LMSPS set is below the worst manual set (HAN, sampled)'
+    assert all(hit('amazon_lp_manual_6', 'hit10') > hit(a, 'hit10') for a in SRCH if size(a) == 6)
+    assert min(four_m + four_s, key=lambda a: hit(a, 'hit10_full')) == 'amazon_lp_v3_f4_a1', \
+        'Section 7.1: a1 is the lowest of the six 4-path sets on HAN full ranking'
+    assert round(hit('amazon_lp_v3_f4_a1', 'hit10_full'), 4) < round(min(hit(a, 'hit10_full') for a in four_m), 4)
 
     section('Spread over each size and the validation picks (3-seed means)')
     for m, model in tags:
@@ -555,9 +565,6 @@ def compute(D, figdir):
         put(f'v3-wu5-{ns}-pos', places(order, srch, M), f'places of the LMSPS sets among the {len(order)}')
         w, npairs = wins([round(D.w5[a]['hit10'], 3) for a in man], [round(D.w5[a]['hit10'], 3) for a in srch])
         put(f'v3-wu5-{ns}-wins-man', rank_text(w), f'of {npairs} pairs')
-    rk = avg_ranks({a: round(D.w5[a]['hit10'], 3) for a in KEEP})
-    put('v3-wu5-meanrank-man', M.f(st.mean(rk[a] for a in MAN), 1))
-    put('v3-wu5-meanrank-srch', M.f(st.mean(rk[a] for a in SRCH), 1))
 
     section('Training and cost of the reported runs (logs)')
     hanlogs, m2vlogs = run_logs(D, 'han', KEEP), run_logs(D, 'm2v', KEEP)

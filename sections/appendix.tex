@@ -9,7 +9,8 @@
 % numbers_check.tex or numbers_v3.tex. 20 December 2026 (12-set design): Section E is the settings,
 % GAT (moved from the paper's method) and the two manual sets left out (M1, M4, with their seed-1
 % results); Section F reports the 12 sets with three seeds; Section G says how the extra seeds were
-% run; the random draws and the popularity model are gone.
+% run; the random draws and the popularity model are gone. 21 December 2026: E and F speak of Hit@10
+% scores, not ranks (the paper no longer gives the mean rank of each group).
 \section{Tổng quan nghiên cứu}
 \label{app:overview}
 
@@ -128,8 +129,8 @@ hẹp bằng cách bỏ hai tập này. Chúng chỉ được chạy với seed~
 \val{han-m1-hit-s1} với M1 và \val{han-m4-hit-s1} với M4, so với khoảng
 \val{v3-han-hit-min}--\val{v3-han-hit-max} của \val{v3-nsets} tập (trung bình ba seed).
 metapath2vec đạt \val{mtv-m1-hit-s1} với M1 và chỉ \val{mtv-m4-hit-s1} với M4. Vì vậy, đưa hai tập
-này vào xếp hạng chung sẽ làm hạng trung bình của nhóm thủ công trong HAN kém đi. Phép so sánh cùng
-kích thước không dùng chúng.
+này vào so sánh sẽ làm trung bình Hit@10 của nhóm thủ công thấp đi trong cả hai mô hình. Phép so sánh
+cùng kích thước không dùng chúng.
 
 \input{tables/t8_settings}
 
@@ -137,8 +138,7 @@ kích thước không dùng chúng.
 \label{app:full}
 
 Bảng~\ref{tab:full-han} và~\ref{tab:full-mtv} nêu mọi độ đo cho cả \val{v3-nsets} tập meta-path,
-trung bình qua \val{v3-seeds} seed. Bảng~\ref*{P-tab:main} nêu độ lệch chuẩn và thứ hạng của
-Hit@10. Bảng~\ref{tab:groups} nêu Hit@10 theo số cạnh huấn luyện của người dùng. Phần còn lại của
+trung bình qua \val{v3-seeds} seed. Bảng~\ref*{P-tab:main} nêu độ lệch chuẩn của Hit@10. Bảng~\ref{tab:groups} nêu Hit@10 theo số cạnh huấn luyện của người dùng. Phần còn lại của
 mục này nêu những kết quả mà Mục~\ref*{P-sec:results} không trình bày.
 
 \paragraph{Nhóm người dùng.} Trong HAN, trung bình của các tập tìm được thấp hơn của các tập thủ

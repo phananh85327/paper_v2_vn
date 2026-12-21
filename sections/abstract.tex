@@ -1,8 +1,10 @@
 % sections/abstract.tex -- the abstract (paper_v2_vn). Rewritten on 20 December 2026 for the 12-set
 % design: six manual sets against six LMSPS sets, three seeds each, named HAN / HAN+LMSPS and
 % metapath2vec / metapath2vec+LMSPS; no random sets, popularity model or GAT in the main text.
-% Terms as in glossary_vn.tex. Every number is \val{} from numbers.tex or numbers_v3.tex. The overall
-% ranking of the 12 sets comes first, then the same-size result that explains it (the user's choice).
+% Terms as in glossary_vn.tex. Every number is \val{} from numbers.tex or numbers_v3.tex. The comparison
+% of the 12 sets comes first, then the same-size result that explains it (the user's choice).
+% 21 December 2026: the comparison is in Hit@10 scores (the mean of the sets of each side). The mean
+% rank of each side (an average of places) is gone.
 HAN và các mô hình tương tự khai thác đồ thị không đồng nhất thông qua các meta-path, vốn thường
 được chọn thủ công. Các meta-path do phương pháp tìm kiếm LMSPS tìm được đã giúp HAN phân loại nút
 tốt hơn, nhưng việc tìm kiếm như vậy có đáng với chi phí trong bài toán gợi ý hay không thì chưa
@@ -10,12 +12,12 @@ tốt hơn, nhưng việc tìm kiếm như vậy có đáng với chi phí trong
 công, vốn được cố định từ trước, với HAN+LMSPS và metapath2vec+\allowbreak LMSPS dùng các tập do LMSPS chọn từ
 cùng \val{search-cands} ứng viên. LMSPS được điều chỉnh cho bài toán dự đoán liên kết và kết quả của
 nó được tổng hợp từ \val{search-runs} lần chạy cho mỗi kích thước tập. Mỗi bên có
-\val{v3-nsets-man} tập và mỗi tập được huấn luyện với \val{v3-seeds} seed. Khi xếp chung cả
-\val{v3-nsets} tập, HAN và HAN+LMSPS có cùng hạng trung bình theo độ đo đã cố định từ trước
-(\val{v3-han-hit-meanrank-man} và \val{v3-han-hit-meanrank-srch}) còn khi xếp hạng toàn bộ thì
-HAN+LMSPS đứng trên (\val{v3-han-fhit-meanrank-srch} so với \val{v3-han-fhit-meanrank-man}). Tuy
-nhiên, cả \val{v3-han-6-nsets} tập có sáu meta-path chiếm \val{v3-han-hit-top-six} vị trí đầu trong
-HAN, mà nhóm tìm được có ba tập như vậy còn nhóm thủ công chỉ có một. So sánh trong cùng kích thước
+\val{v3-nsets-man} tập và mỗi tập được huấn luyện với \val{v3-seeds} seed. Độ đo chính là Hit@10
+lấy mẫu và được cố định từ trước. Tính trung bình trên các tập của mỗi bên, HAN và HAN+LMSPS gần
+bằng nhau theo độ đo này (\val{v3-han-hit-mean-man} và \val{v3-han-hit-mean-srch}) còn khi xếp hạng
+toàn bộ thì HAN+LMSPS cao hơn (\val{v3-han-fhit-mean-srch} so với \val{v3-han-fhit-mean-man}). Tuy
+nhiên, cả \val{v3-han-6-nsets} tập có sáu meta-path đều cao hơn mọi tập còn lại trong HAN, mà nhóm
+tìm được có ba tập như vậy còn nhóm thủ công chỉ có một. So sánh trong cùng kích thước
 tập cho thấy HAN+LMSPS kém HAN \val{v3-han-4-hit-relabs}\% với bốn meta-path và
 \val{v3-han-6-hit-relabs}\% với sáu meta-path theo độ đo đã cố định từ trước. Tập thủ công cao hơn
 trong cả \val{v3-han-same-hit-pairs} cặp tập cùng kích thước, \val{v3-han-same-hit-sig-man} cặp với

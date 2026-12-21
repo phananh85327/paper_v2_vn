@@ -377,14 +377,20 @@ builds both).
         Out of the paper: the random draws, the popularity model, M1 and M4 (described in the
         supplementary document with their seed-1 results) and the claim on the search's preference
         (no clear relation with three seeds). The configurations are called HAN and HAN+LMSPS,
-        metapath2vec and metapath2vec+LMSPS (Section~5.3). As chosen on 21 December, the abstract, the
-        introduction, the conclusion and Section~7.1 give the overall ranking of the 12 sets first
-        (in HAN a tie on the metric fixed in advance, LMSPS ahead on full ranking) and then the
-        same-size comparison that explains it (manual higher in 12 of 12 pairs, 10 with $p < 0{,}05$).
+        metapath2vec and metapath2vec+LMSPS (Section~5.3). The paper has one comparison of the 12 sets,
+        by their Hit@10 scores: Table~3 lists the sets sorted by HAN sampled Hit@10, and the
+        abstract, the introduction, the conclusion and Section~7.1 give the mean of each group first
+        (in HAN close on the metric fixed in advance, LMSPS ahead on full ranking) and then the
+        same-size pairs, part of the same comparison, that explain it (manual higher in 12 of 12
+        pairs, 10 with $p < 0{,}05$). Corrected on 21 December: a first version gave the mean rank of
+        each group (an average of places), which the supervisor had not asked for. The supervisor
+        asked for one comparison instead of the comparison of \code{a1} with M5 and M6 next to the
+        full one, still in Hit@10 scores.
         GAT is one sentence in Section~7.5. Its description, settings and results are in the
         supplementary document. New limitations: two search sizes, the 12-set comparison chosen after
-        the seed-1 results (the comparison fixed in advance, \code{a1} against M5 and M6, points the
-        same way) and only models that use meta-paths. Unlike N31's
+        the seed-1 results and only models that use meta-paths. The sentence that the comparison fixed
+        in advance (\code{a1} against M5 and M6) points the same way was removed on 21 December, as
+        the paper has one comparison only. Unlike N31's
         supplementary document, the paper now refers to it, in three places: the footnote on M1 and
         M4, GAT in Section~7.5 and the code statement, since the supplementary document will be
         available to readers (decided on 21 December). The numbers come from
