@@ -127,8 +127,8 @@ Các embedding người dùng chiếm \val{han-user-params}~triệu trong số
 \val{v3-han-params-min}--\val{v3-han-params-max}~triệu tham số của HAN. \emph{Trọng số meta-path:} tầng
 chú ý của mọi meta-path bắt đầu từ cùng trọng số, còn $\beta$ được giữ bằng nhau trong
 \val{han-set-beta-warmup} epoch đầu. Nếu các tầng chú ý được khởi tạo ngẫu nhiên khác nhau cho từng meta-path, trọng số mà HAN gán cho
-một meta-path sẽ phụ thuộc vào vị trí của nó trong danh sách meta-path. Không có giai đoạn khởi động, một meta-path đã chiếm toàn bộ
-trọng số chỉ sau vài epoch.
+một meta-path sẽ phụ thuộc vào vị trí của nó trong danh sách meta-path. Nếu không có giai đoạn khởi động (warm-up)
+này, một meta-path sẽ chiếm toàn bộ trọng số chỉ sau vài epoch.
 
 \paragraph{metapath2vec.} metapath2vec \citep{dong2017metapath2vec} học embedding của nút, không
 dùng đặc trưng, bằng một mô hình skip-gram trên các bước đi ngẫu nhiên theo một meta-path.
