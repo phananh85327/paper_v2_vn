@@ -1,0 +1,18 @@
+% numbers_trim.tex -- \valt{key}: the value of \val{key} without trailing zeros after the decimal comma
+% (0,010 -> 0,01; 73,0 -> 73; \ensuremath{-3,0} -> \ensuremath{-3}; 0,000 -> 0). Numbers without a
+% decimal comma (548.552) are left alone. For numbers in running text and captions (21 December 2026).
+% Table cells keep \val, so that numbers compared in a column or a pair keep the same decimals. The
+% numbers files are not changed. Needs LuaLaTeX, which the paper uses anyway. Input it after the
+% numbers files.
+\RequirePackage{luacode}
+\begin{luacode*}
+function valtrim(s)
+  s = s:gsub(",([0-9]-[1-9])0+(}?)$", ",%1%2")
+  s = s:gsub(",0+(}?)$", "%1")
+  return s
+end
+\end{luacode*}
+\makeatletter
+\DeclareRobustCommand{\valt}[1]{\@ifundefined{val@#1}{\val{#1}}%
+  {\directlua{tex.sprint(valtrim(token.get_macro("val@#1")))}}}
+\makeatother

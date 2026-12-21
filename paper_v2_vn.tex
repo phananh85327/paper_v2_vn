@@ -22,6 +22,19 @@
 \makeatletter
 \@ACM@balancefalse   % no column balancing: acmart's \balance would come in the second column
 \makeatother         % of the last page and only warn that it cannot balance there
+% No running heads. acmart prints the short title on odd pages and the authors on even pages, as in
+% ACM proceedings. This draft is not at an ACM venue, so the header stays empty (21 December 2026).
+% The footer keeps acmart's page number rule, which prints nothing in sigconf. acmart defines its
+% page style at \begin{document}, so this runs then too, after acmart's own definition.
+\makeatletter
+\AtBeginDocument{%
+  \fancypagestyle{standardpagestyle}{%
+    \fancyhf{}%
+    \renewcommand{\headrulewidth}{\z@}%
+    \renewcommand{\footrulewidth}{\z@}%
+    \fancyfoot[C]{\if@ACM@printfolios\footnotesize\thepage\fi}}%
+  \pagestyle{standardpagestyle}}
+\makeatother
 \raggedbottom
 
 % Vietnamese is the main language: babel's captions (Hình, Bảng, Phụ lục) and line breaking.
@@ -66,10 +79,10 @@
 % Wide tables and figures span both columns.
 \newenvironment{widetable}[1][tbp]{\begin{table*}[#1]}{\end{table*}}
 \newenvironment{widefigure}[1][tbp]{\begin{figure*}[#1]}{\end{figure*}}
-% Figure colours, as in paper_v2: searched sets blue, manual orange, random draws aqua.
+% Figure colours, as in paper_v2: searched sets blue, manual orange, dense category paths aqua (cCat).
 \definecolor{cSearch}{HTML}{2A78D6}
 \definecolor{cManual}{HTML}{EB6834}
-\definecolor{cRandom}{HTML}{1BAF7A}
+\definecolor{cCat}{HTML}{1BAF7A}
 \definecolor{cOther}{HTML}{7C7B76}
 % Every number of the paper: \val{key}, from numbers.tex (Vietnamese number format, N4).
 \input{numbers}
@@ -77,10 +90,15 @@
 % numbers_check.tex, made in this folder by
 % python tools/make_check_vals.py --han ../han-improve --lmsps ../LMSPS --lang vi
 \input{numbers_check}
+% The 12-set design of 20 December 2026 (six manual sets against six LMSPS sets, three seeds each):
+% \val{v3-...} from numbers_v3.tex, made in this folder by
+% python tools/make_v3_vals.py --lmsps ../LMSPS --han ../han-improve --lang vi --selftest
+\input{numbers_v3}
+\input{numbers_trim}% \valt{key}: the value without trailing zeros, for running text
 
 % The break keeps "có ... không" on one line; the running head has the title in one piece.
 \title[Đánh giá chi phí và hiệu quả của việc tìm kiếm meta-path cho gợi ý sản phẩm dựa trên HAN]{Đánh giá chi phí và hiệu quả của việc tìm kiếm meta-path\texorpdfstring{\\}{ } cho gợi ý sản phẩm dựa trên HAN}
-\subtitle{Nghiên cứu có kiểm soát về LMSPS trên Amazon-Meta}
+\subtitle{Nghiên cứu có kiểm soát về LMSPS trên tập dữ liệu Amazon-Meta}
 \author{Phan Hoàng Tuấn Anh}
 \email{phananh85327@gmail.com}
 \affiliation{%

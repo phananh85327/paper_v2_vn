@@ -1,0 +1,10 @@
+% searched sets of the 12-set design: HAN test Hit@10, mean and SD over 3 seeds, sampled and
+% full ranking; x = the set's slot on the axis of figures/f3_sets.tex (M2 M3 | M5 M7 M8 a1 a2 c |
+% M6 a1 a2 c)
+x hit hitsd fhit fhitsd set
+6.6 0.6348 0.0028 0.0207 0.0005 f4a1
+7.6 0.6452 0.0053 0.0221 0.0011 f4a2
+8.6 0.6567 0.0026 0.0229 0.0003 f4c
+11.2 0.6663 0.0017 0.0245 0.0004 f6a1
+12.2 0.6662 0.0012 0.0242 0.0004 f6a2
+13.2 0.6658 0.0007 0.0247 0.0002 f6c

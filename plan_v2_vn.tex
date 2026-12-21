@@ -40,7 +40,7 @@ committed \code{make_numbers.py} as \code{5e32eb6} of the LMSPS repository the s
 left, the author's: reading the Vietnamese text, ideally with the supervisors, since the AI
 statement says that the author reviewed the translation; corrections from that reading come in as
 L10, which started on 20 November (N17). The author's
-answers are decisions N3--N32 (Section~\ref{sec:decisions}); the parts are in
+answers are decisions N3--N34 (Section~\ref{sec:decisions}); the parts are in
 Section~\ref{sec:parts}.
 
 \section{The target}
@@ -322,7 +322,8 @@ builds both).
         the drafting, editing or translation of the text, and it says the AI \vi{hỗ trợ viết} the
         script. The assistant told the author that this under-reports its part (it drafted and
         translated the text and wrote the script) and proposed wording that names the English
-        version or not. The author kept this wording.
+        version or not. The author kept this wording. Dropped on 21 December 2026: the paper no
+        longer has this section.
   \item \textbf{Search against manual design (L10, 21 November):} the author's framing. The paper
         compares the searched sets with the manual sets, and the random sets are the control
         (\vi{đối chứng}) that shows how much the choice of meta-paths matters. Changed: the abstract
@@ -368,6 +369,153 @@ builds both).
         parent, while the numbers (48,7\% of the products in one category, a median of 13
         categories) are for every category up to the root. Changed: Section~4, the conclusion's
         limitations, two places in the supplementary document and the glossary.
+  \item \textbf{Six manual sets against six LMSPS sets (L10, 20--21 December 2026):} after the
+        meeting with the supervisor on 20 December, the paper compares the six LMSPS sets
+        (\code{a1}, \code{a2}, \code{c} with four and with six paths) with six manual sets (M2, M3,
+        M5--M8), each trained with three seeds in HAN and in metapath2vec. Seeds 2 and 3 of eight of
+        them were run on 20 December with the same code (HAN repository \code{3eee73f}; the stage
+        \code{seeds} of \code{run_all.bat} with its list \code{HEADLINE} edited for the run only).
+        Out of the paper: the random draws, the popularity model, M1 and M4 (described in the
+        supplementary document with their seed-1 results) and the claim on the search's preference
+        (no clear relation with three seeds). The configurations are called HAN and HAN+LMSPS,
+        metapath2vec and metapath2vec+LMSPS (Section~5.3). The paper has one comparison of the 12 sets,
+        by their Hit@10 scores: Table~3 lists the sets sorted by HAN sampled Hit@10, and the
+        abstract, the introduction, the conclusion and Section~7.1 give the mean of each group first
+        (in HAN close on the metric fixed in advance, LMSPS ahead on full ranking) and then the
+        same-size pairs, part of the same comparison, that explain it (manual higher in 12 of 12
+        pairs, 10 with $p < 0{,}05$). Corrected on 21 December: a first version gave the mean rank of
+        each group (an average of places), which the supervisor had not asked for. The supervisor
+        asked for one comparison instead of the comparison of \code{a1} with M5 and M6 next to the
+        full one, still in Hit@10 scores.
+        GAT was one sentence in Section~7.5 until 21 December, when it was removed. Its
+        description, settings and results are in the supplementary document. New limitations: two search sizes, the 12-set comparison chosen after
+        the seed-1 results and only models that use meta-paths. The sentence that the comparison fixed
+        in advance (\code{a1} against M5 and M6) points the same way was removed on 21 December, as
+        the paper has one comparison only. The paper referred to
+        the supplementary document in three places for a while on 21 December (the footnote on M1
+        and M4, GAT in Section~7.5 and the code statement). All three were removed that day, the
+        footnote with its note that the set names are kept as in the code, so the paper no longer
+        points to the supplementary document, as in N31. The numbers come from
+        \code{tools/make_v3_vals.py} (\code{numbers_v3.tex} and \code{figures/v3}), which reproduces 83
+        values of \code{numbers.tex} and stops if a claim of the text stops holding. Every table and
+        figure was redrawn for the 12 sets (Phases 0--4 on the branch \code{claude/v3-12-sets}). The
+        final report keeps the design of the proposal (random sets, GAT and the popularity model).
+        \code{paper_v2} follows once this version is approved.
+  \item \textbf{The cost of search and the dataset's name (L10, 21 December 2026):} the abstract,
+        the introduction and the conclusion add that search, unlike manual design, is demanding on
+        hardware (\vi{nhưng đòi hỏi cao về mặt phần cứng}). Every mention of Amazon-Meta in the text
+        is written in full as \vi{tập dữ liệu Amazon-Meta}: the subtitle, the abstract, the
+        introduction (twice), Section~4 (twice), the conclusion, Figure~S1 and the reproducibility
+        section of the supplementary document. Section~4 now says the dataset \vi{được thu thập}
+        rather than \vi{là dữ liệu thu thập}, to avoid \vi{dữ liệu} twice. Also on 21 December: the
+        manual sets are described as designed by explicit principles meant to mimic how an expert
+        chooses meta-paths, fixed before any run (the introduction, Tables~2 and~4, Figure~S1), and
+        the citations no longer point to the cited papers' appendices (\vi{Phụ lục}). The manual
+        design took a few sessions (\vi{một vài buổi}), not one, most of it spent building the four
+        principles themselves (Section~7.3 and Table~4). Table~4 and Section~7.3 no longer say that the
+        design time was not recorded. The introduction no longer repeats the abstract: its paragraph
+        of results keeps only the first sentence (the answer depends on the context), and the third
+        paragraph drops the 30 search runs, the seeds and the primary metric, which the abstract,
+        contribution~3 and Sections~5 and~6 give. Section~4.2 says more plainly that \code{PCCCP}
+        leaves no product without a neighbour (\vi{còn với PCCCP con số này là 0}), because it goes up
+        to the parent category and then down to the sibling categories. Numbers in running text,
+        captions and single settings no longer end in zeros after the decimal comma (0,01\% for
+        0,010\%, 73\% for 73,0\%): they use \verb|\valt{key}| from \code{numbers_trim.tex}, which
+        prints the same value without trailing zeros. Table columns and pairs compared side by side
+        keep \verb|\val|, so that they keep the same decimals. The numbers files are unchanged.
+        Wording from the review of Sections 1--5: the meta-path recommenders \vi{sử dụng meta-path
+        được cho sẵn và cố định từ trước}, GEMS \vi{tìm} its meta-structure sets (for \vi{tiến
+        hóa}), LMSPS \vi{lấy mẫu lũy tiến}; the account rule says \vi{có từ 50 nhận xét trở lên},
+        the core filter is \vi{$k$-core với $k$ bằng 5} (also in Table~1 and Figure~S1), and the check
+        for products with the same reviewers says \vi{một sản phẩm như vậy} for \vi{sản phẩm song
+        sinh} (also in the supplementary document, whose paragraph is now called \vi{Sản phẩm có cùng
+        người nhận xét}). Section~5.1 describes the product embedding in steps (each meta-path
+        feature through its own linear map, multiplied by the path's weight, then added up, PReLU and
+        dropout) instead of \vi{tổng có trọng số}. Further wording in Sections 5.1 and 5.2: the
+        search was scaled down to fit one GPU; 55 candidates become 36 once each path is merged with
+        its reverse; the leak sentence says the feature never contains the user for a validation or test edge; the final pool of
+        10 paths gives 210 sets for each size, few enough to score them all; a median of 60 and 78 of the
+        210 sets score within $\delta$ of the best set; two runs rank their shared sets \vi{khá giống nhau} (also
+        in the supplementary document); \code{c} is short for \emph{consensus}. \vi{Cạnh giữ lại} is
+        no longer used: the text names the validation and test edges instead (Sections~3, 4.1 and~5.1,
+        the GAT paragraph and Figure~S1 of the supplementary document). The running heads (the
+        title on odd pages, the author on even pages, \vi{Tài liệu bổ sung} in the supplementary
+        document) are gone: acmart prints them as in ACM proceedings, and this draft is not at an ACM
+        venue. Section~5.1 gives the reason for scoring each set once without noise in its own
+        sentence: on our data the Gumbel noise moves the score of the same set more than the gaps
+        between sets. Section~5.2 says the decision on the 6-path plateau and its reason were written
+        down before HAN ran on the searched sets: LMSPS \code{review/part4_fleet_v3_results.md} and
+        \code{hgb/arch.py}, 29 October 2026, 02:59 UTC, before the HAN commit ``wrap-up before the
+        runs''; the addendum of 2 November gives the reasons in full. Those reasons are now in the
+        paper itself, in a new paragraph of Section~5.2 (\vi{Vì sao chỉ hai tập với sáu meta-path}),
+        after the vote so that \code{c} is defined: the 32 sets are \code{PUPUP} + \code{PUPPUP} + one
+        more user path + three near-empty category paths (checked on the search record), two treats
+        both sizes alike, the second set and \code{c} test whether the choice and the rule matter, and
+        a pointer to Table~3 and Section~7.4 for what HAN showed. The sentences on when the reasons
+        were written down were then removed from the paper; the record and its dates stay in the
+        LMSPS repository. Section~5.3 says in plain words what \vi{nhị phân, đối xứng} and the
+        self-loop mean, and why the self-loop matters (a product with no neighbour keeps its own
+        features, which Section~7.4 relies on). The metapath2vec paragraph says that user embeddings
+        are learned only from the paths through users and that all 12 sets have at least one (checked
+        on the set definitions), instead of warning about a set without one (that was M4). The HAN
+        paragraph says that without this warm-up one path \vi{sẽ} take all the weight within a few
+        epochs (HAN review H3: one path at weight 1.000 in 11 of 13 runs without it), with
+        \vi{(warm-up)} at this first use of the term in the body. The first manual principle and
+        Table~2 say \vi{loại liên kết} for \vi{loại bằng chứng}. Figure~1 (the ties) is input at the end
+        of Section~5.2 instead of after its first paragraph, so it lands after the text of 5.2 instead
+        of at the top of a column in the middle of it. The searched sets are called \vi{tập tự động}
+        (in full \vi{tập tìm được tự động} where Section~6 introduces them) and their group \vi{nhóm
+        tự động}, for \vi{tập tìm được} and \vi{nhóm tìm được}, in the paper and the supplementary
+        document, including the labels of Tables~2, 3 and S5 and the legend of Figure~2. The verb
+        stays where it describes LMSPS's own paper (the abstract and the introduction). \vi{Nó} is
+        kept to a minimum in the paper and the supplementary document (69 of 70 uses gone): the noun
+        is named again (\vi{meta-path đó}, \vi{GAT}, \vi{M6}, \vi{sản phẩm $p$}), a \vi{của nó}
+        that adds nothing is dropped, \vi{của mình} stands for a reflexive one, \vi{meta-path ngược
+        tương ứng} for \vi{meta-path ngược của nó}, or the sentence is rebuilt. It stays once, in
+        \vi{được nối với chính nó} (the self-loop, Section~5.3). Section~7.5 gets a paragraph,
+        \vi{Vì sao hai cách xếp hạng khác nhau}, on why the sampled and the full ranking disagree
+        (asked on 20 December, when the reasons were judged too uncertain for the paper, and drafted
+        on 21 December as correlations, not a test). HAN's two orders of the 12 sets agree (Spearman
+        0.78), metapath2vec's much less (0.29). In metapath2vec the sampled Hit@10 falls with the
+        number of near-empty category paths in a set ($-0.87$, HAN 0.21): no manual set holds one, and
+        metapath2vec gives every path the same walks, with no weight to turn one down. On full ranking
+        that count hardly matters ($-0.19$) and the order follows how many different products the
+        top-10 lists hold (0.93, seed~1, from the HAN repository's \code{review/evidence/by_group.txt}).
+        At four paths every LMSPS set's lists are more varied than every manual set's, at six M6's are
+        more varied, as on full ranking. The six values come from \code{make_v3_vals.py}, which asserts
+        each claim of the text, and Section~7.1 points to the paragraph. Wording of Sections~6 and~7
+        (21 December): the fourth manual principle names M5 and M6 as the two main sets and says the
+        manual sets span 3 to 6 paths, Section~6 adds that leaving M2 and M3 without a same-size
+        automatic set was intended and names the 6-path pairs (M6 against \code{a1}, \code{a2} and
+        \code{c}), Section~7.2 says every model is validated with the BPR loss, fixed in advance like
+        the main metric, Section~7.3 says the 20 GPU hours depend on the hardware and that the
+        design must be done by an expert, and Section~7.4 says why the control run does not change
+        the main result: the replaced set is no longer LMSPS's choice, and the paper evaluates the
+        search itself, as its title says. M3's idea is \vi{hành vi tiêu dùng} in the principle, in
+        Table~2 and in Section~7.4. The statistics caveats of Section~6 are three plainer sentences:
+        with three seeds a pair without $p < 0.05$ is not shown to be a tie, the $p$-values are not
+        corrected for multiple comparisons, and since sampled Hit@10 is the only metric fixed in
+        advance, the other metrics and their $p$-values are supplementary (the sentence repeating the
+        metric paragraph is gone). The validation pick is defined per model, among the 12 sets, and
+        the next sentence says what it stands for: the set someone who sees only the validation data
+        would choose, before the test results are known. The caption of Table~2 no longer explains
+        how a path is written or gives the \code{PUP} example: Section~3 gives both, and Section~5.1
+        says that a path and its reverse are merged. The caption of Table~3 is cut to what reading the
+        table needs (the order of the rows, the metric fixed in advance, how the same-size part counts
+        and where ties go): $M$, the kind of set, the negatives, full ranking, the group means and the
+        Welch test are in Sections~5 and~6 or in the table itself. The abstract, Section~7.3 and the
+        conclusion now say that the verdict depends on the model. On the metric fixed in advance the
+        manual sets win at the same size in both models, by more in metapath2vec (3.2\% and 7.0\%
+        against 2.6\% and 3.0\%). On full ranking HAN+LMSPS is slightly ahead at four paths and level
+        at six, while metapath2vec+LMSPS is 33.7\% ahead at four paths (7 of 9 pairs at $p < 0.05$)
+        and 15.2\% behind at six (3 of 3). For HAN the choice depends on the context (an expert, the
+        hardware); for metapath2vec manual design is the safer choice, perhaps because it cannot turn
+        the near-empty paths down (Section~7.5). The longer abstract pushed Figure~1 out of the end of
+        Section~5.2 to the top of the next column, inside 5.3, so it is now input after the vote
+        paragraph, which cites its panel~(b): it lands in 5.2, next to its first citations. In the
+        conclusion, the search is smaller than the original paper's \vi{vì giới hạn về phần cứng}, and
+        future work~(1) is a search that \vi{dùng cả đặc trưng của chính sản phẩm}, as HAN does through
+        its self-loop (Section~7.4), instead of one that \vi{thấy} them.
 \end{enumerate}
 
 \section{Questions}\label{sec:questions}

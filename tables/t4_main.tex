@@ -1,58 +1,69 @@
-% t4_main.tex -- T4: the main comparison (paper_v2_vn, translated in L3 from paper_v2's
-% tables/t4_main.tex; results.csv via numbers.tex; Welch tests computed by make_numbers.py).
+% t4_main.tex -- T4: the 12 sets in HAN and in metapath2vec (paper_v2_vn; rewritten on 20 December
+% 2026 for the 12-set design, replacing the table of a1 against M5 and M6). Every value is \val{} from
+% numbers_v3.tex (tools/make_v3_vals.py): mean and SD over the three seeds; the mean of the six sets of
+% each group; and the same-size comparison of the 9 pairs with 4 paths and the 3 with 6 (Welch tests on
+% the three seeds of each side). 21 December 2026: the sets are compared by their Hit@10 scores only.
+% The rows are sorted by HAN sampled Hit@10, the metric fixed in advance (the script asserts this
+% order), with a column for the kind of set and one for its size. The ranks in brackets and the mean
+% rank of each group (an average of places) are gone. The group means take their place. The same-size
+% rows are four short rows (pairs where each side is higher, with the pairs at p < 0.05 in brackets,
+% and the gap at each size) so that their labels fit the three narrow columns they span. The caption
+% was trimmed on 21 December 2026: M, the kind of set, the 99 negatives, full ranking, the group means and
+% the Welch test are explained in Sections 5 and 6 or by the table itself.
+\newcommand{\mainval}[3]{\val{v3-#1-#2-#3-mean}\,$\pm$\,\val{v3-#1-#2-#3-sd}}
+\newcommand{\mainrow}[4]{#1 & #2 & #3 & \mainval{han}{#4}{hit} & \mainval{han}{#4}{fhit}
+  & \mainval{mtv}{#4}{hit} & \mainval{mtv}{#4}{fhit} \\}
 \begin{widetable}[htbp]
   \centering
   \small
   \setlength{\tabcolsep}{4pt}
-  \caption{Tập tìm được so với tập thủ công: kết quả trên tập thử nghiệm, trung bình $\pm$ độ lệch
-    chuẩn qua 3 seed huấn luyện. $\Delta$: tập tìm được trừ tập thủ công, kèm $p$ của kiểm định
-    Welch hai phía. Lấy mẫu: mỗi cạnh thử nghiệm được xếp hạng so với \val{split-negatives} mẫu âm,
-    với Hit@10 là độ đo đã cố định từ trước. Toàn bộ: so với mọi sản phẩm mà người dùng không có
-    cạnh nối tới, với Recall@20 lấy trung bình theo người dùng.}
+  \caption{Cả \val{v3-nsets} tập trên tập thử nghiệm: trung bình $\pm$ độ lệch chuẩn qua
+    \val{v3-seeds} seed, xếp theo Hit@10 lấy mẫu của HAN từ cao xuống thấp. Hit@10 lấy mẫu là độ đo
+    đã cố định từ trước. Phần cùng kích thước so sánh mỗi tập tự động với mỗi tập thủ công có cùng
+    $M$: \val{v3-han-4-hit-pairs} cặp với $M = 4$ và \val{v3-han-6-hit-pairs} cặp với $M = 6$. Hai
+    dòng đầu của phần này đếm số cặp mà mỗi bên cao hơn (trong ngoặc là số cặp có $p < 0,05$) và
+    không tính cặp bằng nhau ở độ chính xác in ra. Hai dòng cuối là chênh lệch tương đối giữa trung
+    bình của các tập tự động và của các tập thủ công.}
   \label{tab:main}
-  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llllll@{}}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllllll@{}}
     \toprule
-    & & \multicolumn{2}{c}{Lấy mẫu} & \multicolumn{2}{c}{Xếp hạng toàn bộ} \\
-    \cmidrule(lr){3-4}\cmidrule(l){5-6}
-    Mô hình & Tập & Hit@10 & NDCG@10 & Hit@10 & Recall@20 \\
+    & & & \multicolumn{2}{c}{HAN} & \multicolumn{2}{c}{metapath2vec} \\
+    \cmidrule(lr){4-5}\cmidrule(l){6-7}
+    Tập & Loại & $M$ & Hit@10 lấy mẫu & Hit@10 toàn bộ & Hit@10 lấy mẫu & Hit@10 toàn bộ \\
     \midrule
-    HAN & \code{a1}, 4 meta-path & \val{han-f4a1-hit-mean} $\pm$ \val{han-f4a1-hit-sd}
-      & \val{han-f4a1-ndcg-mean} & \val{han-f4a1-fhit-mean} $\pm$ \val{han-f4a1-fhit-sd}
-      & \val{han-f4a1-frec-mean} \\
-    & M5 & \val{han-m5-hit-mean} $\pm$ \val{han-m5-hit-sd} & \val{han-m5-ndcg-mean}
-      & \val{han-m5-fhit-mean} $\pm$ \val{han-m5-fhit-sd} & \val{han-m5-frec-mean} \\
-    & $\Delta$ ($p$) & \val{han-4-hit-diff} (\val{han-4-hit-p})
-      & \val{han-4-ndcg-diff} (\val{han-4-ndcg-p}) & \val{han-4-fhit-diff} (\val{han-4-fhit-p})
-      & \val{han-4-frec-diff} (\val{han-4-frec-p}) \\
-    \addlinespace
-    & \code{a1}, 6 meta-path & \val{han-f6a1-hit-mean} $\pm$ \val{han-f6a1-hit-sd}
-      & \val{han-f6a1-ndcg-mean} & \val{han-f6a1-fhit-mean} $\pm$ \val{han-f6a1-fhit-sd}
-      & \val{han-f6a1-frec-mean} \\
-    & M6 & \val{han-m6-hit-mean} $\pm$ \val{han-m6-hit-sd} & \val{han-m6-ndcg-mean}
-      & \val{han-m6-fhit-mean} $\pm$ \val{han-m6-fhit-sd} & \val{han-m6-frec-mean} \\
-    & $\Delta$ ($p$) & \val{han-6-hit-diff} (\val{han-6-hit-p})
-      & \val{han-6-ndcg-diff} (\val{han-6-ndcg-p}) & \val{han-6-fhit-diff} (\val{han-6-fhit-p})
-      & \val{han-6-frec-diff} (\val{han-6-frec-p}) \\
+    \mainrow{M6}{thủ công}{6}{m6}
+    \mainrow{\code{a1}}{tự động}{6}{f6a1}
+    \mainrow{\code{a2}}{tự động}{6}{f6a2}
+    \mainrow{\code{c}}{tự động}{6}{f6c}
+    \mainrow{M5}{thủ công}{4}{m5}
+    \mainrow{M8}{thủ công}{4}{m8}
+    \mainrow{M7}{thủ công}{4}{m7}
+    \mainrow{\code{c}}{tự động}{4}{f4c}
+    \mainrow{M3}{thủ công}{3}{m3}
+    \mainrow{\code{a2}}{tự động}{4}{f4a2}
+    \mainrow{M2}{thủ công}{3}{m2}
+    \mainrow{\code{a1}}{tự động}{4}{f4a1}
     \midrule
-    metapath2vec & \code{a1}, 4 meta-path & \val{mtv-f4a1-hit-mean} $\pm$ \val{mtv-f4a1-hit-sd}
-      & \val{mtv-f4a1-ndcg-mean} & \val{mtv-f4a1-fhit-mean} $\pm$ \val{mtv-f4a1-fhit-sd}
-      & \val{mtv-f4a1-frec-mean} \\
-    & M5 & \val{mtv-m5-hit-mean} $\pm$ \val{mtv-m5-hit-sd} & \val{mtv-m5-ndcg-mean}
-      & \val{mtv-m5-fhit-mean} $\pm$ \val{mtv-m5-fhit-sd} & \val{mtv-m5-frec-mean} \\
-    & $\Delta$ ($p$) & \val{mtv-4-hit-diff} (\val{mtv-4-hit-p})
-      & \val{mtv-4-ndcg-diff} (\val{mtv-4-ndcg-p}) & \val{mtv-4-fhit-diff} (\val{mtv-4-fhit-p})
-      & \val{mtv-4-frec-diff} (\val{mtv-4-frec-p}) \\
-    \addlinespace
-    & \code{a1}, 6 meta-path & \val{mtv-f6a1-hit-mean} $\pm$ \val{mtv-f6a1-hit-sd}
-      & \val{mtv-f6a1-ndcg-mean} & \val{mtv-f6a1-fhit-mean} $\pm$ \val{mtv-f6a1-fhit-sd}
-      & \val{mtv-f6a1-frec-mean} \\
-    & M6 & \val{mtv-m6-hit-mean} $\pm$ \val{mtv-m6-hit-sd} & \val{mtv-m6-ndcg-mean}
-      & \val{mtv-m6-fhit-mean} $\pm$ \val{mtv-m6-fhit-sd} & \val{mtv-m6-frec-mean} \\
-    & $\Delta$ ($p$) & \val{mtv-6-hit-diff} (\val{mtv-6-hit-p})
-      & \val{mtv-6-ndcg-diff} (\val{mtv-6-ndcg-p}) & \val{mtv-6-fhit-diff} (\val{mtv-6-fhit-p})
-      & \val{mtv-6-frec-diff} (\val{mtv-6-frec-p}) \\
+    \multicolumn{3}{@{}l}{Trung bình: thủ công} & \val{v3-han-hit-mean-man} & \val{v3-han-fhit-mean-man}
+      & \val{v3-mtv-hit-mean-man} & \val{v3-mtv-fhit-mean-man} \\
+    \multicolumn{3}{@{}l}{Trung bình: tự động} & \val{v3-han-hit-mean-srch} & \val{v3-han-fhit-mean-srch}
+      & \val{v3-mtv-hit-mean-srch} & \val{v3-mtv-fhit-mean-srch} \\
     \midrule
-    Phổ biến & -- & \val{pop-hit} & \val{pop-ndcg} & \val{pop-fhit} & \val{pop-frec} \\
+    \multicolumn{7}{@{}l}{\emph{Cùng kích thước}} \\
+    \multicolumn{3}{@{}l}{Thủ công cao hơn}
+      & \val{v3-han-same-hit-hi-man} (\val{v3-han-same-hit-sig-man})
+      & \val{v3-han-same-fhit-hi-man} (\val{v3-han-same-fhit-sig-man})
+      & \val{v3-mtv-same-hit-hi-man} (\val{v3-mtv-same-hit-sig-man})
+      & \val{v3-mtv-same-fhit-hi-man} (\val{v3-mtv-same-fhit-sig-man}) \\
+    \multicolumn{3}{@{}l}{Tự động cao hơn}
+      & \val{v3-han-same-hit-hi-srch} (\val{v3-han-same-hit-sig-srch})
+      & \val{v3-han-same-fhit-hi-srch} (\val{v3-han-same-fhit-sig-srch})
+      & \val{v3-mtv-same-hit-hi-srch} (\val{v3-mtv-same-hit-sig-srch})
+      & \val{v3-mtv-same-fhit-hi-srch} (\val{v3-mtv-same-fhit-sig-srch}) \\
+    \multicolumn{3}{@{}l}{Chênh lệch, $M = 4$} & \val{v3-han-4-hit-rel}\% & \val{v3-han-4-fhit-rel}\%
+      & \val{v3-mtv-4-hit-rel}\% & \val{v3-mtv-4-fhit-rel}\% \\
+    \multicolumn{3}{@{}l}{Chênh lệch, $M = 6$} & \val{v3-han-6-hit-rel}\% & \val{v3-han-6-fhit-rel}\%
+      & \val{v3-mtv-6-hit-rel}\% & \val{v3-mtv-6-fhit-rel}\% \\
     \bottomrule
   \end{tabular*}
 \end{widetable}

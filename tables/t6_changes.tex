@@ -20,7 +20,7 @@
       của nghiên cứu này \\
     mọi meta-path từ kiểu đích đến một kiểu bất kỳ, kể cả đặc trưng gốc & \val{search-cands}
       meta-path từ sản phẩm đến sản phẩm dài 1--\val{search-hops} bước, mỗi meta-path gộp với
-      meta-path ngược của nó, không có cạnh tự nối & mỗi meta-path phải cho HAN một đồ thị sản
+      meta-path ngược tương ứng, không có cạnh tự nối & mỗi meta-path phải cho HAN một đồ thị sản
       phẩm \\
     đặc trưng meta-path tính từ toàn bộ đồ thị & $\alpha$ học trên các cạnh xác thực. Bước cập
       nhật trọng số đọc đặc trưng meta-path qua người dùng được dựng lại khi bỏ lần lượt từng phần
@@ -34,7 +34,7 @@
       thay đổi nhiều hơn chênh lệch giữa các tập \\
     một lần tìm kiếm & \val{search-runs} lần tìm kiếm cho mỗi kích thước tập, kết hợp bằng điểm
       trung bình với quy tắc một sai số chuẩn và bằng bỏ phiếu được kiểm tra so với đối chứng xáo
-      trộn & một lần chạy không xếp hạng được các tập tốt nhất của nó \\
+      trộn & một lần chạy không xếp hạng được các tập tốt nhất \\
     mạng riêng của LMSPS được huấn luyện lại trên các meta-path đã chọn & không huấn luyện lại:
       các tập được chuyển cho HAN và metapath2vec & câu hỏi là các meta-path có giúp HAN hay
       không \\
@@ -55,7 +55,7 @@
       ý \val{han-set-head-dim} chiều, patience \val{han-set-patience}, tối đa \val{han-set-stage}
       epoch & vừa với một GPU \val{env-gpu-mem}~GB \\
     đặc trưng túi từ, 2--3 meta-path ngắn đối xứng & vectơ LSA của tiêu đề và nhóm sản phẩm,
-      \val{sets-size-min}--\val{sets-size-max} meta-path dài tối đa \val{sets-hops-max} bước & dữ
+      \val{v3-size-min}--\val{v3-size-max} meta-path dài tối đa \val{v3-hops-max} bước & dữ
       liệu và các tập được so sánh \\
     \midrule
     \multicolumn{3}{@{}l}{\emph{metapath2vec}} \\

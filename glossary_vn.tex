@@ -47,7 +47,9 @@ and are marked here. Everything else can still be changed by a note on the entry
         the acknowledgments) is \vi{tác giả}. Formal academic Vietnamese, in sentences as short
         as the English ones. No claim is added or dropped, and the hedges stay: mostly
         \vi{chủ yếu}, about \vi{khoảng}, at least \vi{ít nhất}, at most \vi{nhiều nhất}, often
-        \vi{thường}, to our knowledge \vi{theo hiểu biết của chúng tôi}.
+        \vi{thường}, to our knowledge \vi{theo hiểu biết của chúng tôi}. \vi{Nó} is informal and
+        kept to a minimum (21 December 2026): the noun is named again (\vi{meta-path đó}), a
+        reflexive \vi{của nó} becomes \vi{của mình}, and a \vi{của nó} that adds nothing is dropped.
   \item \textbf{Terms.} Always the Vietnamese term of Section~\ref{sec:terms}. For the terms
         whose note says ``first:'', the English term follows in parentheses at the first mention
         in the abstract and again at the first in the body, as in \vi{giai đoạn khởi động
@@ -140,7 +142,8 @@ and are marked here. Everything else can still be changed by a note on the entry
   \g{(a path) reaches (a product)}{đến được}{the products \code{PCCP} reaches: \vi{các sản phẩm
     mà \code{PCCP} đến được}}
   \g{degree}{bậc}{the largest user degree: \vi{bậc lớn nhất của người dùng}}
-  \g{$k$-core}{$k$-lõi}{first: \vi{$k$-lõi ($k$-core)}}
+  \g{$k$-core}{$k$-core}{since 21 December 2026 kept in English, as \vi{$k$-core với $k$ bằng 5}
+    (before: \vi{$k$-lõi})}
 
   \grp{B. Products, users and the data}
   \g{product; product record}{sản phẩm; bản ghi sản phẩm}{}
@@ -171,7 +174,9 @@ and are marked here. Everything else can still be changed by a note on the entry
   \g{duplicate editions; cluster; merge}{ấn bản trùng lặp; cụm; gộp}{}
   \g{copy (of a review line)}{bản sao}{a copy in training: \vi{một bản sao trong tập huấn
     luyện}}
-  \g{twin products}{sản phẩm song sinh}{}
+  \g{twin products}{sản phẩm có cùng người nhận xét}{since 21 December 2026; \vi{sản phẩm song
+    sinh} is no longer used. In the text: \vi{một sản phẩm như vậy}}
+  \g{progressive sampling (LMSPS)}{lấy mẫu lũy tiến}{21 December 2026}
   \g{crawl}{dữ liệu thu thập}{a crawl of Amazon's product pages: \vi{dữ liệu thu thập từ các
     trang sản phẩm của Amazon}}
   \g{audit}{rà soát}{}
@@ -190,7 +195,8 @@ and are marked here. Everything else can still be changed by a note on the entry
   \g{split; split seed}{phép chia; seed của phép chia}{}
   \g{training / validation / test edges}{cạnh huấn luyện / xác thực / thử nghiệm}{N11; the data:
     \vi{tập huấn luyện / xác thực / thử nghiệm}}
-  \g{held-out edge}{cạnh giữ lại}{}
+  \g{held-out edge}{cạnh xác thực hoặc thử nghiệm}{since 21 December 2026 the text names the
+    validation and test edges; \vi{cạnh giữ lại} is no longer used}
   \g{leakage; leakage controls}{rò rỉ dữ liệu; biện pháp chống rò rỉ}{first: \vi{rò rỉ dữ liệu
     (leakage)}}
   \g{fingerprint (of the training edges)}{dấu vân tay}{first: \vi{dấu vân tay (fingerprint)}}
@@ -230,10 +236,14 @@ and are marked here. Everything else can still be changed by a note on the entry
   \g{dropout; PReLU; skip-gram; context node; window}{dropout; PReLU; skip-gram; nút ngữ cảnh; cửa
     sổ}{}
   \g{frozen (embeddings); repeated template}{đã cố định; khuôn mẫu lặp lại}{metapath2vec}
-  \g{baseline; reference}{mô hình cơ sở; đối chứng}{the random sets are the control, \vi{đối chứng
-    ngẫu nhiên} (N29). GAT and the popularity model are baselines, \vi{mô hình cơ sở}}
-  \g{popularity (the model); popularity floor}{mô hình phổ biến; mức sàn của mô hình phổ biến}{in
-    tables: \vi{Phổ biến}}
+  \g{baseline; reference}{mô hình cơ sở; mốc tham chiếu}{since 20 December 2026 (12-set design) GAT
+    is the reference without meta-paths, \vi{mốc tham chiếu}, reported in the supplementary
+    document. The random sets (\vi{đối chứng ngẫu nhiên}, N29) and the popularity model left the
+    paper. \vi{Đối chứng} now names only the control run, \vi{lần chạy đối chứng}, and the null of
+    the search}
+  \g{popularity (the model); popularity floor}{mô hình phổ biến; mức sàn của mô hình phổ biến}{not
+    in the paper since 20 December 2026. The supplement names it once, as a stage of
+    \code{run_all.bat}: \vi{một mô hình gợi ý theo độ phổ biến}}
   \g{benchmark}{bộ đánh giá chuẩn}{HGB}
   \g{union of all relations; user side}{hợp của mọi quan hệ; phía người dùng}{}
 
@@ -265,15 +275,23 @@ and are marked here. Everything else can still be changed by a note on the entry
     xáo trộn}}
   \g{null; shuffled; beyond chance}{đối chứng; xáo trộn; hơn mức ngẫu nhiên}{the null a search has
     to beat: \vi{đối chứng mà một phương pháp tìm kiếm phải vượt qua}}
-  \g{searched sets; manual sets; random draws}{tập tìm được; tập thủ công; tập chọn ngẫu
-    nhiên}{short form \vi{tập ngẫu nhiên}. Was \vi{tập rút ngẫu nhiên} before 20 November (N22)}
+  \g{searched sets; manual sets; random draws}{tập tự động; tập thủ công; tập chọn ngẫu
+    nhiên}{since 21 December 2026 the searched sets are \vi{tập tự động}, in full \vi{tập tìm được
+    tự động} where Section~6 introduces them, and their group \vi{nhóm tự động} (before: \vi{tập tìm
+    được}, \vi{nhóm tìm được}). The verb stays: \vi{các meta-path do LMSPS tìm được}. Random draws:
+    short form \vi{tập ngẫu nhiên}, was \vi{tập rút ngẫu nhiên} before 20 November (N22). The
+    random draws left the paper on 20 December 2026}
   \g{draw (one random set)}{lần chọn}{6 paths, draw 2: \vi{6 meta-path, lần chọn 2}. Drawn
     uniformly: \vi{chọn đều}. Was \vi{lần rút} (N22)}
-  \g{family (of sets)}{loại}{three families: \vi{ba loại tập}}
+  \g{family (of sets)}{loại}{two families since 20 December 2026: \vi{hai loại tập}}
+  \g{HAN with a manual set; HAN with a set LMSPS chose}{HAN; HAN+LMSPS}{20 December 2026, likewise
+    metapath2vec and metapath2vec+LMSPS. The + means that LMSPS chooses the set before the model
+    trains on it, not that the two are trained together (Section~5.3)}
   \g{by hand; hand design}{thủ công; thiết kế thủ công}{}
   \g{fixed in advance}{cố định từ trước}{the metric fixed in advance: \vi{độ đo đã cố định từ
     trước}}
-  \g{stated principles; kind of evidence}{nguyên tắc nêu rõ; loại bằng chứng}{}
+  \g{stated principles; kind of link (between products)}{nguyên tắc nêu rõ; loại liên kết}{21
+    December 2026: \vi{loại liên kết} replaces \vi{loại bằng chứng}}
   \g{behaviour path; content path; dead path}{meta-path hành vi; meta-path nội dung; meta-path
     chết}{}
   \g{preference; $\alpha$ rank}{mức ưa thích; hạng $\alpha$}{}
@@ -285,6 +303,8 @@ and are marked here. Everything else can still be changed by a note on the entry
   \g{metric; main metric}{độ đo; độ đo chính}{}
   \g{sampled (metric)}{lấy mẫu}{sampled Hit@10: \vi{Hit@10 lấy mẫu}}
   \g{full ranking}{xếp hạng toàn bộ}{full-ranking Hit@10: \vi{Hit@10 xếp hạng toàn bộ}}
+  \g{variety of the lists}{mức đa dạng của danh sách gợi ý}{the number of different products in the
+        full-ranking top 10 of the test users examined (Section~7.5, 21 December 2026)}
   \g{rank; ranking; ties (in a ranking)}{hạng; xếp hạng; bằng điểm}{ties broken at random:
     \vi{bằng điểm thì xếp ngẫu nhiên}, so that \vi{chọn ngẫu nhiên} means only the random sets (N22)}
   \g{relevant product}{sản phẩm liên quan}{}
@@ -300,10 +320,15 @@ and are marked here. Everything else can still be changed by a note on the entry
   \g{margin; spread}{khoảng cách; độ phân tán}{the margins lie within seed noise: \vi{các khoảng
     cách nằm trong nhiễu giữa các seed}}
   \g{place (in a ranking of sets)}{vị trí}{HAN puts the searched sets 6th, 7th and 8th: \vi{HAN xếp
-    các tập tìm được ở vị trí thứ 6, 7 và 8}}
+    các tập tự động ở vị trí thứ 6, 7 và 8}}
   \g{mixed (results)}{trái chiều}{}
   \g{sensitivity check}{phép kiểm tra độ nhạy}{}
   \g{Spearman correlation}{hệ số tương quan Spearman}{}
+  \g{comparison of all 12 sets; mean of a group}{so sánh cả 12 tập; trung bình của nhóm}{21 December
+    2026: by Hit@10 scores. \vi{xếp hạng chung} and \vi{hạng trung bình} (the mean rank of a group, an
+    average of places) are no longer used}
+  \g{same-size comparison; pair (of sets)}{so sánh cùng kích thước; cặp}{20 December 2026: each
+    LMSPS set against each manual set with as many paths}
   \g{permutation $p$-value; shuffles}{giá trị $p$ hoán vị; lần xáo trộn}{}
   \g{Welch's two-sided $t$-test}{kiểm định $t$ hai phía của Welch}{}
   \g{$p$-value; power; multiple comparisons}{giá trị $p$; (said in words); nhiều phép so sánh}{since
@@ -340,7 +365,8 @@ and are marked here. Everything else can still be changed by a note on the entry
   \item Metrics and losses: Hit@10, NDCG@10, Recall@20, Precision@10, Micro-F1, BPR.
   \item Paths and sets: \code{PUP}, \code{PCCP} and every other path; \code{a1}, \code{a2},
         \code{c}, M1--M8.
-  \item Data and software: Amazon-Meta, SNAP, the product groups' DVD and VHS, file names,
+  \item Data and software: Amazon-Meta (written in full as \vi{tập dữ liệu Amazon-Meta} since 21
+        December 2026), SNAP, the product groups' DVD and VHS, file names,
         commands, branches and commits; Python, PyTorch, CUDA, NumPy, DGL, Windows, conda.
   \item The reference list and ``et al.''\ (N7); ACM's CCS terms (N9).
   \item Two terms: meta-path (N17) and embedding (N23).
