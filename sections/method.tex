@@ -21,9 +21,9 @@ nhóm ứng viên cuối được tính điểm trên tập dữ liệu xác th�
 đầu từ mã nguồn của các tác giả\footnote{\url{https://github.com/JHL-HUST/LMSPS}}, vốn được xây
 dựng cho bài toán phân loại nút. Chúng tôi thay đổi mã nguồn cho bài toán dự đoán liên kết.
 
-\paragraph{Điểm và hàm mất mát.} Embedding $h_p$ của một sản phẩm là tổng có trọng số của các đặc
-trưng meta-path của nó, mỗi đặc trưng qua một ánh xạ tuyến tính riêng, tiếp theo là PReLU và
-dropout. Mỗi người dùng có một embedding tự do $e_u$ \val{search-hidden} chiều. Một cặp được tính điểm
+\paragraph{Điểm và hàm mất mát.} Để có embedding $h_p$ của một sản phẩm, mỗi đặc trưng meta-path
+của nó đi qua một ánh xạ tuyến tính riêng rồi được nhân với trọng số của meta-path đó. Các kết quả
+được cộng lại, tiếp theo là PReLU và dropout. Mỗi người dùng có một embedding tự do $e_u$ \val{search-hidden} chiều. Một cặp được tính điểm
 bằng
 \begin{equation}
   s(u, p) = e_u^{\top} h_p ,
