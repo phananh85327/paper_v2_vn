@@ -2,7 +2,8 @@
 % sections/method.tex; terms as in glossary_vn.tex). Every number is \val{} from numbers.tex or
 % numbers_v3.tex. On 20 December 2026 (12-set design) the GAT and popularity paragraph left for the
 % supplement and a paragraph on the names HAN / HAN+LMSPS took its place.
-% Figure: figures/f2_ties.tex (F2). F1 (the overview), the changes from the base papers with their
+% Figure: figures/f2_ties.tex (F2), input after the vote paragraph that cites its panel (b), so that it
+% lands inside 5.2 rather than at the top of a later column (21 December 2026). F1 (the overview), the changes from the base papers with their
 % reasons and the search's details are in the supplementary document (supplement_vn.tex, N31). The
 % key settings are in Section 6.
 \section{Phương pháp}
@@ -92,6 +93,8 @@ có điểm bị xáo trộn trong từng lần chạy (Hình~\ref{fig:ties}b). 
 thuận giữa các lần chạy cao hơn mức ngẫu nhiên, nhưng không nhiều: \valt{search-null-share-4}\% và
 \valt{search-null-share-6}\% số loạt chạy xáo trộn có số lựa chọn khác nhau ít như vậy.
 
+\input{figures/f2_ties}
+
 \paragraph{Vì sao chỉ hai tập với sáu meta-path.} Có ba lý do. Thứ nhất, \val{search-window-6} tập
 trong cửa sổ gần như giống hệt nhau. Mỗi tập gồm \code{PUPUP}, \code{PUPPUP}, thêm một meta-path qua
 người dùng và ba meta-path danh mục gần rỗng (Mục~\ref{sec:data}). Vì vậy, huấn luyện cả
@@ -107,8 +110,6 @@ một lựa chọn chứ không phải kết quả của một phép thống kê
 và \code{c} (Bảng~\ref{tab:sets}). Cả sáu tập được đưa vào HAN và metapath2vec như nhau. Ngưỡng dung sai $\delta$ được cố định trước các lần chạy cuối, dựa
 trên nhiễu giữa các lần chạy trước đó. Các điểm trung bình không phụ thuộc vào ngưỡng này. Một $\delta$
 nhỏ hơn cũng không làm thay đổi \code{a1} lẫn \code{a2}.
-
-\input{figures/f2_ties}
 
 \subsection{Các mô hình dùng meta-path}
 \label{sec:models}

@@ -21,12 +21,15 @@ tự động có ba tập như vậy còn nhóm thủ công chỉ có một. So 
 tập cho thấy HAN+LMSPS kém HAN \val{v3-han-4-hit-relabs}\% với bốn meta-path và
 \valt{v3-han-6-hit-relabs}\% với sáu meta-path theo độ đo đã cố định từ trước. Tập thủ công cao hơn
 trong cả \val{v3-han-same-hit-pairs} cặp tập cùng kích thước, \val{v3-han-same-hit-sig-man} cặp với
-$p < 0,05$. Trên metapath2vec, khoảng cách này còn rộng hơn. Theo xếp hạng toàn bộ, HAN+LMSPS nhỉnh
-hơn HAN cùng kích thước \val{v3-han-4-fhit-relabs}\% với bốn meta-path và ngang bằng với sáu
-meta-path. Các kết quả
-này có được sau khoảng \val{search-total-h}~giờ~GPU tìm kiếm. Với sáu meta-path, phần thua kém tập
-trung ở những sản phẩm mà các meta-path danh mục của các tập tự động không đến được, phần lớn là
-sách và nhạc. Kết quả của tìm kiếm tự động khá gần với thiết kế thủ công, vì vậy lựa chọn giữa hai
-cách tùy thuộc vào bối cảnh: thiết kế thủ công tốt hơn khi có chuyên gia làm được việc này trong
-thời gian ngắn hơn thời gian tìm kiếm, còn tìm kiếm cho các tập gần tương đương mà không cần kiến
-thức chuyên môn nhưng đòi hỏi cao về mặt phần cứng.
+$p < 0,05$. Trên metapath2vec, khoảng cách này còn rộng hơn (\val{v3-mtv-4-hit-relabs}\% với bốn meta-path
+và \valt{v3-mtv-6-hit-relabs}\% với sáu meta-path). Theo xếp hạng toàn bộ, HAN+LMSPS nhỉnh hơn HAN
+cùng kích thước \val{v3-han-4-fhit-relabs}\% với bốn meta-path và ngang bằng với sáu meta-path. Với
+metapath2vec, xếp hạng toàn bộ cho kết quả ngược nhau giữa hai kích thước: metapath2vec+\allowbreak LMSPS
+cao hơn \val{v3-mtv-4-fhit-relabs}\% với bốn meta-path nhưng thấp hơn \val{v3-mtv-6-fhit-relabs}\%
+với sáu meta-path. Các kết quả này có được sau khoảng \val{search-total-h}~giờ~GPU tìm kiếm. Với sáu
+meta-path, phần thua kém của HAN+LMSPS tập trung ở những sản phẩm mà các meta-path danh mục của các
+tập tự động không đến được, phần lớn là sách và nhạc. Với HAN, kết quả của tìm kiếm tự động khá gần
+với thiết kế thủ công nên lựa chọn giữa hai cách tùy thuộc vào bối cảnh: thiết kế thủ công tốt hơn
+khi có chuyên gia làm được việc này trong thời gian ngắn hơn thời gian tìm kiếm, còn tìm kiếm cho các
+tập gần tương đương mà không cần kiến thức chuyên môn nhưng đòi hỏi cao về mặt phần cứng. Với
+metapath2vec, thiết kế thủ công là lựa chọn an toàn hơn.

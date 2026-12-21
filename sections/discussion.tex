@@ -22,10 +22,16 @@ kích thước tập, các tập mà một phép tìm kiếm gồm \val{search-r
 định từ trước, với \val{v3-han-same-hit-sig-man} trên \val{v3-han-same-hit-pairs} cặp có $p < 0,05$.
 Khi xếp hạng toàn bộ, chúng nhỉnh hơn với bốn meta-path và ngang bằng với sáu meta-path. Với sáu
 meta-path, sự thua kém chủ yếu nằm ở những sản phẩm mà các meta-path danh mục của các tập tự động
-không đến được. Vì vậy, nên chọn cách nào tùy thuộc vào bối cảnh. Nếu có chuyên gia để thiết kế được
-meta-path trong thời gian ngắn hơn thời gian tìm kiếm, ở đây khoảng \val{search-total-h}~giờ~GPU,
-thiết kế thủ công là lựa chọn tốt hơn. Nếu không có chuyên gia, tìm kiếm tự động cho các tập gần với
-thiết kế thủ công mà không cần kiến thức chuyên môn nhưng đòi hỏi cao về mặt phần cứng. Lợi thế của tìm kiếm (nếu có) nhiều khả năng nằm
+không đến được. Với metapath2vec, khoảng cách theo độ đo đã cố định từ trước rộng hơn
+(\val{v3-mtv-4-hit-relabs}--\valt{v3-mtv-6-hit-relabs}\%). Khi xếp hạng toàn bộ, các tập tự động của
+metapath2vec cao hơn \val{v3-mtv-4-fhit-relabs}\% với bốn meta-path nhưng thấp hơn
+\val{v3-mtv-6-fhit-relabs}\% với sáu meta-path. Vì vậy, nên chọn cách nào tùy thuộc vào bối cảnh và
+vào mô hình. Với HAN, thiết kế thủ công là lựa chọn tốt hơn nếu có chuyên gia làm được việc này
+trong thời gian ngắn hơn thời gian tìm kiếm (ở đây khoảng \val{search-total-h}~giờ~GPU). Nếu không có
+chuyên gia, tìm kiếm tự động cho các tập gần với thiết kế thủ công mà không cần kiến thức chuyên môn
+nhưng đòi hỏi cao về mặt phần cứng. Với metapath2vec, thiết kế thủ công là lựa chọn an toàn hơn.
+Nguyên nhân có thể là mô hình này không giảm được phần của các meta-path gần rỗng mà tìm kiếm chọn
+(Mục~\ref{sec:res-models}). Lợi thế của tìm kiếm (nếu có) nhiều khả năng nằm
 ở những lược đồ lớn hơn, nơi thiết kế thủ công khó, điều mà nghiên cứu này chưa kiểm chứng.
 
 Bài học chính là một phương pháp tìm kiếm cho một mô hình gợi ý nên được đánh giá bằng chính mô hình
@@ -45,7 +51,7 @@ công, trong một phép kiểm tra chỉ dùng một seed (Mục~\ref{sec:res-s
 chạy ở hai kích thước tập, nên phép so sánh cùng kích thước chỉ có $M = 4$ và $M = 6$ meta-path. Các
 tập và độ đo chính được cố định từ trước, nhưng phép so sánh giữa \val{v3-nsets} tập được đặt ra sau
 khi đã có kết quả seed~1 của mọi tập. Bài báo chỉ so sánh các mô hình dùng meta-path. Phép tìm kiếm
-của chúng tôi nhỏ hơn so với bài báo gốc vì được định cỡ cho một GPU. Các lần chạy tìm kiếm đồng thuận hơn mức
+của chúng tôi nhỏ hơn so với bài báo gốc vì giới hạn về phần cứng. Các lần chạy tìm kiếm đồng thuận hơn mức
 ngẫu nhiên, nhưng một phép tìm kiếm lớn hơn có thể chọn khác. Các tập thủ công được thiết kế theo các
 nguyên tắc nêu rõ chứ không phải bởi một chuyên gia về lĩnh vực này, nên một chuyên gia có thể chọn
 những tập khác. Việc huấn luyện HAN chưa hội tụ hẳn: BPR xác thực còn cải thiện tới
@@ -54,7 +60,7 @@ những tập khác. Việc huấn luyện HAN chưa hội tụ hẳn: BPR xác 
 khoảng cách giữa hai cách. Sản phẩm chỉ liên kết với các danh mục lá (Mục~\ref{sec:data}). Nếu liên
 kết mọi danh mục cấp trên, các ứng viên và lựa chọn của tìm kiếm sẽ khác.
 
-Hướng nghiên cứu tiếp theo gồm: (1) một phép tìm kiếm thấy đặc trưng của chính sản
+Hướng nghiên cứu tiếp theo gồm: (1) một phép tìm kiếm dùng cả đặc trưng của chính sản
 phẩm hoặc bỏ qua meta-path gần rỗng, (2) một phép tìm kiếm được đánh giá bằng chính mô hình gợi
 ý, như
 RMS, (3) các meta-path phía người dùng, (4) truy vấn top-$k$ của \citet{zhu2020topk}, (5) các lược

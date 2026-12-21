@@ -99,11 +99,16 @@ như các yếu tố khác. Ít nhất với thiết lập của chúng tôi, th
 việc thiết kế do một chuyên gia thực hiện và mất ngang bằng hoặc ít hơn khoảng thời gian này. Chúng tôi cho rằng điều đó hợp lý trên
 một lược đồ chỉ có ba kiểu nút. Ở đây, các tập thủ công được thiết kế theo bốn nguyên tắc trong một
 vài buổi và phần lớn thời gian dành cho việc xây dựng chính các nguyên tắc này. Các phép kiểm tra độ
-dày đặc đi kèm chỉ mất vài phút CPU. Trong khi đó, tìm kiếm thu được những
+dày đặc đi kèm chỉ mất vài phút CPU. Trong khi đó, tìm kiếm cho HAN những
 tập kém các tập thủ công cùng kích thước \val{v3-han-4-hit-relabs}\% và \valt{v3-han-6-hit-relabs}\%
 theo độ đo đã cố định từ trước. Khi xếp hạng toàn bộ, chúng chỉ nhỉnh hơn
-\val{v3-han-4-fhit-relabs}\% với $M = 4$ và ngang bằng với $M = 6$. Như vậy, trên lược đồ này, khoản
-chi phí tìm kiếm chưa đem lại cho HAN kết quả vượt trội so với thiết kế thủ công.
+\val{v3-han-4-fhit-relabs}\% với $M = 4$ và ngang bằng với $M = 6$. Với metapath2vec, khoảng cách
+theo độ đo đã cố định từ trước rộng hơn (\val{v3-mtv-4-hit-relabs}\% và \valt{v3-mtv-6-hit-relabs}\%).
+Khi xếp hạng toàn bộ, các tập tự động của metapath2vec cao hơn \val{v3-mtv-4-fhit-relabs}\% với
+$M = 4$ nhưng thấp hơn \val{v3-mtv-6-fhit-relabs}\% với $M = 6$. Như vậy, khoản chi phí tìm kiếm trên
+lược đồ này chưa đem lại kết quả vượt trội so với thiết kế thủ công theo độ đo đã cố định từ trước,
+dù dùng HAN hay metapath2vec. Lợi thế rõ ràng duy nhất của tìm kiếm là với metapath2vec khi xếp hạng
+toàn bộ ở $M = 4$ (\val{v3-mtv-4-fhit-sig-srch} trên \val{v3-mtv-4-fhit-pairs} cặp có $p < 0,05$).
 
 \input{tables/t7_cost}
 
