@@ -22,6 +22,19 @@
 \makeatletter
 \@ACM@balancefalse   % no column balancing: acmart's \balance would come in the second column
 \makeatother         % of the last page and only warn that it cannot balance there
+% No running heads. acmart prints the short title on odd pages and the authors on even pages, as in
+% ACM proceedings. This draft is not at an ACM venue, so the header stays empty (21 December 2026).
+% The footer keeps acmart's page number rule, which prints nothing in sigconf. acmart defines its
+% page style at \begin{document}, so this runs then too, after acmart's own definition.
+\makeatletter
+\AtBeginDocument{%
+  \fancypagestyle{standardpagestyle}{%
+    \fancyhf{}%
+    \renewcommand{\headrulewidth}{\z@}%
+    \renewcommand{\footrulewidth}{\z@}%
+    \fancyfoot[C]{\if@ACM@printfolios\footnotesize\thepage\fi}}%
+  \pagestyle{standardpagestyle}}
+\makeatother
 \raggedbottom
 
 % Vietnamese is the main language: babel's captions (Hình, Bảng, Phụ lục) and line breaking.
